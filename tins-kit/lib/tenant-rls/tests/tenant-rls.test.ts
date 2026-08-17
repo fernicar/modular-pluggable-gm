@@ -1,6 +1,6 @@
-// lib/tenant-rls/tests/tenant-rls.test.ts
+// projectname\tins-kit\lib\tenant-rls\tests\tenant-rls.test.ts
 //
-// The 3-case test suite for `lib/tenant-rls`:
+// The 3-case test suite for `projectname\tins-kit\lib\tenant-rls`:
 //   1. happy-path: withTenantTx scopes the query
 //   2. error-case: calling restrictedPrisma outside withTenantTx throws
 //   3. cross-tenant-isolation-case: a query with a different tenantId returns

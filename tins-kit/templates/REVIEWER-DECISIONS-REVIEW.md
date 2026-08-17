@@ -49,7 +49,7 @@ and the test suite. Reviewer findings are about the *whole* of a mode.
 ### Finding N — short title
 
 **What was checked.** One paragraph: the surface area the reviewer looked at
-(SPEC.md, the schema, the UI, the validator, the seed, etc.).
+(`projectname\<consumer>\SPEC.md`, the schema, the UI, the validator, the seed, etc.).
 
 **What's good.** One paragraph: what the builder got right. Be specific —
 name the file, the line, the test. Empty paragraphs are fine if the surface
@@ -82,13 +82,13 @@ numbered per mode (Finding 1, Finding 2, ...) — restart the count per mode.
 
 ### Finding 1 — The §0.0 cheapest-version line is missing
 
-**What was checked.** SPEC.md §0.0 (the cheapest-version line at the top of
+**What was checked.** `projectname\<consumer>\SPEC.md` §0.0 (the cheapest-version line at the top of
 the spec, mandated by kit D11).
 
 **What's good.** §0.1, §0.2 are complete and consistent. The 14 locked
 decisions are well-grounded.
 
-**What's missing / what's wrong.** SPEC.md starts at §0.1 — there is no §0.0
+**What's missing / what's wrong.** `projectname\<consumer>\SPEC.md` starts at §0.1 — there is no §0.0
 line that names the cheapest version that would work (a Google Form + Sheets,
 probably). A future contributor reading the spec has no anchor for "is this
 over-engineered?"
@@ -118,16 +118,16 @@ drafts, and structured question banks. We chose the expensive version because
    modes to see which patterns recur (e.g. "we always under-test the audit
    log; build a TRAININGS entry").
 4. **Kit improvement:** findings that say "the kit doesn't ship a template
-   for X" are escalated to the kit's own `BUILDER-DECISIONS-REVIEW.md`.
+   for X" are escalated to the kit's own `projectname\tins-kit\BUILDER-DECISIONS-REVIEW.md`.
 
 ---
 
 ## Cross-references
 
-- `tins-kit/HANDOVER.md` §7 — the handover protocol
-- `tins-kit/SPEC.md` §0.2 (D10) — role-separation at mode boundaries
-- `tins-kit/templates/BUILDER-DECISIONS-REVIEW.md` — build-time decisions
-- `tins-kit/templates/TRAININGS.md` — debugging-wisdom (symptom-driven)
+- `projectname\tins-kit\HANDOVER.md` §7 — the handover protocol
+- `projectname\tins-kit\SPEC.md` §0.2 (D10) — role-separation at mode boundaries
+- `projectname\tins-kit\templates\BUILDER-DECISIONS-REVIEW.md` — build-time decisions
+- `projectname\tins-kit\templates\TRAININGS.md` — debugging-wisdom (symptom-driven)
 - A worked-example from a future Mode A review of Jayshankar: written at
   W6, when the gatekeeper demo is shipped.
 
@@ -137,4 +137,4 @@ drafts, and structured question banks. We chose the expensive version because
 and atal-incubation reviewer sessions. The exam-forge review was the
 "nobody ever priced the cheap version" finding that became D11; the
 atal-incubation review was the "self-maintaining docs" finding that became
-D8 and the `lib/docs-guardian/` module.*
+D8 and the `projectname\tins-kit\lib\docs-guardian\` module.*

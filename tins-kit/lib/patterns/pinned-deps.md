@@ -5,9 +5,9 @@
 > dependencies, ignoring generated artifacts, and keeping "what ships" identical to "what
 > was tested."
 >
-> **Source:** `atal-incubation/AGENTS.md` standing rule #3 (the no-commit list),
-> `Data-cleaning-script/AI-cleaning workflow/v4/CleanStation.cs` (`EMBEDDED_RESOURCES` list
-> kept in lockstep with the PowerShell `/resource:` flag), `incubos/package.json` (pinned
+> **Source:** `projectname\incubos\AGENTS.md` standing rule #3 (the no-commit list),
+> `projectname\Jayshankar\Data-cleaning-script\AI-cleaning workflow\v4\CleanStation.cs` (`EMBEDDED_RESOURCES` list
+> kept in lockstep with the PowerShell `/resource:` flag), `projectname\incubos\package.json` (pinned
 > `"next": "14.2.18"`, not `"^14.2.18"`).
 
 ---
@@ -22,7 +22,7 @@ Two failure modes recur in the user's reference projects:
    the dev server crashes with a 30-minute debugging session.
 2. **Generated artifacts in source control.** A contributor commits `node_modules/`
    (300 MB of churn), `.next/` (build cache), `.env.local` (a leaked API key), or the
-   `/resource:` flag list in `CleanStation.cs` (which is *generated from* the
+   `/resource:` flag list in `projectname\Jayshankar\Data-cleaning-script\AI-cleaning workflow\v4\CleanStation.cs` (which is *generated from* the
    `EMBEDDED_RESOURCES` array, not authored by hand).
 
 Both failures are prevented by the same discipline: **pin, manifest, ignore.**
@@ -59,7 +59,7 @@ is silently lossy on `npm install` (it can drop the lockfile and re-resolve).
 
 ### Lesson 2 — `.gitignore` is non-negotiable; the kit ships a template
 
-The kit's `templates/.gitignore` covers the 9 must-ignore categories:
+The kit's `projectname\tins-kit\templates\.gitignore` covers the 9 must-ignore categories:
 
 ```gitignore
 # Build outputs
@@ -93,8 +93,8 @@ coverage/
 .nyc_output/
 
 # Generated / embedded (per project)
-# - Data-cleaning-script: /CleanStation.exe (built from CleanStation.cs)
-# - atal-incubation: /uploads/ (S3 mirror, regenerated on boot)
+# - projectname\Jayshankar\Data-cleaning-script: /CleanStation.exe (built from CleanStation.cs)
+# - projectname\incubos: /uploads/ (S3 mirror, regenerated on boot)
 ```
 
 The rule: **if a file is generated, it is in `.gitignore`. If it is authored, it is in
@@ -102,15 +102,15 @@ git. There is no third state.**
 
 ### Lesson 3 — Embedded / generated manifests stay in lockstep
 
-`Data-cleaning-script/v4/CleanStation.cs` ships a C# single-file .exe with 6 PowerShell
-scripts embedded as resources. The build pipeline (`build-bundle.ps1`) reads
+`projectname\Jayshankar\Data-cleaning-script\v4\CleanStation.cs` ships a C# single-file .exe with 6 PowerShell
+scripts embedded as resources. The build pipeline (`projectname\Jayshankar\Data-cleaning-script\v4\build-bundle.ps1`) reads
 `EMBEDDED_RESOURCES` from the C# file and the `/resource:` flag list from the .csproj —
 and **both must be updated together**, or the build silently ships an old script.
 
 The pattern for any "A is generated from B" pair:
 
 ```ts
-// scripts/check-embedded-sync.mjs (template)
+// projectname\tins-kit\scripts\check-embedded-sync.mjs (template)
 import { readFile } from 'node:fs/promises';
 
 const csproj = await readFile('CleanStation.csproj', 'utf8');
@@ -147,7 +147,7 @@ before the build ships.
 "prisma": "5.22.0"
 ```
 
-If you genuinely need a minor-version range, document *why* in `BUILDER-DECISIONS-REVIEW.md`
+If you genuinely need a minor-version range, document *why* in `projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md`
 and add a `selftest` case that pins it.
 
 ### Anti-pattern 2 — Committing `node_modules/`, `.next/`, `.env*`
@@ -155,7 +155,7 @@ and add a `selftest` case that pins it.
 Even with `.gitignore` in place, sometimes a contributor force-adds (`git add -f`) a
 file that should be ignored. The kit's `selftest` runs a `git ls-files | grep` against
 the ignore list and fails if any of the 9 categories leak in. See
-`scripts/validate.mjs` §8.3 (the "no-committed-generated-files" check).
+`projectname\tins-kit\scripts\validate.mjs` §8.3 (the "no-committed-generated-files" check).
 
 ### Anti-pattern 3 — Two sources of truth for "what's in the build"
 
@@ -180,5 +180,5 @@ for an existing dual-source; the long-term fix is to delete one and generate the
 
 ---
 
-*— End of `pinned-deps` pattern. See also: `templates/.gitignore`,
-`scripts/validate.mjs` §8.3.*
+*— End of `pinned-deps` pattern. See also: `projectname\tins-kit\templates\.gitignore`,
+`projectname\tins-kit\scripts\validate.mjs` §8.3.*

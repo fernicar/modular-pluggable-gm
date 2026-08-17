@@ -1,6 +1,6 @@
-// lib/auth-shell/tests/auth-shell.test.ts
+// projectname\tins-kit\lib\auth-shell\tests\auth-shell.test.ts
 //
-// The 3-case test suite for `lib/auth-shell`:
+// The 3-case test suite for `projectname\tins-kit\lib\auth-shell`:
 //   1. happy-path: requireRole returns ok: true for the right role
 //   2. edge-case: requireRole returns 401 for missing session
 //   3. error-case: handleFirstUserIsAdmin returns the right role for the first user

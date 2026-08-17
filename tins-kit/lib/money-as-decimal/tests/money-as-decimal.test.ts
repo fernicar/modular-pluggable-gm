@@ -1,6 +1,6 @@
-// lib/money-as-decimal/tests/money-as-decimal.test.ts
+// projectname\tins-kit\lib\money-as-decimal\tests\money-as-decimal.test.ts
 //
-// The 3-case test suite for `lib/money-as-decimal`:
+// The 3-case test suite for `projectname\tins-kit\lib\money-as-decimal`:
 //   1. happy-path: format, arithmetic, compare
 //   2. edge-case: the 0.1 + 0.2 float trap (the WHOLE POINT of the module)
 //   3. error-case: division by zero, malformed wire format

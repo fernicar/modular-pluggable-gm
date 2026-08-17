@@ -1,10 +1,10 @@
-# `lib/no-backend` — kit code module
+# `projectname\tins-kit\lib\no-backend` — kit code module
 
 > **The minimal localStorage wrapper for TINS consumers that have no server (or a
 > server is overkill).** Provides a React hook for persistent state, a clear-by-prefix
 > helper, an availability detector, and a typed error class. SSR-safe, quota-safe.
 >
-> **Source:** `exam-forge/src/lib/noBackend.ts` (the canonical implementation), Jayshankar
+> **Source:** `projectname\tins-kit\archive\exam-forge-reference\src\lib\noBackend.ts` (the canonical implementation), `projectname\Jayshankar`
 > (the same pattern with PWA + IndexedDB fallback for offline).
 
 ---
@@ -13,7 +13,7 @@
 
 ```bash
 # From the kit consumer's root
-cp -r tins-kit/lib/no-backend/ src/lib/no-backend/
+cp -r projectname\tins-kit\lib\no-backend\ projectname\<consumer>\src\lib\no-backend\
 ```
 
 (No npm install — the module has no external deps.)
@@ -177,9 +177,9 @@ const onClick = () => {
 
 ## Tests
 
-See `tests/no-backend.test.ts` for the 3-case test suite: happy-path (read +
+See `projectname\tins-kit\lib\no-backend\tests\no-backend.test.ts` for the 3-case test suite: happy-path (read +
 write), edge-case (SSR — `window` undefined), error-case (quota exceeded).
 
 ---
 
-*— End of `lib/no-backend/README.md`.*
+*— End of `projectname\tins-kit\lib\no-backend\README.md`.*

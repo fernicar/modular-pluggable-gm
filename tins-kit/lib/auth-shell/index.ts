@@ -1,4 +1,4 @@
-// lib/auth-shell/index.ts
+// projectname\tins-kit\lib\auth-shell\index.ts
 //
 // The "auth shell" kit module. NOT a full auth implementation — it provides
 // the session shape + the role-gating primitives that consumer apps build
@@ -15,8 +15,8 @@
 //   - ROLES: the controlled vocabulary
 //   - handleFirstUserIsAdmin: the "first sign-up becomes admin" pattern
 //
-// Source: Jayshankar/src/lib/auth.ts + src/components/Layout.tsx (the
-// canonical implementation). See lib/patterns/supabase-auth-trigger.md for
+// Source: projectname\Jayshankar\src\lib\auth.ts + projectname\Jayshankar\src\components\Layout.tsx (the
+// canonical implementation). See projectname\tins-kit\lib\patterns\supabase-auth-trigger.md for
 // the Supabase-specific trigger work.
 
 // ---------------------------------------------------------------------------

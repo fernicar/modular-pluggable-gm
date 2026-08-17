@@ -4,10 +4,10 @@
 > migration — it's a one-shot."** Every statement uses an idempotency
 > primitive; re-running the file is a no-op. Self-contained.
 >
-> **Source:** Jayshankar (5 SQL files, every CREATE has `IF NOT EXISTS`,
+> **Source:** projectname\Jayshankar (5 SQL files, every CREATE has `IF NOT EXISTS`,
 > every TRIGGER preceded by `DROP TRIGGER IF EXISTS`, every INSERT has `ON
-> CONFLICT DO NOTHING`, every function uses `CREATE OR REPLACE`); atal-incubation
-> (14 migrations, all idempotent); Data-cleaning-script (the seed's
+> CONFLICT DO NOTHING`, every function uses `CREATE OR REPLACE`); projectname\incubos
+> (14 migrations, all idempotent); projectname\Jayshankar\Data-cleaning-script (the seed's
 > idempotency guard at the top of the file).
 
 ---
@@ -165,15 +165,15 @@ comment that says "requires 0001_init.sql" in every migration.
   all columns).
 - **If you add a new RLS policy** (e.g. a new tenant-scoped table), the
   migration is a separate `0008_rls_policies_v2.sql` that uses `DROP POLICY
-  IF EXISTS` + `CREATE POLICY` (the kit's templates/sql/rls-policies.sql
+  IF EXISTS` + `CREATE POLICY` (the kit's projectname\tins-kit\templates\sql\rls-policies.sql
   shows the pattern).
 
 ---
 
-*— End of pattern. The 200-line Jayshankar `0001_init.sql` is the canonical
+*— End of pattern. The 200-line projectname\Jayshankar\supabase\migrations\0001_init.sql is the canonical
 worked example. This pattern is the recipe designed to be applied to any
 new migration in any consumer.*
 
 ---
 
-*— End of `idempotent-migrations` pattern. See also: `docs/GAP-ANALYSIS.md` (the source projects) and the other patterns in `lib/patterns/`.*
+*— End of `idempotent-migrations` pattern. See also: `projectname\tins-kit\docs\GAP-ANALYSIS.md` (the source projects) and the other patterns in `projectname\tins-kit\lib\patterns\`.*

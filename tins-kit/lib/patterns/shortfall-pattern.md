@@ -4,9 +4,9 @@
 > fully satisfied — record what was done, surface the gap, let the user
 > decide."** Self-contained.
 >
-> **Source:** Jayshankar (the 999-kg sale with 7 available → "shortfall: 992.000
-> kg" message), Data-cleaning-script (the `$pkCol = $null` guards in
-> 03-audit/04-fix/05-verify), atal-incubation (the 422 status with
+> **Source:** projectname\Jayshankar (the 999-kg sale with 7 available → "shortfall: 992.000
+> kg" message), projectname\Jayshankar\Data-cleaning-script (the `$pkCol = $null` guards in
+> 03-audit/04-fix/05-verify), projectname\incubos (the 422 status with
 > `blockedByMilestone` / `UC_PENDING` payloads).
 
 ---
@@ -152,10 +152,10 @@ audit row. Always.
 
 ---
 
-*— End of pattern. The 30-line Jayshankar `recordSale` implementation
-lives at `src/lib/mutations.ts:90-150`. This pattern is the recipe
+*— End of pattern. The 30-line projectname\Jayshankar `recordSale` implementation
+lives at `projectname\Jayshankar\src\lib\mutations.ts:90-150`. This pattern is the recipe
 designed to be applied to any "best effort" mutation in any consumer.*
 
 ---
 
-*— End of `shortfall-pattern` pattern. See also: `docs/GAP-ANALYSIS.md` (the source projects) and the other patterns in `lib/patterns/`.*
+*— End of `shortfall-pattern` pattern. See also: `projectname\tins-kit\docs\GAP-ANALYSIS.md` (the source projects) and the other patterns in `projectname\tins-kit\lib\patterns\`.*

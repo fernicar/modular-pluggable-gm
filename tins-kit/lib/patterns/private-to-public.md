@@ -1,6 +1,6 @@
 # Pattern: Private to Public — Shipping a TINS Workspace Without Leaking Methodology
 
-> **Audience:** TINS consumer whose app is ready to ship publicly but whose workspace still has methodology-internal docs (AGENTS.md, HANDOVER.md, BUILDER-DECISIONS-REVIEW.md, SPEC.md, tins-kit/, archive/, probe scripts, etc.).
+> **Audience:** TINS consumer whose app is ready to ship publicly but whose workspace still has methodology-internal docs (AGENTS.md, HANDOVER.md, BUILDER-DECISIONS-REVIEW.md, SPEC.md, `projectname\tins-kit\`, `projectname\tins-kit\archive\`, probe scripts, etc.).
 
 > **What this pattern gives you:** a repeatable workflow for producing a public-ready sibling folder from a private working copy, with the methodology references scrubbed, ready to commit and deploy.
 
@@ -10,9 +10,9 @@
 
 ## 0. Why this exists
 
-A TINS workspace accumulates methodology-internal artefacts over its life: `tins-kit/` (the kit), `archive/` (reference projects), `AGENTS.md` and `HANDOVER.md` (LLM-session onboarding), `BUILDER-DECISIONS-REVIEW.md` and `REVIEWER-DECISIONS-REVIEW.md` (decision logs), and various probe scripts and v0.dev exports. None of these belong in a public repo. The first time a consumer hits "ship publicly" (Jayshankar Mode A release, 2026-08-13), the process is ad-hoc: ~2 hours of `robocopy` + `sed -i` + manual `.gitignore` patching, with the constant fear of accidentally committing a secret. This pattern is the 30-minute alternative: a 10-step workflow, a reusable Node script, a 5-row include/exclude table, and a checklist of deployment pitfalls.
+A TINS workspace accumulates methodology-internal artefacts over its life: `projectname\tins-kit\` (the kit), `projectname\tins-kit\archive\` (reference projects), `AGENTS.md` and `HANDOVER.md` (LLM-session onboarding), `BUILDER-DECISIONS-REVIEW.md` and `REVIEWER-DECISIONS-REVIEW.md` (decision logs), and various probe scripts and v0.dev exports. None of these belong in a public repo. The first time a consumer hits "ship publicly" (Jayshankar Mode A release, 2026-08-13), the process is ad-hoc: ~2 hours of `robocopy` + `sed -i` + manual `.gitignore` patching, with the constant fear of accidentally committing a secret. This pattern is the 30-minute alternative: a 10-step workflow, a reusable Node script, a 5-row include/exclude table, and a checklist of deployment pitfalls.
 
-The pattern assumes your `scripts/validate.mjs` is already 100% green before shipping. It is *not* a substitute for the validator; it is the *release half* of the workflow that the validator gates.
+The pattern assumes your `projectname\<consumer>\scripts\validate.mjs` is already 100% green before shipping. It is *not* a substitute for the validator; it is the *release half* of the workflow that the validator gates.
 
 ### 0.0 Cheapest version that would work
 
@@ -20,7 +20,7 @@ A shell script (no Node dependency) that does five things:
 
 1. Creates a sibling folder with `mkdir`
 2. Runs `cp -r src supabase public package.json package-lock.json vite.config.ts tsconfig.json tsconfig.node.json netlify.toml tailwind.config.ts postcss.config.js docs/` into it
-3. Removes `archive/`, `tins-kit/`, `node_modules/`, `dist/`, `dev-dist/`, `.env*`
+3. Removes `projectname\tins-kit\archive\`, `projectname\tins-kit\`, `node_modules/`, `dist/`, `dev-dist/`, `.env*`
 4. Runs `sed -i` to replace `<!-- TINS Specification v1.0 -->` with `<!-- {PROJECT_NAME} Specification v1.0 -->` and `function runKitChecks` with `function runSpecChecks`
 5. Initializes git, commits, deploys
 
@@ -30,17 +30,17 @@ The full version below buys a cross-platform zero-dependency Node script with pr
 
 ### 0.1 What this document is
 
-This is a **kit-level pattern** in the tins-kit `lib/patterns/` collection. Other patterns in this collection:
+This is a **kit-level pattern** in the tins-kit `projectname\tins-kit\lib\patterns\` collection. Other patterns in this collection:
 
-- `client-side-aggregation.md` — when to compute totals in JS vs. SQL
-- `empty-states.md` — 3-tier empty-state rubric
-- `postgres-mutations.md` — SECURITY DEFINER + FOR UPDATE recipe
-- `pwa-offline-graceful.md` — 3-layer offline recipe
-- `supabase-auth-trigger.md` — first-user-is-admin pattern
+- `projectname\tins-kit\lib\patterns\client-side-aggregation.md` — when to compute totals in JS vs. SQL
+- `projectname\tins-kit\lib\patterns\empty-states.md` — 3-tier empty-state rubric
+- `projectname\tins-kit\lib\patterns\postgres-mutations.md` — SECURITY DEFINER + FOR UPDATE recipe
+- `projectname\tins-kit\lib\patterns\pwa-offline-graceful.md` — 3-layer offline recipe
+- `projectname\tins-kit\lib\patterns\supabase-auth-trigger.md` — first-user-is-admin pattern
 
-This pattern (`private-to-public.md`) is **the missing piece**: how to ship the finished product of any TINS project. The other patterns tell you how to _build_ the app; this one tells you how to _release_ it.
+This pattern (`projectname\tins-kit\lib\patterns\private-to-public.md`) is **the missing piece**: how to ship the finished product of any TINS project. The other patterns tell you how to _build_ the app; this one tells you how to _release_ it.
 
-It supersedes the equivalent ad-hoc workflow captured in `Jayshankar/FRONTEND-OVERHAUL.md` (the Jayshankar consumer's local plan) by extracting the reusable parts.
+It supersedes the equivalent ad-hoc workflow captured in `projectname\Jayshankar\FRONTEND-OVERHAUL.md` (the Jayshankar consumer's local plan) by extracting the reusable parts.
 
 ---
 
@@ -48,8 +48,8 @@ It supersedes the equivalent ad-hoc workflow captured in `Jayshankar/FRONTEND-OV
 
 Use this pattern when **all** of the following are true:
 
-- Your validator (`scripts/validate.mjs`) is green
-- Your selftest (`scripts/selftest.mjs`) is green
+- Your validator (`projectname\<consumer>\scripts\validate.mjs`) is green
+- Your selftest (`projectname\<consumer>\scripts\selftest.mjs`) is green
 - Your app builds cleanly (`npm run build` exits 0)
 - You want to ship the app publicly (GitHub, GitLab, Bitbucket, Netlify, Vercel, etc.)
 - Your workspace has methodology-internal docs that should NOT be in the public repo
@@ -96,10 +96,10 @@ What goes in the public folder:
 What stays in the private folder (NOT copied):
 
 - `AGENTS.md`, `HANDOVER.md`, `BUILDER-DECISIONS-REVIEW.md`, `SPEC.md` (methodology-internal)
-- `tins-kit/` (the kit workspace)
-- `archive/` (reference projects)
+- `projectname\tins-kit\` (the kit workspace)
+- `projectname\tins-kit\archive\` (reference projects)
 - `node_modules/`, `dist/`, `dev-dist/`
-- `.env`, `scripts/.env` (real secrets)
+- `projectname\<consumer>\.env`, `projectname\<consumer>\scripts\.env` (real secrets)
 - Top-level `*.zip`, `*.svg` (one-off artifacts)
 - Any internal probe scripts
 
@@ -138,13 +138,13 @@ The validator and selftest scripts contain comments referencing the tins-kit met
 | Find | Replace with |
 | --- | --- |
 | `` | `` |
-| `Checks (kit structural — re-implemented from tins-kit/scripts/validate.mjs):` | `Checks (project structural):` |
+| `Checks (kit structural — re-implemented from projectname\tins-kit\scripts\validate.mjs):` | `Checks (project structural):` |
 | `function runKitChecks` | `function runSpecChecks` |
 | `runKitChecks(spec)` | `if (spec) runSpecChecks(spec)` |
 | `defectNoTinsMarker` | `defectNoSpecMarker` |
-| `tins-kit/templates/BUILDER-DECISIONS-REVIEW.md` | `docs/DECISIONS.md` |
+| `projectname\tins-kit\templates\BUILDER-DECISIONS-REVIEW.md` | `docs/DECISIONS.md` |
 | `BUILDER-DECISIONS-REVIEW.md` | `docs/DECISIONS.md` (in output messages) |
-| `re-implemented from tins-kit/scripts/validate.mjs` | `based on the project's structural check conventions` |
+| `re-implemented from projectname\tins-kit\scripts\validate.mjs` | `based on the project's structural check conventions` |
 
 **What NOT to scrub:** the substantive validator logic. The checks themselves are public — they're the project quality gate. Only the methodology-revealing comments need replacing.
 
@@ -281,7 +281,7 @@ For Windows-native users or anyone who doesn't want to write a shell script:
 // Zero-dep Node ESM. Run with: node scripts/private-to-public.mjs
 //
 // Usage:
-//   1. Copy this file to your tins-kit/scripts/ folder
+//   1. Copy this file to your projectname\tins-kit\scripts\ folder
 //   2. Run: node scripts/private-to-public.mjs <src-dir> <dst-dir>
 
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
@@ -387,7 +387,7 @@ function main() {
 main();
 ```
 
-**Self-test** (also part of the pattern): add a test to `tins-kit/scripts/selftest.mjs` that verifies the script copies a fixture set of files correctly, the scrub rules apply as expected, and excluded files don't get copied.
+**Self-test** (also part of the pattern): add a test to `projectname\tins-kit\scripts\selftest.mjs` that verifies the script copies a fixture set of files correctly, the scrub rules apply as expected, and excluded files don't get copied.
 
 ---
 
@@ -440,13 +440,13 @@ Both scripts can run in CI. Add a step like:
 
 The Jayshankar consumer followed this pattern on 2026-08-13:
 
-- Source: `/c/Users/user/Desktop/Jayshankar/`
-- Destination: `/c/Users/user/Desktop/Jayshankar-clean/`
+- Source: `projectname\Jayshankar\`
+- Destination: `projectname\Jayshankar-clean\`
 - Method: `robocopy` for the file copy, then Node-script-style regex replaces for scrubbing
 - Time: ~2 hours of human-driven work
 - Outcome: 56 files committed, validator 62/62 green, selftest 7/7 green, deployed live to Netlify
 
-The full decision log lives in `Jayshankar/FRONTEND-OVERHAUL.md` (the consumer's local plan). The reusable parts of that workflow are what this pattern captures.
+The full decision log lives in `projectname\Jayshankar\FRONTEND-OVERHAUL.md` (the consumer's local plan). The reusable parts of that workflow are what this pattern captures.
 
 ---
 
@@ -476,9 +476,9 @@ Symptom: methodology leaks (e.g. "tins-kit" still appears in comments). Fix: run
 
 ## 9. References
 
-- The kit's other patterns: `client-side-aggregation.md`, `empty-states.md`, `postgres-mutations.md`, `pwa-offline-graceful.md`, `supabase-auth-trigger.md`
-- The Jayshankar consumer's local plan: `Jayshankar/FRONTEND-OVERHAUL.md`
-- The kit's BUILDER-DECISIONS-REVIEW template: `tins-kit/templates/BUILDER-DECISIONS-REVIEW.md`
+- The kit's other patterns: `projectname\tins-kit\lib\patterns\client-side-aggregation.md`, `projectname\tins-kit\lib\patterns\empty-states.md`, `projectname\tins-kit\lib\patterns\postgres-mutations.md`, `projectname\tins-kit\lib\patterns\pwa-offline-graceful.md`, `projectname\tins-kit\lib\patterns\supabase-auth-trigger.md`
+- The Jayshankar consumer's local plan: `projectname\Jayshankar\FRONTEND-OVERHAUL.md`
+- The kit's BUILDER-DECISIONS-REVIEW template: `projectname\tins-kit\templates\BUILDER-DECISIONS-REVIEW.md`
 
 ---
 
@@ -499,7 +499,7 @@ _Last updated: 2026-08-14._
 
 ---
 
-*— End of `private-to-public` pattern. See also: `pinned-deps.md` (the
-manifest-in-lockstep discipline), `observability-first.md` (the deployment
+*— End of `private-to-public` pattern. See also: `projectname\tins-kit\lib\patterns\pinned-deps.md` (the
+manifest-in-lockstep discipline), `projectname\tins-kit\lib\patterns\observability-first.md` (the deployment
 runbook pattern).*
 

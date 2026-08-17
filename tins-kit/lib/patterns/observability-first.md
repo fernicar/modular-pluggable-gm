@@ -5,10 +5,10 @@
 > reports a problem at 02:00, you have a 5-minute path from "the page is broken" to
 > "this is the cause and here's the fix."
 >
-> **Source:** `atal-incubation/incubos/docs/runbooks/` (the 7 runbooks: `app-down.md`,
+> **Source:** `projectname\incubos\docs\runbooks\` (the 7 runbooks: `app-down.md`,
 > `database-unreachable.md`, `redis-down.md`, `s3-down.md`, `outbox-stuck.md`,
-> `auth-down.md`, `deploy-failed.md`), `incubos/src/lib/logger.ts` (OTel + structured
-> JSON logging), `incubos/src/app/api/health/route.ts` (liveness vs. readiness split).
+> `auth-down.md`, `deploy-failed.md`), `projectname\incubos\src\lib\logger.ts` (OTel + structured
+> JSON logging), `projectname\incubos\src\app\api\health\route.ts` (liveness vs. readiness split).
 
 ---
 
@@ -69,27 +69,27 @@ doesn't have to invent them.
 - [ ] Write a 1-paragraph incident report (what, when, impact, fix, prevention)
 - [ ] Add the new failure mode to this runbook if not present
 - [ ] Add a regression test if possible
-- [ ] Notify the affected tenants (email template in `templates/notifications/`)
+- [ ] Notify the affected tenants (email template in `projectname\tins-kit\templates\notifications\`)
 ```
 
 ### Lesson 2 — The 5 must-have alerts (every multi-tenant consumer ships these)
 
 | Alert | Symptom | Threshold | Where it points |
 |---|---|---|---|
-| **Liveness fail** | `GET /api/health?check=liveness` ≠ 200 for 1m | 1 minute | `runbooks/app-down.md` |
-| **Readiness fail** | `GET /api/health?check=readiness` ≠ 200 for 2m | 2 minutes | `runbooks/database-unreachable.md` |
-| **Outbox stuck** | `NotificationOutbox` rows with `status='pending' AND created_at < now() - 5m` > 100 | 5 minutes | `runbooks/outbox-stuck.md` |
-| **Job queue retry-loop** | `JobQueue` rows with `attempts >= 3 AND status='pending'` > 10 | 5 minutes | `runbooks/outbox-stuck.md` |
-| **Auth fail rate** | `5xx` rate on `/api/auth/login` > 5% over 5m | 5 minutes | `runbooks/auth-down.md` |
+| **Liveness fail** | `GET /api/health?check=liveness` ≠ 200 for 1m | 1 minute | `projectname\incubos\docs\runbooks\app-down.md` |
+| **Readiness fail** | `GET /api/health?check=readiness` ≠ 200 for 2m | 2 minutes | `projectname\incubos\docs\runbooks\database-unreachable.md` |
+| **Outbox stuck** | `NotificationOutbox` rows with `status='pending' AND created_at < now() - 5m` > 100 | 5 minutes | `projectname\incubos\docs\runbooks\outbox-stuck.md` |
+| **Job queue retry-loop** | `JobQueue` rows with `attempts >= 3 AND status='pending'` > 10 | 5 minutes | `projectname\incubos\docs\runbooks\outbox-stuck.md` |
+| **Auth fail rate** | `5xx` rate on `/api/auth/login` > 5% over 5m | 5 minutes | `projectname\incubos\docs\runbooks\auth-down.md` |
 
 The **liveness** and **readiness** split is critical. Source:
-`incubos/src/app/api/health/route.ts` — liveness is `200` always (returns
+`projectname\incubos\src\app\api\health\route.ts` — liveness is `200` always (returns
 `{ status: 'ok' }`); readiness runs the DB ping and returns `503` if it fails.
 
 ### Lesson 3 — Per-tenant metrics labels
 
 Every log line and every metric carries the `tenant_id` label. The structured logger
-in `incubos/src/lib/logger.ts` uses OTel and always includes `tenant_id` in the
+in `projectname\incubos\src\lib\logger.ts` uses OTel and always includes `tenant_id` in the
 attribute set. This means the runbook's "which tenants are affected?" step is a single
 Prometheus query:
 
@@ -162,6 +162,6 @@ replace with the logger.
 
 ---
 
-*— End of `observability-first` pattern. See also: `templates/runbook-template.md`
-(to be added in a future kit release), `lib/tenant-rls/README.md` §"Per-tenant
+*— End of `observability-first` pattern. See also: `projectname\tins-kit\templates\runbook-template.md`
+(to be added in a future kit release), `projectname\tins-kit\lib\tenant-rls\README.md` §"Per-tenant
 audit."*

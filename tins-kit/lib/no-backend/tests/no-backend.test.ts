@@ -1,6 +1,6 @@
-// lib/no-backend/tests/no-backend.test.ts
+// projectname\tins-kit\lib\no-backend\tests\no-backend.test.ts
 //
-// The 3-case test suite for `lib/no-backend`:
+// The 3-case test suite for `projectname\tins-kit\lib\no-backend`:
 //   1. happy-path: useLocalState reads, writes, re-reads
 //   2. edge-case: SSR — `window` is undefined, hook returns initial value
 //   3. error-case: QuotaExceededError on setItem, surfaced as LocalStateError

@@ -1,4 +1,4 @@
-// lib/no-backend/LocalStateError.ts
+// projectname\tins-kit\lib\no-backend\LocalStateError.ts
 //
 // Typed error for localStorage failures. The two common cases:
 //   - QUOTA_EXCEEDED: user is in private mode, or storage is full

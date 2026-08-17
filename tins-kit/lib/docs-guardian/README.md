@@ -1,12 +1,12 @@
-# `lib/docs-guardian` — kit code module
+# `projectname\tins-kit\lib\docs-guardian` — kit code module
 
 > **The self-maintaining docs system.** Pure-TS types + `loadDocMap` +
 > `checkDocFreshness` + `countReferences`. The consumer's CLI script
-> (`scripts/docs-guardian.mjs`) wraps this with the filesystem scan.
+> (`projectname\tins-kit\scripts\docs-guardian.mjs`) wraps this with the filesystem scan.
 >
-> **Source:** `atal-incubation/incubos/docs/DOC-MAP.md` +
-> `atal-incubation/scripts/docs-guardian.mjs` (the canonical implementation,
-> focused). See `lib/patterns/pinned-deps.md` for the related
+> **Source:** `projectname\incubos\docs\DOC-MAP.md` +
+> `projectname\incubos\scripts\docs-guardian.mjs` (the canonical implementation,
+> focused). See `projectname\tins-kit\lib\patterns\pinned-deps.md` for the related
 > "manifest-in-lockstep" discipline.
 
 ---
@@ -15,12 +15,12 @@
 
 ```bash
 # From the kit consumer's root
-cp -r tins-kit/lib/docs-guardian/ src/lib/docs-guardian/
-cp tins-kit/scripts/docs-guardian.mjs scripts/
+cp -r projectname\tins-kit\lib\docs-guardian\ projectname\<consumer>\src\lib\docs-guardian\
+cp projectname\tins-kit\scripts\docs-guardian.mjs projectname\<consumer>\scripts\
 ```
 
-The consumer then writes a `docs/DOC-MAP.md` that maps each area to the
-doc files that must mention it, and runs `node scripts/docs-guardian.mjs`
+The consumer then writes a `projectname\<consumer>\docs\DOC-MAP.md` that maps each area to the
+doc files that must mention it, and runs `node projectname\<consumer>\scripts\docs-guardian.mjs`
 in CI to catch stale docs.
 
 ---
@@ -61,7 +61,7 @@ models'`, `'Env vars'`, `'UI pages'`, `'Cron jobs'`, `'SQL migrations'`,
 
 ### `loadDocMap(json)`
 
-Parse a JSON-serialised `DocMap` (e.g. read from `docs/DOC-MAP.json`).
+Parse a JSON-serialised `DocMap` (e.g. read from `projectname\<consumer>\docs\DOC-MAP.json`).
 Validates the shape (every entry has `docFiles` + `staleCheck`).
 
 ```ts
@@ -111,9 +111,9 @@ const count = countReferences(['/api/health', '/api/auth/login'], docText);
 
 ### 1. The DOC-MAP is the source of truth
 
-`docs/DOC-MAP.md` (or `docs/DOC-MAP.json`) is the canonical mapping. The
+`projectname\<consumer>\docs\DOC-MAP.md` (or `projectname\<consumer>\docs\DOC-MAP.json`) is the canonical mapping. The
 CLI script reads it, scans the source, scans the docs, and reports
-mismatches. The kit's `validate.mjs` checks that the DOC-MAP exists and
+mismatches. The kit's `projectname\tins-kit\scripts\validate.mjs` checks that the DOC-MAP exists and
 is non-empty.
 
 ### 2. `manual` means "human-check this"
@@ -127,7 +127,7 @@ fail.
 
 The `docs-guardian` module is pure-TS (no I/O). The CLI script does the
 I/O. The CLI script exits non-zero on any `fail` result. Consumers wire
-it into CI (the same way they wire `validate.mjs` into CI).
+it into CI (the same way they wire `projectname\tins-kit\scripts\validate.mjs` into CI).
 
 ---
 
@@ -145,12 +145,12 @@ it into CI (the same way they wire `validate.mjs` into CI).
 
 ## Tests
 
-See `tests/docs-guardian.test.ts` for the 3-case test suite: happy-path
+See `projectname\tins-kit\lib\docs-guardian\tests\docs-guardian.test.ts` for the 3-case test suite: happy-path
 (freshness check returns pass), edge-case (empty source refs), error-case
 (loadDocMap throws on malformed JSON).
 
 ---
 
-*— End of `lib/docs-guardian/README.md`. See also:
-`lib/patterns/pinned-deps.md` (the related manifest-in-lockstep discipline),
-`scripts/docs-guardian.mjs` (the CLI).*
+*— End of `projectname\tins-kit\lib\docs-guardian\README.md`. See also:
+`projectname\tins-kit\lib\patterns\pinned-deps.md` (the related manifest-in-lockstep discipline),
+`projectname\tins-kit\scripts\docs-guardian.mjs` (the CLI).*

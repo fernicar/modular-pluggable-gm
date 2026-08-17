@@ -1,15 +1,15 @@
-# `lib/tenant-rls` — kit code module
+# `projectname\tins-kit\lib\tenant-rls` — kit code module
 
 > **The "multi-tenant Postgres with RLS" kit module.** Two Prisma clients
 > (superuser + RLS-enforced), an `AsyncLocalStorage` guard, and the `withTenantTx`
 > helper that makes "forgot to add the tenant filter" a compile-time impossibility.
 >
 > **This is the CODE module.** The pattern (architect's-eye view) is at
-> `lib/patterns/two-prisma-clients.md` and `lib/patterns/multi-tenant-rls.md`.
+> `projectname\tins-kit\lib\patterns\two-prisma-clients.md` and `projectname\tins-kit\lib\patterns\multi-tenant-rls.md`.
 > Read those first; this README is the install + use guide.
 >
-> **Source:** `atal-incubation/src/lib/prisma.ts` (canonical, 254 lines), the
-> kit's own `lib/patterns/prisma-extensions-rls.md` (the recipe).
+> **Source:** `projectname\incubos\src\lib\prisma.ts` (canonical, 254 lines), the
+> kit's own `projectname\tins-kit\lib\patterns\prisma-extensions-rls.md` (the recipe).
 
 ---
 
@@ -17,10 +17,10 @@
 
 ```bash
 # From the kit consumer's root
-cp -r tins-kit/lib/tenant-rls/ src/lib/tenant-rls/
+cp -r projectname\tins-kit\lib\tenant-rls\ projectname\<consumer>\src\lib\tenant-rls\
 
 # The RLS migration
-cp tins-kit/templates/sql/rls-policies.sql prisma/migrations/<n>_enable_rls/migration.sql
+cp projectname\tins-kit\templates\sql\rls-policies.sql projectname\<consumer>\prisma\migrations\<n>_enable_rls\migration.sql
 pnpm prisma migrate dev
 ```
 
@@ -33,7 +33,7 @@ The module depends on `@prisma/client` (already required) and
 
 ### 1. Update the `TENANT_SCOPED` set
 
-Open `src/lib/tenant-rls/index.ts` and add every model in your `schema.prisma`
+Open `projectname\<consumer>\src\lib\tenant-rls\index.ts` and add every model in your `projectname\<consumer>\prisma\schema.prisma`
 that has a `tenantId` column to the `TENANT_SCOPED` set:
 
 ```ts
@@ -44,12 +44,12 @@ const TENANT_SCOPED = new Set<string>([
 ]);
 ```
 
-The kit's `scripts/validate.mjs` checks this set against `schema.prisma` on
+The kit's `projectname\tins-kit\scripts\validate.mjs` checks this set against `schema.prisma` on
 every validate run. If the set is out of sync, the validator fails.
 
 ### 2. Apply the RLS migration
 
-Run the migration from `templates/sql/rls-policies.sql`. It enables RLS on
+Run the migration from `projectname\tins-kit\templates\sql\rls-policies.sql`. It enables RLS on
 every table in the `TENANT_SCOPED` set + creates the per-tenant policies.
 
 ### 3. Wire up your session middleware
@@ -78,9 +78,9 @@ The superuser Prisma client. Connects as the role defined in `DATABASE_URL`,
 which has `BYPASSRLS`. Use for cross-tenant operations.
 
 **Allowed in:**
-- `src/app/api/superadmin/*` (guarded by SUPER_ADMIN middleware)
-- `src/lib/seed.ts`
-- `scripts/migration-runner.mjs`
+- `projectname\<consumer>\src\app\api\superadmin\*` (guarded by SUPER_ADMIN middleware)
+- `projectname\<consumer>\src\lib\seed.ts`
+- `projectname\<consumer>\scripts\migration-runner.mjs`
 - The `withTenantTx` helper itself
 
 **The kit's `selftest` greps for `basePrisma` usage and flags any call site
@@ -167,7 +167,7 @@ Every `basePrisma` call site is a known escape hatch. The selftest greps for
 `basePrisma` and fails if a new call site is added without justification.
 
 If you need a new cross-tenant operation:
-1. Add the call site to `src/app/api/superadmin/*` (guarded by middleware).
+1. Add the call site to `projectname\<consumer>\src\app\api\superadmin\*` (guarded by middleware).
 2. Add a comment explaining why this needs to bypass RLS.
 3. Update the selftest's approved-list regex.
 
@@ -211,13 +211,13 @@ PR. The validator's §8.2 check fails otherwise.
 
 ## Tests
 
-See `tests/tenant-rls.test.ts` for the 3-case test suite: happy-path
+See `projectname\tins-kit\lib\tenant-rls\tests\tenant-rls.test.ts` for the 3-case test suite: happy-path
 (withTenantTx scopes the query), error-case (calling restrictedPrisma
 outside withTenantTx throws), cross-tenant-isolation-case (a query with a
 different tenantId returns zero rows, not the other tenant's rows).
 
 ---
 
-*— End of `lib/tenant-rls/README.md`. See also: `lib/patterns/two-prisma-clients.md`,
-`lib/patterns/multi-tenant-rls.md`, `lib/patterns/prisma-extensions-rls.md`,
-`templates/sql/rls-policies.sql`.*
+*— End of `projectname\tins-kit\lib\tenant-rls\README.md`. See also: `projectname\tins-kit\lib\patterns\two-prisma-clients.md`,
+`projectname\tins-kit\lib\patterns\multi-tenant-rls.md`, `projectname\tins-kit\lib\patterns\prisma-extensions-rls.md`,
+`projectname\tins-kit\templates\sql\rls-policies.sql`.*

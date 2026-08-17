@@ -1,8 +1,8 @@
 # tins-kit — Context
 
 > **The "why" file.** What tins-kit is, why it exists, what its role is in the bigger
-> picture. Read this for orientation. The "what to do" is `HANDOVER.md`. The "how to
-> behave" is `AGENTS.md`. The "what to build" is `SPEC.md`.
+> picture. Read this for orientation. The "what to do" is `projectname\tins-kit\HANDOVER.md`. The "how to
+> behave" is `projectname\tins-kit\AGENTS.md`. The "what to build" is `projectname\tins-kit\SPEC.md`.
 
 ---
 
@@ -10,20 +10,20 @@
 
 **tins-kit** is a library of TINS (There Is No Source) patterns, prompts, schemas,
 scripts, and templates, consumed by new TINS projects. It is itself a TINS project —
-its own `SPEC.md` follows the methodology, its own `HANDOVER.md` tracks its work
+its own `projectname\tins-kit\SPEC.md` follows the methodology, its own `projectname\tins-kit\HANDOVER.md` tracks its work
 queue, and changes to the kit go through the spec first.
 
 The kit is informed by **three real reference projects**:
 
 | Reference project | Domain | Stack | What the kit absorbed |
 |---|---|---|---|
-| `archive/exam-forge-reference/` | Education (study / drill / exam) | Vite + React + localStorage | The methodology itself: locked-decisions table, validator discipline, "cheapest version" line, role-separation pattern (Builder / Reviewer / Maintainer) |
-| `Jayshankar/` (at the workspace root) | Retail (fish wholesale inventory) | Vite + React + Supabase + PWA | The 3-mode lifecycle (Demo → Pilot → Production), demo-data pattern (real-schema, fake-content), append-only audit log, per-batch pricing, FIFO algorithms |
-| `archive/atal-incubation-reference/` | SaaS (multi-tenant incubation management) | Next.js + Prisma + Postgres + RLS + ERPNext | The multi-tenant RLS primitive (two-Prisma-clients + `app.current_tenant` + `withTenantTx`), self-maintaining docs system (`DOC-MAP` + `docs-guardian` + `docs-update`), TRAININGS handbook, money-as-Decimal standing rule |
+| `projectname\tins-kit\archive\exam-forge-reference\` | Education (study / drill / exam) | Vite + React + localStorage | The methodology itself: locked-decisions table, validator discipline, "cheapest version" line, role-separation pattern (Builder / Reviewer / Maintainer) |
+| `projectname\Jayshankar\` (at the workspace root) | Retail (fish wholesale inventory) | Vite + React + Supabase + PWA | The 3-mode lifecycle (Demo → Pilot → Production), demo-data pattern (real-schema, fake-content), append-only audit log, per-batch pricing, FIFO algorithms |
+| `projectname\tins-kit\archive\atal-incubation-reference\` | SaaS (multi-tenant incubation management) | Next.js + Prisma + Postgres + RLS + ERPNext | The multi-tenant RLS primitive (two-Prisma-clients + `app.current_tenant` + `withTenantTx`), self-maintaining docs system (`DOC-MAP` + `docs-guardian` + `docs-update`), TRAININGS handbook, money-as-Decimal standing rule |
 
 The kit's value is the **intersection** of patterns that recur in 2+ projects. Three
 patterns are explicitly **rejected** because they appeared in one project and were
-themselves mistakes (see `SPEC.md` §0.4 for the full matrix).
+themselves mistakes (see `projectname\tins-kit\SPEC.md` §0.4 for the full matrix).
 
 ## Why it exists
 
@@ -47,22 +47,22 @@ mandate an all-or-nothing adoption.
 
 | Layer | What it provides | Why |
 |---|---|---|
-| **Prompts** | `SPEC-AUTHOR.md` (the interview-first entry point), `BUILDER-REVIEW-TEMPLATE.md`, `REVIEWER-REVIEW-TEMPLATE.md`, `INTERVIEW-CHECKLIST.md` | Every LLM session working on a consumer project needs an entry point. The prompt is the entry point. |
+| **Prompts** | `projectname\tins-kit\prompts\SPEC-AUTHOR.md` (the interview-first entry point), `projectname\tins-kit\prompts\BUILDER-REVIEW-TEMPLATE.md`, `projectname\tins-kit\prompts\REVIEWER-REVIEW-TEMPLATE.md`, `projectname\tins-kit\prompts\INTERVIEW-CHECKLIST.md` | Every LLM session working on a consumer project needs an entry point. The prompt is the entry point. |
 | **Schemas** | JSON Schemas for the TINS markers, the locked-decisions table, the HANDOVER header, the minimum viable spec shape | Static validation of every artefact a consumer produces. The "is this a TINS spec?" check. |
-| **Lib** | Framework-agnostic reusable code with tests + READMEs: `no-backend/`, `tenant-rls/`, `audit-viewer/`, `docs-guardian/`, `pwa-config/`, `money-as-decimal/`, `auth-shell/` | The "how" of the patterns. Each module is opt-in; the consumer picks. |
-| **Scripts** | Zero-dependency Node ESM: `validate.mjs`, `selftest.mjs`, `migration-runner.mjs`, `docs-guardian.mjs`, `docs-update.mjs`, `new-project.mjs`, `decision-log.mjs` | The gate. All run before `npm install`. The validator + selftest are the proof that the kit is a kit, not a wishlist. |
-| **Templates** | The skeleton: `SPEC.md`, `HANDOVER.md`, `AGENTS.md`, `TRAININGS.md`, `BUILDER-DECISIONS-REVIEW.md`, `REVIEWER-DECISIONS-REVIEW.md`, plus Zod / SQL / ESLint snippets | The shape a new consumer fills in. Templates enforce the methodology by being the default. |
+| **Lib** | Framework-agnostic reusable code with tests + READMEs: `projectname\tins-kit\lib\no-backend\`, `projectname\tins-kit\lib\tenant-rls\`, `projectname\tins-kit\lib\audit-viewer\`, `projectname\tins-kit\lib\docs-guardian\`, `projectname\tins-kit\lib\pwa-config\`, `projectname\tins-kit\lib\money-as-decimal\`, `projectname\tins-kit\lib\auth-shell\` | The "how" of the patterns. Each module is opt-in; the consumer picks. |
+| **Scripts** | Zero-dependency Node ESM: `projectname\tins-kit\scripts\validate.mjs`, `projectname\tins-kit\scripts\selftest.mjs`, `projectname\tins-kit\scripts\migration-runner.mjs`, `projectname\tins-kit\scripts\docs-guardian.mjs`, `projectname\tins-kit\scripts\docs-update.mjs`, `projectname\tins-kit\scripts\new-project.mjs`, `projectname\tins-kit\scripts\decision-log.mjs` | The gate. All run before `npm install`. The validator + selftest are the proof that the kit is a kit, not a wishlist. |
+| **Templates** | The skeleton: `projectname\tins-kit\templates\SPEC.md`, `projectname\tins-kit\templates\HANDOVER.md`, `projectname\tins-kit\templates\AGENTS.md`, `projectname\tins-kit\templates\TRAININGS.md`, `projectname\tins-kit\templates\BUILDER-DECISIONS-REVIEW.md`, `projectname\tins-kit\templates\REVIEWER-DECISIONS-REVIEW.md`, plus Zod / SQL / ESLint snippets | The shape a new consumer fills in. Templates enforce the methodology by being the default. |
 
 ## The 16 locked decisions
 
-See `SPEC.md` §0.2 for the full table. The 7 most consequential:
+See `projectname\tins-kit\SPEC.md` §0.2 for the full table. The 7 most consequential:
 
 - **D1** — Kit is **files**, not a runtime dep. Consumers vendor or submodule.
   Picked because zero-dep scripts + the atal-incubation TINS-MCP review finding
   that the LLM is the generator, not the runtime.
-- **D3** — `scripts/` is **zero-dependency** Node ESM, built-ins only.
+- **D3** — `projectname\tins-kit\scripts\` is **zero-dependency** Node ESM, built-ins only.
   Carried from exam-forge.
-- **D5** — `lib/` is **framework-agnostic where possible**, thin adapter layer
+- **D5** — `projectname\tins-kit\lib\` is **framework-agnostic where possible**, thin adapter layer
   where not. The three reference projects use three stacks; the kit serves all.
 - **D7** — Validator ships with a **self-test that proves it fails on known
   defects**. Exam-forge's #1 finding — a checker nobody has watched fail is
@@ -72,32 +72,32 @@ See `SPEC.md` §0.2 for the full table. The 7 most consequential:
 - **D13** — **Money is `Decimal`, never `Float`**. Consumers whose domain has
   money adopt this.
 - **D14** — **Multi-tenant RLS is opt-in**, not the default. Single-user apps
-  skip it; multi-tenant SaaS apps adopt `lib/tenant-rls/`.
+  skip it; multi-tenant SaaS apps adopt `projectname\tins-kit\lib\tenant-rls\`.
 
 ## What this is NOT
 
 - **Not a runtime dependency.** Consumers do not `npm install tins-kit`. They
-  vendor the files (git submodule, file copy, or `scripts/new-project.mjs`).
+  vendor the files (git submodule, file copy, or `projectname\tins-kit\scripts\new-project.mjs`).
 - **Not a UI library.** It ships patterns, not components.
 - **Not a code generator.** The LLM is the generator (per atal-incubation
   TINS-MCP review). The kit ships the prompts the LLM uses.
 - **Not a hosting target.** Consumers pick their own.
 - **Not a "TINS-certified" mark.** The kit's quality is proven by the reference
   projects that adopted it, not by a badge.
-- **Not a multi-language project.** `prompts/SPEC-AUTHOR.md` is English. Future
+- **Not a multi-language project.** `projectname\tins-kit\prompts\SPEC-AUTHOR.md` is English. Future
   versions may add Hindi or Tamil.
 
 ## Current state
 
-- **Meta-specs are flushed:** `SPEC.md` (750 lines), `HANDOVER.md` (157 lines),
-  `AGENTS.md` (99 lines), `context.md` (this file).
+- **Meta-specs are flushed:** `projectname\tins-kit\SPEC.md` (750 lines), `projectname\tins-kit\HANDOVER.md` (157 lines),
+  `projectname\tins-kit\AGENTS.md` (99 lines), `projectname\tins-kit\context.md` (this file).
 - **Kit components are empty skeletons** awaiting W1–W9 implementation. The kit
   is currently a spec without a validator — the same failure mode the kit
   itself is supposed to prevent.
-- **W1 (the gate) is next:** `prompts/SPEC-AUTHOR.md` adapted from
-  `archive/exam-forge-reference/`, the `templates/`, `scripts/validate.mjs`,
-  `scripts/selftest.mjs`, `scripts/new-project.mjs`. Done when
-  `node scripts/validate.mjs --spec tins-kit/SPEC.md` exits 0.
+- **W1 (the gate) is next:** `projectname\tins-kit\prompts\SPEC-AUTHOR.md` adapted from
+  `projectname\tins-kit\archive\exam-forge-reference\`, the `projectname\tins-kit\templates\`, `projectname\tins-kit\scripts\validate.mjs`,
+  `projectname\tins-kit\scripts\selftest.mjs`, `projectname\tins-kit\scripts\new-project.mjs`. Done when
+  `node projectname\tins-kit\scripts\validate.mjs --spec projectname\tins-kit\SPEC.md` exits 0.
 
 ## The bigger picture
 
@@ -116,24 +116,24 @@ model.
 
 | File | Purpose |
 |---|---|
-| `SPEC.md` | The canonical spec (750 lines, 16 decisions, 12 acceptance criteria) |
-| `HANDOVER.md` | The work system (W1–W9 queue, gotchas, state snapshot, protocol) |
-| `AGENTS.md` | 1-page LLM onboarding (standing rules, ask-vs-try) |
-| `context.md` | This file — the "why" |
-| `prompts/` | Layer 1 — the entry points for every LLM session (W1) |
-| `schemas/` | Layer 2 — static validation of artefacts (W2) |
-| `lib/` | Layer 3 — reusable code, opt-in per consumer (W3–W6) |
-| `scripts/` | Layer 4 — the gate, all zero-dep (W1) |
-| `templates/` | Layer 5 — the skeleton a new consumer fills in (W1–W2) |
-| `docs/` | Documentation: `WORKFLOW.md`, `LIBRARY-CONVENTIONS.md`, `KITTING.md` |
-| `tests/` | The kit's own smoke test (`kit-smoke.mjs`) |
-| `archive/` | Read-only reference projects (exam-forge, atal-incubation) |
+| `projectname\tins-kit\SPEC.md` | The canonical spec (750 lines, 16 decisions, 12 acceptance criteria) |
+| `projectname\tins-kit\HANDOVER.md` | The work system (W1–W9 queue, gotchas, state snapshot, protocol) |
+| `projectname\tins-kit\AGENTS.md` | 1-page LLM onboarding (standing rules, ask-vs-try) |
+| `projectname\tins-kit\context.md` | This file — the "why" |
+| `projectname\tins-kit\prompts\` | Layer 1 — the entry points for every LLM session (W1) |
+| `projectname\tins-kit\schemas\` | Layer 2 — static validation of artefacts (W2) |
+| `projectname\tins-kit\lib\` | Layer 3 — reusable code, opt-in per consumer (W3–W6) |
+| `projectname\tins-kit\scripts\` | Layer 4 — the gate, all zero-dep (W1) |
+| `projectname\tins-kit\templates\` | Layer 5 — the skeleton a new consumer fills in (W1–W2) |
+| `projectname\tins-kit\docs\` | Documentation: `projectname\tins-kit\docs\WORKFLOW.md`, `projectname\tins-kit\docs\LIBRARY-CONVENTIONS.md`, `projectname\tins-kit\docs\KITTING.md` |
+| `projectname\tins-kit\tests\` | The kit's own smoke test (`projectname\tins-kit\tests\kit-smoke.mjs`) |
+| `projectname\tins-kit\archive\` | Read-only reference projects (exam-forge, atal-incubation) |
 
 ## When you start
 
-1. Read `HANDOVER.md` (5 min context).
-2. Read `SPEC.md` §0 (the 16 locked decisions, 10 min).
-3. Read `AGENTS.md` for the standing rules.
-4. Read the W item you're working on in `HANDOVER.md` §5.
+1. Read `projectname\tins-kit\HANDOVER.md` (5 min context).
+2. Read `projectname\tins-kit\SPEC.md` §0 (the 16 locked decisions, 10 min).
+3. Read `projectname\tins-kit\AGENTS.md` for the standing rules.
+4. Read the W item you're working on in `projectname\tins-kit\HANDOVER.md` §5.
 5. If you need to amend the spec, follow the interview-first rule (D12). The
-   interview is in `SPEC.md` §0.1; the formal prompt lands in W1.
+   interview is in `projectname\tins-kit\SPEC.md` §0.1; the formal prompt lands in W1.

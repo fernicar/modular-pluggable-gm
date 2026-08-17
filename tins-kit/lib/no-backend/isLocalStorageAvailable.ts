@@ -1,4 +1,4 @@
-// lib/no-backend/isLocalStorageAvailable.ts
+// projectname\tins-kit\lib\no-backend\isLocalStorageAvailable.ts
 //
 // Detect whether localStorage is actually available. Returns false in:
 //   - SSR (no window object)

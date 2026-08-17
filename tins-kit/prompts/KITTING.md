@@ -1,12 +1,12 @@
 # Prompt: KITTING
 
-> **When a contributor wants to add a new `lib/patterns/<name>.md` to the kit, they
+> **When a contributor wants to add a new `projectname\tins-kit\lib\patterns\<name>.md` to the kit, they
 > run this prompt.** Closes the "evergrowing project" loop: every consumer project
 > that crystallises a new lesson can contribute it back to the kit via this prompt.
 >
-> **Source:** `tins-kit/docs/KITTING.md` (the human-facing version of this prompt —
+> **Source:** `projectname\tins-kit\docs\KITTING.md` (the human-facing version of this prompt —
 > this prompt is the *machine-facing* one that an LLM session executes), the
-> `tins-kit/AGENTS.md` §3 standing rule "every new pattern must come with a §0
+> `projectname\tins-kit\AGENTS.md` §3 standing rule "every new pattern must come with a §0
 > 'Why this exists' + a worked example from a reference project + a validator check
 > + a self-test case."
 
@@ -27,39 +27,39 @@ The new pattern must:
    implements the pattern).
 
 If you can't tick all 3 boxes, the pattern isn't ready for the kit yet. Add it
-to `docs/GAP-ANALYSIS.md` as a "future" gap, and revisit later.
+to `projectname\tins-kit\docs\GAP-ANALYSIS.md` as a "future" gap, and revisit later.
 
 ---
 
 ## The prompt
 
 ```
-You are adding a new pattern to `tins-kit`, the evergrowing TINS kit. The kit
+You are adding a new pattern to `projectname\tins-kit`, the evergrowing TINS kit. The kit
 is itself a TINS project — it consumes its own methodology per §0.2 D2. The new
 pattern must follow the kit's conventions exactly.
 
 The pattern is: <NAME>
 The pattern is observed in: <reference projects, with file paths>
-The pattern is a / an: <doc-only recipe in `lib/patterns/<name>.md`> OR
-                          <code module in `lib/<name>/`> OR
+The pattern is a / an: <doc-only recipe in `projectname\tins-kit\lib\patterns\<name>.md`> OR
+                          <code module in `projectname\tins-kit\lib\<name>\`> OR
                           <both: a doc + a code module>
 
 ---
 
 ## Step 1 — Pick the right shape
 
-**Doc-only (`lib/patterns/<name>.md`)** if the pattern is a "how to think about
+**Doc-only (`projectname\tins-kit\lib\patterns\<name>.md`)** if the pattern is a "how to think about
 X" — the architect's-eye view. Examples: `two-prisma-clients.md`,
 `cross-tenant-404.md`, `fifo-cascade-algorithm.md`.
 
-**Code module (`lib/<name>/` with `index.ts` + `README.md` + `tests/`)** if the
+**Code module (`projectname\tins-kit\lib\<name>\` with `index.ts` + `README.md` + `tests/`)** if the
 pattern is a "give me the code" — a reusable function / class / SQL file the
-consumer can import. Examples: `lib/no-backend/`, `lib/money-as-decimal/`,
-`lib/tenant-rls/`.
+consumer can import. Examples: `projectname\tins-kit\lib\no-backend\`, `projectname\tins-kit\lib\money-as-decimal\`,
+`projectname\tins-kit\lib\tenant-rls\`.
 
 **Both** if the pattern is large enough to warrant an architect's-eye view AND
 a code drop-in. Example: the `two-prisma-clients` pattern has a
-`lib/patterns/two-prisma-clients.md` (the why) AND a `lib/tenant-rls/` (the
+`projectname\tins-kit\lib\patterns\two-prisma-clients.md` (the why) AND a `projectname\tins-kit\lib\tenant-rls\` (the
 code).
 
 For a doc-only pattern, skip to Step 2. For a code module or both, go through
@@ -69,7 +69,7 @@ Steps 2–5.
 
 ## Step 2 — Doc structure (for doc-only OR the doc-half of "both")
 
-The new `lib/patterns/<name>.md` MUST follow this template exactly:
+The new `projectname\tins-kit\lib\patterns\<name>.md` MUST follow this template exactly:
 
 ```md
 # `<name>` — kit pattern
@@ -126,7 +126,7 @@ Open with a "this is what the pattern is" sentence, then explain.>
 *— End of `<name>` pattern. See also: <links to 2–4 related patterns>.*
 ```
 
-DO NOT deviate from this structure. The kit's `validate.mjs` script parses
+DO NOT deviate from this structure. The kit's `projectname\tins-kit\scripts\validate.mjs` script parses
 each pattern file and checks for the `## 0`, `## 1.`, `## 2.`, `## 3.`
 headings and the "End of" footer. If a new pattern is missing any of these,
 the validator fails.
@@ -135,7 +135,7 @@ the validator fails.
 
 ## Step 3 — Code module structure (for code module OR the code-half of "both")
 
-The new `lib/<name>/` MUST follow this layout:
+The new `projectname\tins-kit\lib\<name>\` MUST follow this layout:
 
 ```
 lib/<name>/
@@ -157,8 +157,8 @@ const amt = money.from('100.00');
 const formatted = money.formatINR(amt);
 ```
 
-`README.md` MUST follow the `lib/<name>/README.md` template (see
-`docs/LIBRARY-CONVENTIONS.md` for the full template).
+`README.md` MUST follow the `projectname\tins-kit\lib\<name>\README.md` template (see
+`projectname\tins-kit\docs\LIBRARY-CONVENTIONS.md` for the full template).
 
 `tests/<name>.test.ts` MUST have at least 3 cases: one happy-path, one
 edge-case, one error-case. The test runner is the consumer's choice (vitest,
@@ -168,10 +168,10 @@ jest, node:test).
 
 ## Step 4 — Add the validator check (mandatory)
 
-Open `scripts/validate.mjs`. Add a new check to the appropriate section (§8.1
+Open `projectname\tins-kit\scripts\validate.mjs`. Add a new check to the appropriate section (§8.1
 for spec structure, §8.2 for kit inventory, §8.3 for consumer code, §8.4 for
 hygiene, §8.5 for self-application). The check verifies the new pattern
-exists, has the right structure, and is referenced in `SPEC.md` §0.4.
+exists, has the right structure, and is referenced in `projectname\tins-kit\SPEC.md` §0.4.
 
 For a new pattern `<name>`, the validator check is:
 
@@ -192,13 +192,13 @@ for (const required of ['## 0. Why this exists', '## 1. The 3 lessons',
 ```
 
 If the pattern is a code module, add a §8.2 check that verifies the
-`lib/<name>/{index.ts,README.md,tests/<name>.test.ts}` triad.
+`projectname\tins-kit\lib\<name>\{index.ts,README.md,tests\<name>.test.ts}` triad.
 
 ---
 
 ## Step 5 — Add the self-test case (mandatory)
 
-Open `scripts/selftest.mjs`. Add a new case to the appropriate section
+Open `projectname\tins-kit\scripts\selftest.mjs`. Add a new case to the appropriate section
 (pattern-shape, code-module, integration, or end-to-end). The case verifies
 the new pattern's behaviour using a minimal in-memory fixture.
 
@@ -240,7 +240,7 @@ Example (code module):
 
 ## Step 6 — Update SPEC.md (mandatory)
 
-Open `tins-kit/SPEC.md` and:
+Open `projectname\tins-kit\SPEC.md` and:
 
 1. Add a new locked decision D<N+1> in §0.2 (the "kit ships <name> pattern" row).
 2. Add a row to the §0.4 absorption table: "Pattern <name> absorbed from
@@ -257,7 +257,7 @@ and §4.1.
 
 ## Step 7 — Update HANDOVER.md (mandatory)
 
-Open `tins-kit/HANDOVER.md`:
+Open `projectname\tins-kit\HANDOVER.md`:
 
 1. Mark the W<n> task as ✅ done with the date.
 2. Update the §8 state snapshot: "kit now has <N+1> patterns, <M+1> code
@@ -273,20 +273,20 @@ Open `tins-kit/HANDOVER.md`:
 Add a new D<N> entry documenting the "kit now ships <name> pattern" decision,
 with cross-references to:
 
-- `lib/patterns/<name>.md` (the doc)
-- `lib/<name>/` (the code, if any)
-- `scripts/validate.mjs` §8.X (the validator check)
-- `scripts/selftest.mjs` case <id> (the self-test case)
-- `SPEC.md` §0.2 D<N+1>, §0.4, §2, §4.1, §8.X (the spec updates)
+- `projectname\tins-kit\lib\patterns\<name>.md` (the doc)
+- `projectname\tins-kit\lib\<name>\` (the code, if any)
+- `projectname\tins-kit\scripts\validate.mjs` §8.X (the validator check)
+- `projectname\tins-kit\scripts\selftest.mjs` case <id> (the self-test case)
+- `projectname\tins-kit\SPEC.md` §0.2 D<N+1>, §0.4, §2, §4.1, §8.X (the spec updates)
 
 ---
 
 ## Step 9 — Run the gate
 
 ```bash
-cd tins-kit
-node scripts/validate.mjs
-node scripts/selftest.mjs
+cd projectname\tins-kit
+node projectname\tins-kit\scripts\validate.mjs
+node projectname\tins-kit\scripts\selftest.mjs
 ```
 
 Both must pass green. If either fails, fix the issue (most often: a missing
@@ -296,11 +296,11 @@ section header, a missing cross-reference, a typo in the file name) and re-run.
 
 ## Step 10 — Commit and report
 
-Update the kit's `HANDOVER.md` "Last updated" and "Last worked on by"
+Update the kit's `projectname\tins-kit\HANDOVER.md` "Last updated" and "Last worked on by"
 headers. Send a short summary to the user: what was added, where, why.
 
 ---
 
-*— End of `KITTING` prompt. See also: `docs/KITTING.md` (the human-facing
-version), `docs/LIBRARY-CONVENTIONS.md` (the code module template),
-`prompts/SPEC-AUTHOR.md` (the spec-writing flow that consumes new patterns).*
+*— End of `KITTING` prompt. See also: `projectname\tins-kit\docs\KITTING.md` (the human-facing
+version), `projectname\tins-kit\docs\LIBRARY-CONVENTIONS.md` (the code module template),
+`projectname\tins-kit\prompts\SPEC-AUTHOR.md` (the spec-writing flow that consumes new patterns).*

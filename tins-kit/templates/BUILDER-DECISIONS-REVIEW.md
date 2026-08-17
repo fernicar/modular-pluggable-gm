@@ -23,7 +23,7 @@ A **build decision** is any non-obvious choice the builder made that:
 - "We split the seed into 3 files because re-running a 1000-row INSERT in one go..."
 
 **Examples that DON'T belong here:**
-- "We chose Vite" — that's in `SPEC.md` §0.2 (locked decision)
+- "We chose Vite" — that's in `projectname\<consumer>\SPEC.md` §0.2 (locked decision)
 - "We chose to use `const` instead of `let`" — too small
 - "We wrote 50 lines of code" — not a decision
 
@@ -32,7 +32,7 @@ A **build decision** is any non-obvious choice the builder made that:
 ## When to write an entry
 
 Write one when:
-- You amended `SPEC.md` (any section, including §0.2)
+- You amended `projectname\<consumer>\SPEC.md` (any section, including §0.2)
 - You hit a bug, surfaced the root cause, and fixed it (a "lessons learned" entry)
 - You made a non-obvious implementation choice (e.g. "we use feature X over Y because Z")
 - A reviewer session flagged a build decision the builder should record
@@ -100,7 +100,7 @@ without involving Supabase Auth.
 
 **This is also a kit-level lesson.** The pattern "drop the FK, use triggers for auth→public
 mapping" is non-obvious and any Supabase consumer with a seed would hit the same bug. The
-next kit iteration (W2) should ship this as `tins-kit/lib/patterns/supabase-auth-trigger.md`.
+next kit iteration (W2) should ship this as `projectname\tins-kit\lib\patterns\supabase-auth-trigger.md`.
 ```
 
 ---
@@ -112,7 +112,7 @@ next kit iteration (W2) should ship this as `tins-kit/lib/patterns/supabase-auth
 2. **When you make a new decision:** append a new "Decision N+1" entry. Don't renumber.
 3. **When you amend the spec:** write the decision in this file *at the same time* you
    edit the spec. Cross-link from the spec if the decision is consequential
-   (e.g. "See BUILDER-DECISIONS-REVIEW.md decision 8 for the FK-drop rationale").
+   (e.g. "See `projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md` decision 8 for the FK-drop rationale").
 4. **When you hit a bug:** the root-cause analysis goes here, not in a Slack thread
    or a commit message. Commits are short; this file is the long-form record.
 5. **When you wrap a mode (Demo → Pilot, Pilot → Production):** this file is the
@@ -123,14 +123,14 @@ next kit iteration (W2) should ship this as `tins-kit/lib/patterns/supabase-auth
 
 ## Cross-references
 
-- `tins-kit/HANDOVER.md` §7 — the handover protocol that mandates this file
-- `tins-kit/SPEC.md` §0.2 — locked decisions go in the spec; build decisions go here
-- `tins-kit/templates/REVIEWER-DECISIONS-REVIEW.md` — meta-review (end-of-mode)
-- `tins-kit/templates/TRAININGS.md` — debugging-wisdom handbook (symptom-driven)
-- A worked-example of 11 real decisions: `Jayshankar/BUILDER-DECISIONS-REVIEW.md`
+- `projectname\tins-kit\HANDOVER.md` §7 — the handover protocol that mandates this file
+- `projectname\tins-kit\SPEC.md` §0.2 — locked decisions go in the spec; build decisions go here
+- `projectname\tins-kit\templates\REVIEWER-DECISIONS-REVIEW.md` — meta-review (end-of-mode)
+- `projectname\tins-kit\templates\TRAININGS.md` — debugging-wisdom handbook (symptom-driven)
+- A worked-example of 11 real decisions: `projectname\Jayshankar\BUILDER-DECISIONS-REVIEW.md`
 
 ---
 
 *Template version 1. Last updated 2026-08-06. Source: the W1.5 Jayshankar decisions
-that proved the pattern works. See `tins-kit/lib/patterns/supabase-auth-trigger.md`
+that proved the pattern works. See `projectname\tins-kit\lib\patterns\supabase-auth-trigger.md`
 for the Supabase-specific pattern that decision 8, 10, 11 crystallised into.*

@@ -1,11 +1,11 @@
-// lib/audit-viewer/index.ts
+// projectname\tins-kit\lib\audit-viewer\index.ts
 //
 // The "read-only audit log table" kit module. Pure-TS types + a small render
 // function (the consumer's framework adapter layer wires it into React /
 // SolidJS / Vue / Svelte).
 //
-// Source: atal-incubation (the full audit log table UI; this is the focused
-// 1-page drop-in extracted from it). See lib/patterns/append-only-audit-log.md
+// Source: projectname\incubos (the full audit log table UI; this is the focused
+// 1-page drop-in extracted from it). See projectname\tins-kit\lib\patterns\append-only-audit-log.md
 // for the trigger and policy side; this module is the consumer-facing reader.
 
 export interface AuditLogEntry {

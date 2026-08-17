@@ -4,7 +4,7 @@
 > building an offline write-queue.** Three layers: a hook, a banner, a
 > form-level guard. Self-contained.
 >
-> **Source:** Jayshankar decisions 26 (PWA config) and 27 (offline
+> **Source:** `projectname\Jayshankar` decisions 26 (PWA config) and 27 (offline
 > detection). The "PWA + read-only offline" stance is SPEC D6, common
 > to many TINS consumers (wholesale inventory, field inspections,
 > inventory audits).
@@ -150,7 +150,7 @@ export default defineConfig({
 ### Step 2: the online-status hook
 
 ```ts
-// src/lib/online.ts
+// projectname\Jayshankar\src\lib\online.ts
 import { useEffect, useState } from 'react';
 
 export function useOnlineStatus(): boolean {
@@ -174,7 +174,7 @@ export function useOnlineStatus(): boolean {
 ### Step 3: the offline banner
 
 ```tsx
-// src/components/OfflineBanner.tsx
+// projectname\Jayshankar\src\components\OfflineBanner.tsx
 import { useOnlineStatus } from '../lib/online';
 
 export default function OfflineBanner() {
@@ -198,7 +198,7 @@ export default function OfflineBanner() {
 ### Step 4: wire the banner into the layout
 
 ```tsx
-// src/components/Layout.tsx
+// projectname\Jayshankar\src\components\Layout.tsx
 import OfflineBanner from './OfflineBanner';
 
 export default function Layout({ user, children }) {
@@ -215,7 +215,7 @@ export default function Layout({ user, children }) {
 ### Step 5: form-level guard (apply to every mutation form)
 
 ```tsx
-// src/pages/SomeMutationForm.tsx
+// projectname\Jayshankar\src\pages\SomeMutationForm.tsx
 import { useOnlineStatus } from '../lib/online';
 
 export default function SomeMutationForm() {
@@ -250,7 +250,7 @@ export default function SomeMutationForm() {
 ### Step 6: the icon
 
 ```svg
-<!-- public/icon.svg (an SVG icon, maskable-safe) -->
+<!-- projectname\Jayshankar\public\icon.svg (an SVG icon, maskable-safe) -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" rx="96" ry="96" fill="#4f46e5"/>
   <!-- app-specific mark -->
@@ -265,7 +265,7 @@ Reference it from `index.html`:
 ### Step 7: validator checks (optional but recommended)
 
 ```js
-// scripts/validate.mjs
+// projectname\tins-kit\scripts\validate.mjs
 const jsPwaOffline = {
   name: 'js-pwa-offline-banner',
   check(content) {
@@ -330,15 +330,15 @@ const jsPwaOffline = {
 
 ## 5. Cross-references
 
-- Jayshankar BUILDER-DECISIONS-REVIEW decision 26 — the PWA config
+- `projectname\Jayshankar\BUILDER-DECISIONS-REVIEW.md` decision 26 — the PWA config
   rationale.
-- Jayshankar BUILDER-DECISIONS-REVIEW decision 27 — the 3-layer
+- `projectname\Jayshankar\BUILDER-DECISIONS-REVIEW.md` decision 27 — the 3-layer
   offline detection rationale.
-- Jayshankar `vite.config.ts` — the worked example.
-- Jayshankar `src/lib/online.ts` + `src/components/OfflineBanner.tsx`
+- `projectname\Jayshankar\vite.config.ts` — the worked example.
+- `projectname\Jayshankar\src\lib\online.ts` + `projectname\Jayshankar\src\components\OfflineBanner.tsx`
   + the 4 form files — the worked example.
-- Jayshankar `public/icon.svg` — the maskable-safe SVG icon pattern.
+- `projectname\Jayshankar\public\icon.svg` — the maskable-safe SVG icon pattern.
 
 ---
 
-*— End of `pwa-offline-graceful` pattern. See also: `docs/GAP-ANALYSIS.md` (the source projects) and the other patterns in `lib/patterns/`.*
+*— End of `pwa-offline-graceful` pattern. See also: `projectname\tins-kit\docs\GAP-ANALYSIS.md` (the source projects) and the other patterns in `projectname\tins-kit\lib\patterns\`.*

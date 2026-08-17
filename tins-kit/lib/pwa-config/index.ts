@@ -1,4 +1,4 @@
-// lib/pwa-config/index.ts
+// projectname\tins-kit\lib\pwa-config\index.ts
 //
 // The "offline-capable PWA" kit module. Provides:
 //   - withPwa: a Vite-plugin wrapper for `vite-plugin-pwa`
@@ -6,8 +6,8 @@
 //   - OfflineBanner: a small React component (matches the spec's
 //     "stale data — read only" wording)
 //
-// Source: Jayshankar/src/lib/online.ts + src/components/OfflineBanner.tsx
-// (the canonical implementation). See lib/patterns/pwa-offline-graceful.md
+// Source: projectname\Jayshankar\src\lib\online.ts + projectname\Jayshankar\src\components\OfflineBanner.tsx
+// (the canonical implementation). See projectname\tins-kit\lib\patterns\pwa-offline-graceful.md
 // for the architect's-eye view.
 
 import { useEffect, useState } from 'react';

@@ -1,10 +1,10 @@
-// lib/docs-guardian/index.ts
+// projectname\tins-kit\lib\docs-guardian\index.ts
 //
 // The "self-maintaining docs" kit module. Pure-TS types + the canonical
 // `loadDocMap` + `checkDocFreshness` functions. The consumer's CLI script
-// (`scripts/docs-guardian.mjs`) wraps this with a filesystem scan.
+// (`projectname\tins-kit\scripts\docs-guardian.mjs`) wraps this with a filesystem scan.
 //
-// Source: atal-incubation/incubos/docs/DOC-MAP.md + scripts/docs-guardian.mjs
+// Source: projectname\incubos\docs\DOC-MAP.md + projectname\incubos\scripts\docs-guardian.mjs
 // (the canonical implementation, focused).
 
 export type DocArea =

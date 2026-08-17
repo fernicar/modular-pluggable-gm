@@ -1,4 +1,4 @@
-// lib/money-as-decimal/index.ts
+// projectname\tins-kit\lib\money-as-decimal\index.ts
 //
 // The "money is Decimal" kit module: Zod schemas + formatters + safe arithmetic
 // helpers. The companion to the `money-as-decimal` Zod schema template.
@@ -12,8 +12,8 @@
 //   - compare: equality, gt, lt, gte, lte
 //   - ZERO: a constant Prisma.Decimal(0)
 //
-// Source: atal-incubation/incubos/src/lib/validations/money.ts (canonical),
-// Jayshankar/src/lib/money.ts (the consumer-side pattern).
+// Source: projectname\incubos\src\lib\validations\money.ts (canonical),
+// projectname\Jayshankar\src\lib\money.ts (the consumer-side pattern).
 
 import { Prisma } from '@prisma/client';
 import { z } from 'zod';

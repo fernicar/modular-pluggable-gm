@@ -9,7 +9,7 @@
 
 ## 0. Why this exists
 
-The Mode A demo shipped on 2026-08-13 (see `lib/patterns/private-to-public.md`
+The Mode A demo shipped on 2026-08-13 (see `projectname\tins-kit\lib\patterns\private-to-public.md`
 for the release workflow). The wholesale client is happy with the demo but
 flagged 3 areas that need a redesign before Pilot: the empty state on
 `FloorDashboard` is too plain; the `RecentActivity` table is unreadable on
@@ -71,18 +71,18 @@ It follows the tins-kit §0-§9 structure, scaled to a single design document.
 | # | Decision | Resolution |
 |---|---|---|
 | **D1** | **Adopt patterns from v0.dev reference export.** | v0 generated a polished Next.js+shadcn export. We port the visual patterns (split-screen sign-in, hero with three feature cards, role-colored nav, eyebrow headers, timeline activity, progress bars on stock levels) into the existing Vite+React+Tailwind stack. We do NOT adopt the v0 stack (Next.js, shadcn, lucide-react, etc.) — locked at Vite + React 18 + Tailwind 3 + plain CSS components. |
-| **D2** | **Design tokens via `tailwind.config.ts`.** | Extend the existing `tailwind.config.ts` with semantic shadow utilities (`shadow-card`, `shadow-card-hover`, `shadow-modal`), the `rounded-card` radius, and CSS variables for the color palette. Keep the existing `indigo-600` primary. Use Tailwind utility classes only; no CSS-in-JS, no inline styles except dynamic values. |
+| **D2** | **Design tokens via `projectname\Jayshankar\tailwind.config.ts`.** | Extend the existing `projectname\Jayshankar\tailwind.config.ts` with semantic shadow utilities (`shadow-card`, `shadow-card-hover`, `shadow-modal`), the `rounded-card` radius, and CSS variables for the color palette. Keep the existing `indigo-600` primary. Use Tailwind utility classes only; no CSS-in-JS, no inline styles except dynamic values. |
 | **D3** | **Sub-nav pattern.** | Replace the dashboard-page action buttons with a sticky sub-nav under the top bar. Each role sees different nav items: admin sees `[Stock] [Vendors] [SKUs] [Audit log]`, rep sees `[Dashboard] [+ Delivery] [+ Sale] [+ Transfer] [+ Spoilage]`, worker sees `[Floor] [+ Transfer] [+ Spoilage]`. Active state has a 2px bottom border in `brand/primary`. |
 | **D4** | **Sign-in split-screen.** | Replace the current centered sign-in card with a 480×560px split-screen: left panel is indigo gradient with logo + tagline + 3 feature bullets, right panel is white with the form + 3 demo-credential chips that autofill on click + show/hide password toggle. |
 | **D5** | **Demo banner opt-in.** | Add an opt-in "first-time visitor" hint above the sign-in card: "🐟 Demo mode. Three accounts are pre-seeded. Click a chip below." Hidden after first successful sign-in (tracked via `localStorage.jayshankar-visited`). Off by default in production builds. |
-| **D6** | **Guided tour, localStorage-backed.** | A new `Tour` component (~150 lines) takes a list of steps and shows a focused overlay (dark backdrop + tip card). Steps are stored in `src/lib/tourSteps.ts`. Re-opened from the user menu dropdown. First auto-show after sign-in, dismissable via `[Skip]`. |
+| **D6** | **Guided tour, localStorage-backed.** | A new `Tour` component (~150 lines) takes a list of steps and shows a focused overlay (dark backdrop + tip card). Steps are stored in `projectname\Jayshankar\src\lib\tourSteps.ts`. Re-opened from the user menu dropdown. First auto-show after sign-in, dismissable via `[Skip]`. |
 | **D7** | **Per-role tour scripts.** | Admin: 13 steps. Vendor-rep: 11 steps. Worker: 10 steps. Each step targets a specific UI element via a `data-tour-id` attribute. Steps cover every interactive feature including the data-flow (where mutations go, who sees them). |
 | **D8** | **RecentActivity as vertical timeline.** | Replace the current flat table with a vertical list. Each entry: relative timestamp left, colored icon-dot middle, content right. Icon colors match the existing KIND_STYLES palette. |
 | **D9** | **Stock-by-SKU progress bars.** | Add a progress bar per row showing `totalKg / lowStockThresholdKg` ratio. Color logic: red if `ratio < 1`, amber if `1 ≤ ratio < 2`, emerald if `ratio ≥ 2`. Capped at 100% width. "Low" pill badge when ratio < 1. |
 | **D10** | **Mutation forms: 2-column with live total.** | Refactor all 4 mutation forms to a 2-column grid (`md:grid-cols-[2fr_3fr]`): left column for "what" (vendor, SKU, location), right column for "how much" (kg, price, reason, notes). Below the kg+price inputs, show a `Total: ₹X` preview that updates live as the user types. Uses `en-IN` locale for currency formatting. |
 | **D11** | **Admin SKU management (in-app CRUD).** | A new `/admin/skus` page with a list of SKUs (including soft-deleted, dimmed) and a "Add SKU" button. Form fields: code (uppercase regex `/^[A-Z]{3,6}$/`), english_name, tamil_name, shelf_life_hours (1–168), low_stock_threshold_kg (>0). Soft-delete via `active=false`. RLS already permits. |
-| **D12** | **Realtime subscriptions for cross-device sync.** | Add `src/lib/realtime.ts` (~40 lines) wiring `supabase.channel('movements-changes').on('postgres_changes', { event: '*', schema: 'public', table: 'movements' })` to invalidate TanStack Query cache. Required migration `0006_enable_realtime.sql` adds `ALTER PUBLICATION supabase_realtime ADD TABLE movements, batches;` (idempotent). After change, a delivery in browser A appears in browser B within 1 second instead of 30 seconds. |
-| **D13** | **No new runtime dependencies.** | Per project policy. The overhaul ships with zero new npm packages. All patterns use built-ins: lucide-react icons become emoji (📦💰↔️🗑), shadcn components become plain Tailwind, class-variance-authority becomes inline conditional classes, clsx becomes a 3-line `cn()` helper in `src/lib/cn.ts`. |
+| **D12** | **Realtime subscriptions for cross-device sync.** | Add `projectname\Jayshankar\src\lib\realtime.ts` (~40 lines) wiring `supabase.channel('movements-changes').on('postgres_changes', { event: '*', schema: 'public', table: 'movements' })` to invalidate TanStack Query cache. Required migration `projectname\Jayshankar\supabase\migrations\0006_enable_realtime.sql` adds `ALTER PUBLICATION supabase_realtime ADD TABLE movements, batches;` (idempotent). After change, a delivery in browser A appears in browser B within 1 second instead of 30 seconds. |
+| **D13** | **No new runtime dependencies.** | Per project policy. The overhaul ships with zero new npm packages. All patterns use built-ins: lucide-react icons become emoji (📦💰↔️🗑), shadcn components become plain Tailwind, class-variance-authority becomes inline conditional classes, clsx becomes a 3-line `cn()` helper in `projectname\Jayshankar\src\lib\cn.ts`. |
 
 ---
 
@@ -106,7 +106,7 @@ It follows the tins-kit §0-§9 structure, scaled to a single design document.
 - Reverse-sale / voiding a sale
 - Multi-currency
 - New runtime dependencies (D13 above)
-- Touching `Jayshankar-clean/` (live deployed demo, off-limits until client sign-off)
+- Touching `projectname\Jayshankar-clean\` (live deployed demo, off-limits until client sign-off)
 
 ---
 
@@ -117,19 +117,19 @@ its stack (Next.js, shadcn/ui, lucide-react, etc.), but we adopt these visual pa
 
 | # | Pattern | Source | Where to apply |
 |---|---|---|---|
-| 1 | Split-screen sign-in card with gradient brand panel + form panel | `app/signin/page.tsx` lines 56-170 | `src/components/SignInForm.tsx` rewrite |
-| 2 | Three "How it works" feature cards (Truck, ShoppingCart, Trash2 icons + tile bg colors) | `app/page.tsx` lines 21-40 | `src/pages/Landing.tsx` (new file, optional step 6.5) |
-| 3 | Three "Roles" cards with role-colored tile backgrounds | `app/page.tsx` lines 42-61 | `src/pages/Landing.tsx` |
-| 4 | "Three simple things to log" copy | `app/page.tsx` lines 205-247 | `src/pages/Landing.tsx` |
+| 1 | Split-screen sign-in card with gradient brand panel + form panel | `app/signin/page.tsx` lines 56-170 | `projectname\Jayshankar\src\components\SignInForm.tsx` rewrite |
+| 2 | Three "How it works" feature cards (Truck, ShoppingCart, Trash2 icons + tile bg colors) | `app/page.tsx` lines 21-40 | `projectname\Jayshankar\src\pages\Landing.tsx` (new file, optional step 6.5) |
+| 3 | Three "Roles" cards with role-colored tile backgrounds | `app/page.tsx` lines 42-61 | `projectname\Jayshankar\src\pages\Landing.tsx` |
+| 4 | "Three simple things to log" copy | `app/page.tsx` lines 205-247 | `projectname\Jayshankar\src\pages\Landing.tsx` |
 | 5 | Page hero pattern (eyebrow + h1 + subtitle) | `app/admin/page.tsx` lines 36-41 | All 3 dashboards |
-| 6 | 4-up stat tiles with icon-in-tinted-square | `app/admin/page.tsx` lines 43-58 | `src/pages/AdminDashboard.tsx` |
-| 7 | Eyebrow header (`text-xs uppercase tracking-[0.12em]`) | `app/admin/page.tsx` line 29-31 | `src/components/Eyebrow.tsx` (new) |
-| 8 | Stock-by-SKU progress bar with 3-tier color logic | `app/admin/page.tsx` lines 93-103 | `src/components/StockBySku.tsx` rewrite |
-| 9 | RecentActivity vertical timeline with connector line | `components/activity-timeline.tsx` | `src/components/RecentActivity.tsx` rewrite |
-| 10 | Expiring-soon banner with triangle alert icon | `app/floor/page.tsx` lines 31-38 | `src/pages/FloorDashboard.tsx` |
+| 6 | 4-up stat tiles with icon-in-tinted-square | `app/admin/page.tsx` lines 43-58 | `projectname\Jayshankar\src\pages\AdminDashboard.tsx` |
+| 7 | Eyebrow header (`text-xs uppercase tracking-[0.12em]`) | `app/admin/page.tsx` line 29-31 | `projectname\Jayshankar\src\components\Eyebrow.tsx` (new) |
+| 8 | Stock-by-SKU progress bar with 3-tier color logic | `app/admin/page.tsx` lines 93-103 | `projectname\Jayshankar\src\components\StockBySku.tsx` rewrite |
+| 9 | RecentActivity vertical timeline with connector line | `components/activity-timeline.tsx` | `projectname\Jayshankar\src\components\RecentActivity.tsx` rewrite |
+| 10 | Expiring-soon banner with triangle alert icon | `app/floor/page.tsx` lines 31-38 | `projectname\Jayshankar\src\pages\FloorDashboard.tsx` |
 | 11 | Live total calculator (`useMemo` + `toLocaleString("en-IN", {style: "currency", currency: "INR"})`) | `app/rep/delivery/page.tsx` lines 36-41 | All 4 mutation forms |
-| 12 | Form `Field` wrapper with `` + spacing | `app/rep/delivery/page.tsx` lines 14-21 | Replace existing `FormField` in `src/components/FormFields.tsx` |
-| 13 | Show/hide password toggle | `app/signin/page.tsx` lines 118-127 | `src/components/SignInForm.tsx` |
+| 12 | Form `Field` wrapper with `` + spacing | `app/rep/delivery/page.tsx` lines 14-21 | Replace existing `FormField` in `projectname\Jayshankar\src\components\FormFields.tsx` |
+| 13 | Show/hide password toggle | `app/signin/page.tsx` lines 118-127 | `projectname\Jayshankar\src\components\SignInForm.tsx` |
 
 All 13 patterns are adoptable with plain Tailwind 3 and React 18. No new dependencies.
 
@@ -245,41 +245,41 @@ or similar design tools.
 
 | File | Action | Effort |
 |---|---|---|
-| `tailwind.config.ts` | Extend with shadow utilities, `rounded-card` | 5 min |
-| `src/index.css` | Add `@layer components` for Card/Button/Badge primitives | 10 min |
-| `src/components/Layout.tsx` | Rewrite: sticky top bar + sub-nav + UserMenu | 1 hour |
-| `src/components/SignInForm.tsx` | Rewrite: split-screen + demo chips + show/hide password | 1.5 hours |
-| `src/components/RecentActivity.tsx` | Rewrite: vertical timeline | 1 hour |
-| `src/components/StockBySku.tsx` | Rewrite: progress bars + low-stock pills | 1 hour |
-| `src/components/Eyebrow.tsx` | New: reusable uppercase label component | 5 min |
-| `src/components/UserMenu.tsx` | New: avatar + dropdown (sign out, restart tour) | 30 min |
-| `src/components/Tour.tsx` | New: focused overlay + tip card | 1.5 hours |
-| `src/components/TourContext.tsx` | New: provider for tour state | 20 min |
-| `src/components/SkeletonRow.tsx` | New: loading state for tables | 15 min |
-| `src/components/OfflineBanner.tsx` | Polish: add icon, softer tone | 15 min |
-| `src/components/RoleBadge.tsx` | Polish: rounded-full, icon prefix | 10 min |
-| `src/components/FormFields.tsx` | Polish: update `inputCls`, add `aria-describedby` | 30 min |
-| `src/lib/auth.ts` | No change | 0 |
-| `src/lib/supabase.ts` | No change | 0 |
-| `src/lib/mutations.ts` | No change | 0 |
-| `src/lib/online.ts` | No change | 0 |
-| `src/lib/cn.ts` | New: 3-line className helper | 5 min |
-| `src/lib/realtime.ts` | New: realtime subscription wiring | 30 min |
-| `src/lib/tourSteps.ts` | New: 13/11/10 step arrays | 30 min |
-| `src/pages/AdminDashboard.tsx` | Rewrite: page hero + stat tiles + Eyebrow | 1 hour |
-| `src/pages/RepDashboard.tsx` | Rewrite: page hero + quick-action cards | 1 hour |
-| `src/pages/FloorDashboard.tsx` | Rewrite: page hero + expiring-soon banner + Eyebrow | 1 hour |
-| `src/pages/AuditLog.tsx` | Polish: sticky filter bar + diff view | 1.5 hours |
-| `src/pages/DeliveryForm.tsx` | Rewrite: 2-column + live total | 45 min |
-| `src/pages/SaleForm.tsx` | Rewrite: same pattern | 30 min |
-| `src/pages/TransferForm.tsx` | Rewrite: same pattern | 30 min |
-| `src/pages/SpoilageForm.tsx` | Rewrite: same pattern | 30 min |
-| `src/pages/AdminSkus.tsx` | New: in-app SKU CRUD page | 2 hours |
-| `src/App.tsx` | Add `/admin/skus` route, wrap in `` | 15 min |
-| `src/main.tsx` | No change | 0 |
-| `supabase/migrations/0006_enable_realtime.sql` | New: enable Realtime for movements + batches | 10 min |
-| `scripts/validate.mjs` | New check: `0006_enable_realtime.sql` exists with expected statement | 5 min |
-| `scripts/selftest.mjs` | New defect test for the Realtime check | 10 min |
+| `projectname\Jayshankar\tailwind.config.ts` | Extend with shadow utilities, `rounded-card` | 5 min |
+| `projectname\Jayshankar\src\index.css` | Add `@layer components` for Card/Button/Badge primitives | 10 min |
+| `projectname\Jayshankar\src\components\Layout.tsx` | Rewrite: sticky top bar + sub-nav + UserMenu | 1 hour |
+| `projectname\Jayshankar\src\components\SignInForm.tsx` | Rewrite: split-screen + demo chips + show/hide password | 1.5 hours |
+| `projectname\Jayshankar\src\components\RecentActivity.tsx` | Rewrite: vertical timeline | 1 hour |
+| `projectname\Jayshankar\src\components\StockBySku.tsx` | Rewrite: progress bars + low-stock pills | 1 hour |
+| `projectname\Jayshankar\src\components\Eyebrow.tsx` | New: reusable uppercase label component | 5 min |
+| `projectname\Jayshankar\src\components\UserMenu.tsx` | New: avatar + dropdown (sign out, restart tour) | 30 min |
+| `projectname\Jayshankar\src\components\Tour.tsx` | New: focused overlay + tip card | 1.5 hours |
+| `projectname\Jayshankar\src\components\TourContext.tsx` | New: provider for tour state | 20 min |
+| `projectname\Jayshankar\src\components\SkeletonRow.tsx` | New: loading state for tables | 15 min |
+| `projectname\Jayshankar\src\components\OfflineBanner.tsx` | Polish: add icon, softer tone | 15 min |
+| `projectname\Jayshankar\src\components\RoleBadge.tsx` | Polish: rounded-full, icon prefix | 10 min |
+| `projectname\Jayshankar\src\components\FormFields.tsx` | Polish: update `inputCls`, add `aria-describedby` | 30 min |
+| `projectname\Jayshankar\src\lib\auth.ts` | No change | 0 |
+| `projectname\Jayshankar\src\lib\supabase.ts` | No change | 0 |
+| `projectname\Jayshankar\src\lib\mutations.ts` | No change | 0 |
+| `projectname\Jayshankar\src\lib\online.ts` | No change | 0 |
+| `projectname\Jayshankar\src\lib\cn.ts` | New: 3-line className helper | 5 min |
+| `projectname\Jayshankar\src\lib\realtime.ts` | New: realtime subscription wiring | 30 min |
+| `projectname\Jayshankar\src\lib\tourSteps.ts` | New: 13/11/10 step arrays | 30 min |
+| `projectname\Jayshankar\src\pages\AdminDashboard.tsx` | Rewrite: page hero + stat tiles + Eyebrow | 1 hour |
+| `projectname\Jayshankar\src\pages\RepDashboard.tsx` | Rewrite: page hero + quick-action cards | 1 hour |
+| `projectname\Jayshankar\src\pages\FloorDashboard.tsx` | Rewrite: page hero + expiring-soon banner + Eyebrow | 1 hour |
+| `projectname\Jayshankar\src\pages\AuditLog.tsx` | Polish: sticky filter bar + diff view | 1.5 hours |
+| `projectname\Jayshankar\src\pages\DeliveryForm.tsx` | Rewrite: 2-column + live total | 45 min |
+| `projectname\Jayshankar\src\pages\SaleForm.tsx` | Rewrite: same pattern | 30 min |
+| `projectname\Jayshankar\src\pages\TransferForm.tsx` | Rewrite: same pattern | 30 min |
+| `projectname\Jayshankar\src\pages\SpoilageForm.tsx` | Rewrite: same pattern | 30 min |
+| `projectname\Jayshankar\src\pages\AdminSkus.tsx` | New: in-app SKU CRUD page | 2 hours |
+| `projectname\Jayshankar\src\App.tsx` | Add `/admin/skus` route, wrap in `` | 15 min |
+| `projectname\Jayshankar\src\main.tsx` | No change | 0 |
+| `projectname\Jayshankar\supabase\migrations\0006_enable_realtime.sql` | New: enable Realtime for movements + batches | 10 min |
+| `projectname\Jayshankar\scripts\validate.mjs` | New check: `projectname\Jayshankar\supabase\migrations\0006_enable_realtime.sql` exists with expected statement | 5 min |
+| `projectname\Jayshankar\scripts\selftest.mjs` | New defect test for the Realtime check | 10 min |
 
 **Total: ~25 hours** (less than my earlier 30h estimate due to consolidation).
 
@@ -338,7 +338,7 @@ This is explicit. The following are deliberately excluded from the overhaul:
 - Offline write-queue (SPEC §9 D6) — read-only offline remains
 - Reverse-sale / voiding a sale
 - New runtime dependencies (D13)
-- Changes to `Jayshankar-clean/` until gatekeeper sign-off
+- Changes to `projectname\Jayshankar-clean\` until gatekeeper sign-off
 - Re-deploying to Netlify until gatekeeper sign-off
 
 ---
@@ -350,7 +350,7 @@ The work is paused. To resume:
 ### 10.1 Pre-flight checklist
 
 ```bash
-# In c:\Users\user\Desktop\Jayshankar-clean\
+# In projectname\Jayshankar-clean\
 npm install                # ~30 sec, ensures deps are current
 npm run validate           # 62/62 expected
 npm run selftest           # 7/7 expected
@@ -363,16 +363,16 @@ The 13 steps are ordered by dependency. Earlier steps are foundation; later step
 
 | Order | Step | Component(s) | Blocks |
 |---|---|---|---|
-| 1 | Tokens (`tailwind.config.ts` + `src/index.css`) | Tailwind setup | All later steps |
-| 2 | Layout (sub-nav + UserMenu + OfflineBanner polish) | `src/components/Layout.tsx` | All dashboards |
-| 3 | Sign-in (split-screen + demo chips + show/hide password) | `src/components/SignInForm.tsx` | Tour entry point |
+| 1 | Tokens (`projectname\Jayshankar\tailwind.config.ts` + `projectname\Jayshankar\src\index.css`) | Tailwind setup | All later steps |
+| 2 | Layout (sub-nav + UserMenu + OfflineBanner polish) | `projectname\Jayshankar\src\components\Layout.tsx` | All dashboards |
+| 3 | Sign-in (split-screen + demo chips + show/hide password) | `projectname\Jayshankar\src\components\SignInForm.tsx` | Tour entry point |
 | 4 | Dashboards (page hero + stat tiles + Eyebrow) | All 3 dashboards | Tour |
-| 5 | Tables (StockBySku progress + RecentActivity timeline) | `src/components/StockBySku.tsx`, `RecentActivity.tsx` | None |
+| 5 | Tables (StockBySku progress + RecentActivity timeline) | `projectname\Jayshankar\src\components\StockBySku.tsx`, `projectname\Jayshankar\src\components\RecentActivity.tsx` | None |
 | 6 | Forms (2-column + live total) | 4 mutation forms | None |
-| 7 | Audit log + Empty states + Skeletons | `AuditLog.tsx`, all pages | None |
-| 8 | Tour (TourContext + Tour + tourSteps + UserMenu integration) | `src/components/Tour.tsx`, `src/lib/tourSteps.ts`, `src/App.tsx` | All previous |
-| 9 | Admin SKU management | `src/pages/AdminSkus.tsx` + route | None |
-| 10 | Realtime subscriptions | `src/lib/realtime.ts`, `0006_enable_realtime.sql`, validator check | None |
+| 7 | Audit log + Empty states + Skeletons | `projectname\Jayshankar\src\pages\AuditLog.tsx`, all pages | None |
+| 8 | Tour (TourContext + Tour + tourSteps + UserMenu integration) | `projectname\Jayshankar\src\components\Tour.tsx`, `projectname\Jayshankar\src\lib\tourSteps.ts`, `projectname\Jayshankar\src\App.tsx` | All previous |
+| 9 | Admin SKU management | `projectname\Jayshankar\src\pages\AdminSkus.tsx` + route | None |
+| 10 | Realtime subscriptions | `projectname\Jayshankar\src\lib\realtime.ts`, `projectname\Jayshankar\supabase\migrations\0006_enable_realtime.sql`, validator check | None |
 
 After each step: run the gate. If green, commit (one commit per step recommended for easy rollback).
 
@@ -405,18 +405,18 @@ After step 10:
 
 ## 11. References
 
-**Gitignored methodology-internal docs** (in `Jayshankar/`, not `Jayshankar-clean/`):
+**Gitignored methodology-internal docs** (in `projectname\Jayshankar\`, not `projectname\Jayshankar-clean\`):
 
-- `AGENTS.md` — onboarding
-- `HANDOVER.md` — work system
-- `BUILDER-DECISIONS-REVIEW.md` — decision log
-- `SPEC.md` — original spec
+- `projectname\Jayshankar\AGENTS.md` — onboarding
+- `projectname\Jayshankar\HANDOVER.md` — work system
+- `projectname\Jayshankar\BUILDER-DECISIONS-REVIEW.md` — decision log
+- `projectname\Jayshankar\SPEC.md` — original spec
 
-**Kit reference** (in `Jayshankar/tins-kit/`):
+**Kit reference** (in `projectname\Jayshankar\tins-kit\`):
 
-- `tins-kit/SPEC.md` — kit's own spec
-- `tins-kit/templates/BUILDER-DECISIONS-REVIEW.md` — decision log template
-- `tins-kit/lib/patterns/private-to-public.md` — companion kit module (to be added)
+- `projectname\Jayshankar\tins-kit\SPEC.md` — kit's own spec
+- `projectname\Jayshankar\tins-kit\templates\BUILDER-DECISIONS-REVIEW.md` — decision log template
+- `projectname\Jayshankar\tins-kit\lib\patterns\private-to-public.md` — companion kit module (to be added)
 
 **The v0.dev reference export** is at `C:\Users\user\Desktop\jayshankar-inventory-demo.zip` (gitignored). The extracted contents are at `C:\Users\user\AppData\Local\Temp\jayshankar-extract\` for visual reference only — do not commit.
 
@@ -430,7 +430,7 @@ After step 10:
 - **If a new framework is adopted** (e.g. the client wants Vue instead of React):
   re-do §6 with the new framework's component library; §1–§5 still apply.
 - **If the design tokens change** (§5): re-export the v0.dev design tokens to
-  the consumer's `tailwind.config.ts` and update the per-role tour scripts.
+  the consumer's `projectname\Jayshankar\tailwind.config.ts` and update the per-role tour scripts.
 - **If the kit's "plan document" pattern type is deprecated**: this document
   becomes an `archive/` artefact and the next overhaul is captured as a
   `SPEC-AMENDMENT-vN.md` instead.
@@ -441,6 +441,6 @@ After step 10:
 
 ---
 
-*— End of `FRONTEND-OVERHAUL` pattern. See also: `private-to-public.md`
-(the release workflow), `empty-states.md` (the 3-tier empty-state rubric).*
+*— End of `FRONTEND-OVERHAUL` pattern. See also: `projectname\tins-kit\lib\patterns\private-to-public.md`
+(the release workflow), `projectname\tins-kit\lib\patterns\empty-states.md` (the 3-tier empty-state rubric).*
 

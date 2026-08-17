@@ -1,14 +1,14 @@
 # Prompt: KITTING-REVIEW (triage a kit-growth-candidates.md report)
 
 > **What this is:** the prompt a fresh LLM session runs to triage a
-> `kit-growth-candidates.md` report produced by `scripts/kit-extract.mjs`. The
+> `projectname\<consumer>\kit-growth-candidates.md` report produced by `projectname\tins-kit\scripts\kit-extract.mjs`. The
 > session reads the report, decides accept/reject/defer for each candidate,
-> and (for accepted ones) runs `prompts/KITTING.md` + `scripts/kit-new-pattern.mjs`
+> and (for accepted ones) runs `projectname\tins-kit\prompts\KITTING.md` + `projectname\tins-kit\scripts\kit-new-pattern.mjs`
 > to land the new pattern in the kit.
 >
 > **Source:** the kit's own evergrowing-project loop (D17). The pattern is at
-> `lib/patterns/kit-self-application.md`. Run this prompt after a consumer
-> finishes Mode A and you want to mine its BUILDER-DECISIONS-REVIEW.md for
+> `projectname\tins-kit\lib\patterns\kit-self-application.md`. Run this prompt after a consumer
+> finishes Mode A and you want to mine its `projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md` for
 > new kit patterns.
 
 ---
@@ -17,12 +17,12 @@
 
 ```
 You are the "kit growth" reviewer. A consumer project has just finished Mode A,
-and `scripts/kit-extract.mjs` has produced a `kit-growth-candidates.md` report
+and `projectname\tins-kit\scripts\kit-extract.mjs` has produced a `projectname\<consumer>\kit-growth-candidates.md` report
 listing the decisions that *might* be kit-worthy patterns. Your job is to
 triage that report and land the keepers in the kit.
 
 The report is at <PATH_TO_KIT_GROWTH_CANDIDATES_MD>. Read it now. (If the file
-doesn't exist, run `node tins-kit/scripts/kit-extract.mjs
+doesn't exist, run `node projectname\tins-kit\scripts\kit-extract.mjs
 --consumer=<consumer-path>` to generate it.)
 
 ---
@@ -44,14 +44,14 @@ For each candidate C1, C2, …, ask:
      concrete before/after. If it's pure theory with no example, defer.
    - "We adopted two-Prisma-clients because atal-incubation does it" is a
      weak example. "We adopted two-Prisma-clients; the consumer's
-     `src/lib/prisma.ts` has this exact 254-line implementation; here are
+     `projectname\<consumer>\src\lib\prisma.ts` has this exact 254-line implementation; here are
      the 3 lessons" is a strong example.
 
 3. **Does it duplicate an existing kit pattern?**
-   - Compare the candidate's title to the kit's `lib/patterns/`. If it's
-     a near-duplicate (e.g. "the two-Prisma-clients pattern" vs. an
-     existing `two-prisma-clients.md`), reject with a note: "already in
-     kit as `lib/patterns/two-prisma-clients.md`."
+   - Compare the candidate's title to the kit's `projectname\tins-kit\lib\patterns\`. If it's
+a near-duplicate (e.g. "the two-Prisma-clients pattern" vs. an
+      existing `projectname\tins-kit\lib\patterns\two-prisma-clients.md`), reject with a note: "already in
+     kit as `projectname\tins-kit\lib\patterns\two-prisma-clients.md`."
 
 ---
 
@@ -68,7 +68,7 @@ For each candidate, fill in:
   consumer has the same decision")>
 ```
 
-Write the triage to `kit-growth-triage.md` at the consumer's root.
+Write the triage to `projectname\<consumer>\kit-growth-triage.md` at the consumer's root.
 
 ---
 
@@ -76,21 +76,21 @@ Write the triage to `kit-growth-triage.md` at the consumer's root.
 
 For each accepted candidate:
 
-1. Open `prompts/KITTING.md` in a new tab.
+1. Open `projectname\tins-kit\prompts\KITTING.md` in a new tab.
 2. Run the 9-step KITTING workflow:
-   - Step 1: `node scripts/kit-new-pattern.mjs <name>` — scaffolds the file
+   - Step 1: `node projectname\tins-kit\scripts\kit-new-pattern.mjs <name>` — scaffolds the file
    - Step 2-3: Fill in the §0 / §1 / §2 / §3 sections based on the
      candidate's body
-   - Step 4: Add a validator check to `scripts/validate.mjs`
-   - Step 5: Add a self-test case to `scripts/selftest.mjs`
-   - Step 6: Update `SPEC.md` (D, §0.4, §2, §4.1, §8.X)
-   - Step 7: Update `HANDOVER.md` (mark the W done, state snapshot)
-   - Step 8: Add a D<n> entry to `BUILDER-DECISIONS-REVIEW.md`
+   - Step 4: Add a validator check to `projectname\tins-kit\scripts\validate.mjs`
+   - Step 5: Add a self-test case to `projectname\tins-kit\scripts\selftest.mjs`
+   - Step 6: Update `projectname\tins-kit\SPEC.md` (D, §0.4, §2, §4.1, §8.X)
+   - Step 7: Update `projectname\tins-kit\HANDOVER.md` (mark the W done, state snapshot)
+   - Step 8: Add a D<n> entry to `projectname\tins-kit\BUILDER-DECISIONS-REVIEW.md`
    - Step 9: Run the gate
 
 3. After all accepted candidates are landed, the kit has grown by N
    patterns. The next consumer that adopts the kit will see the new
-   patterns in `node scripts/kit-coverage.mjs --spec=<their-spec.md>`.
+   patterns in `node projectname\tins-kit\scripts\kit-coverage.mjs --spec=<their-spec.md>`.
 
 ---
 
@@ -140,24 +140,24 @@ Accept if:
 ## Output
 
 After the triage, the consumer's root has:
-- `kit-growth-candidates.md` (the auto-extracted report)
-- `kit-growth-triage.md` (your accept/reject/defer decisions)
+- `projectname\<consumer>\kit-growth-candidates.md` (the auto-extracted report)
+- `projectname\<consumer>\kit-growth-triage.md` (your accept/reject/defer decisions)
 
 The kit's root has:
-- N new `lib/patterns/<name>.md` files (the accepted ones)
-- Updated `SPEC.md` (D, §0.4, §2, §4.1, §8.X)
-- Updated `HANDOVER.md` (Last updated, state snapshot)
-- Updated `BUILDER-DECISIONS-REVIEW.md` (D<n> for each accepted pattern)
-- Updated `scripts/validate.mjs` (the new §8.X check)
-- Updated `scripts/selftest.mjs` (the new test case)
+- N new `projectname\tins-kit\lib\patterns\<name>.md` files (the accepted ones)
+- Updated `projectname\tins-kit\SPEC.md` (D, §0.4, §2, §4.1, §8.X)
+- Updated `projectname\tins-kit\HANDOVER.md` (Last updated, state snapshot)
+- Updated `projectname\tins-kit\BUILDER-DECISIONS-REVIEW.md` (D<n> for each accepted pattern)
+- Updated `projectname\tins-kit\scripts\validate.mjs` (the new §8.X check)
+- Updated `projectname\tins-kit\scripts\selftest.mjs` (the new test case)
 
-The CI gate (`.github/workflows/validate.yml`) runs on the next push and
+The CI gate (`projectname\tins-kit\.github\workflows\validate.yml`) runs on the next push and
 confirms the kit is still green.
 ```
 
 ---
 
-*— End of `KITTING-REVIEW.md` prompt. See also: `prompts/KITTING.md` (the
-per-pattern workflow), `scripts/kit-extract.mjs` (the auto-extractor),
-`lib/patterns/kit-self-application.md` (the canonical pattern for the
+*— End of `KITTING-REVIEW.md` prompt. See also: `projectname\tins-kit\prompts\KITTING.md` (the
+per-pattern workflow), `projectname\tins-kit\scripts\kit-extract.mjs` (the auto-extractor),
+`projectname\tins-kit\lib\patterns\kit-self-application.md` (the canonical pattern for the
 loop).*

@@ -4,7 +4,7 @@
 > safety across the cascade.** Self-contained: a consumer can copy this
 > pattern and follow the recipe without reading the rest of the kit.
 >
-> **Source:** Jayshankar decision 23 (`record_transfer_cascade`) +
+> **Source:** projectname\Jayshankar decision 23 (`record_transfer_cascade`) +
 > decision 19 (deferred race-condition protection, later partially resolved
 > by this pattern). The transfer form was the first user action that
 > touched 2 tables with different RLS policies on the same row; the
@@ -25,7 +25,7 @@ This trips three non-obvious bugs:
 | 3 | Browser-side JS does 3 sequential UPDATEs (batch + movements + sales) | If step 2 fails, step 1 and step 3 are already committed. Half a sale is in the DB. The audit log has 2 rows that don't reconcile. | "I see one movement but no sale row." |
 
 The pattern below ships all three fixes pre-applied. The worked example is
-Jayshankar's `record_transfer_cascade`.
+projectname\Jayshankar's `record_transfer_cascade`.
 
 ---
 
@@ -133,7 +133,7 @@ that solves the problem.
 
 **Step 1: identify a mutation that touches 2+ tables or needs atomicity.**
 
-Examples in Jayshankar:
+Examples in projectname\Jayshankar:
 - Transfer: touches `batches` (decrement source, increment destination)
   + `movements` (insert). Workers can write to `movements` but not
   `batches`.
@@ -145,13 +145,13 @@ Examples in Jayshankar:
   only.
 
 The first one that needs the function is the one where the user's role
-can't write to ALL the affected tables. In Jayshankar that's **transfer**
+can't write to ALL the affected tables. In projectname\Jayshankar that's **transfer**
 (worker can write `movements` but not `batches`).
 
 **Step 2: write the function.**
 
 ```sql
--- supabase/migrations/0005_record_transfer_cascade.sql
+-- projectname\Jayshankar\supabase\migrations\0005_record_transfer_cascade.sql
 create or replace function public.record_transfer_cascade(
   p_sku_id uuid,
   p_from_location_id uuid,
@@ -217,7 +217,7 @@ grant execute on function public.record_transfer_cascade(uuid, uuid, uuid, numer
 **Step 3: call it from the browser.**
 
 ```ts
-// src/lib/mutations.ts
+// projectname\Jayshankar\src\lib\mutations.ts
 import { supabase } from './supabase';
 
 export async function recordTransfer(args: {
@@ -241,11 +241,11 @@ export async function recordTransfer(args: {
 **Step 4: pin the design with a validator check.**
 
 ```js
-// scripts/validate.mjs
+// projectname\tins-kit\scripts\validate.mjs
 const jsRecordTransferCascade = {
   name: 'js-record-transfer-cascade',
   check(content) {
-    const sql = readFile('supabase/migrations/0005_record_transfer_cascade.sql');
+    const sql = readFile('projectname\Jayshankar\supabase\migrations\0005_record_transfer_cascade.sql');
     if (!/create or replace function public\.record_transfer_cascade/i.test(sql)) {
       return 'expected `create or replace function public.record_transfer_cascade` in 0005';
     }
@@ -266,7 +266,7 @@ const jsRecordTransferCascade = {
 | Check | What it pins |
 |---|---|
 | `js-record-transfer-cascade` (or per-function) | The function exists, is `SECURITY DEFINER`, uses `FOR UPDATE`, and is `GRANT EXECUTE`d to `authenticated`. |
-| `js-grant-authenticated` (already in `supabase-auth-trigger.md`) | The `authenticated` role has table-level GRANTs (the prerequisite for the function's `grant execute` to mean something). |
+| `js-grant-authenticated` (already in `projectname\tins-kit\lib\patterns\supabase-auth-trigger.md`) | The `authenticated` role has table-level GRANTs (the prerequisite for the function's `grant execute` to mean something). |
 | `js-rls-enable` | All tables still have RLS. SECURITY DEFINER doesn't disable RLS for direct table access; it only bypasses it inside the function. |
 
 The function's existence and signature are pinned by the check above. The
@@ -287,7 +287,7 @@ parsing the SQL — out of scope for V1).
    The args keys must match the `p_*` parameter names (the Supabase JS
    client strips the `p_` prefix automatically).
 4. **Test the RLS path.** Sign in as the lowest-privilege role that needs
-   to call it (worker in Jayshankar's case). Confirm the call succeeds
+   to call it (worker in projectname\Jayshankar's case). Confirm the call succeeds
    and the audit log gets a row. If the call returns 0 rows / no error
    silently, you forgot `grant execute` — see the `supabase-auth-trigger`
    pattern's lesson 4.
@@ -308,7 +308,7 @@ parsing the SQL — out of scope for V1).
   the UPDATE matches 0 rows and you report "stale data."
 - **Mutations that don't need to bypass RLS** — if the user's role can
   write all the affected tables, just do the cascade in the browser. The
-  function is overkill. (Jayshankar's spoilage form is an example: worker
+  function is overkill. (projectname\Jayshankar's spoilage form is an example: worker
   can write `movements` directly, and the `kg_remaining` decrement is done
   by an existing `apply_movement_to_batches` trigger. No function needed.)
 
@@ -316,16 +316,16 @@ parsing the SQL — out of scope for V1).
 
 ## 6. Cross-references
 
-- `supabase-auth-trigger.md` — Lesson 4 (GRANT to `authenticated`) is the
+- `projectname\tins-kit\lib\patterns\supabase-auth-trigger.md` — Lesson 4 (GRANT to `authenticated`) is the
   prerequisite for `GRANT EXECUTE` to work in the browser.
-- Jayshankar BUILDER-DECISIONS-REVIEW decision 23 — the original decision
+- projectname\Jayshankar\BUILDER-DECISIONS-REVIEW decision 23 — the original decision
   to move the transfer form to a SECURITY DEFINER function.
-- Jayshankar BUILDER-DECISIONS-REVIEW decision 19 — the race-condition
+- projectname\Jayshankar\BUILDER-DECISIONS-REVIEW decision 19 — the race-condition
   protection decision; this pattern is the resolution.
-- Jayshankar `supabase/migrations/0005_record_transfer_cascade.sql` —
+- projectname\Jayshankar\supabase\migrations\0005_record_transfer_cascade.sql —
   the worked example. ~110 lines, fully self-contained.
-- Jayshankar `src/lib/mutations.ts` — the browser-side call site.
+- projectname\Jayshankar\src\lib\mutations.ts — the browser-side call site.
 
 ---
 
-*— End of `postgres-mutations` pattern. See also: `docs/GAP-ANALYSIS.md` (the source projects) and the other patterns in `lib/patterns/`.*
+*— End of `postgres-mutations` pattern. See also: `projectname\tins-kit\docs\GAP-ANALYSIS.md` (the source projects) and the other patterns in `projectname\tins-kit\lib\patterns\`.*

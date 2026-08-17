@@ -1,4 +1,4 @@
-// lib/no-backend/clearLocalState.ts
+// projectname\tins-kit\lib\no-backend\clearLocalState.ts
 //
 // Clear localStorage keys by prefix, or clear everything. Used by the
 // "sign out" flow, the "reset demo data" button, and the "clear cache"

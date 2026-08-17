@@ -1,4 +1,4 @@
-// lib/no-backend/index.ts
+// projectname\tins-kit\lib\no-backend\index.ts
 //
 // The "no-backend" kit module: a minimal localStorage wrapper for TINS
 // consumers that have no server (or a server is overkill). Provides:
@@ -8,7 +8,7 @@
 //   - isLocalStorageAvailable: detect SSR / private-mode / quota errors
 //   - LocalStateError: typed error class
 //
-// Source: exam-forge (the canonical no-backend localStorage wrapper), Jayshankar
+// Source: projectname\tins-kit\archive\exam-forge-reference (the canonical no-backend localStorage wrapper), projectname\Jayshankar
 // (the same pattern with PWA + IndexedDB fallback). The kit ships this so
 // consumers can copy-paste instead of reinventing the SSR / quota / serialise
 // boilerplate.

@@ -4,11 +4,11 @@
 > (Docker compose reads it)?** The pattern is the split-the-files discipline that keeps
 > secrets out of the source-of-truth and runtime config out of the build context.
 >
-> **Source:** `atal-incubation/incubos/docker-compose.yml` (the compose-level env:
+> **Source:** `projectname\incubos\docker-compose.yml` (the compose-level env:
   `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, all set at the container level,
-  never read by the app), `atal-incubation/incubos/.env.local` (the app-level env:
+  never read by the app), `projectname\incubos\.env.local` (the app-level env:
   `DATABASE_URL`, `JWT_PRIVATE_KEY`, `S3_BUCKET`, all read by Next.js at runtime),
-`Data-cleaning-script/v4/build-bundle.ps1` (the "env-before-build" gotcha: build fails
+`projectname\Jayshankar\Data-cleaning-script\v4\build-bundle.ps1` (the "env-before-build" gotcha: build fails
   if `SECRETS_SCAN_ENABLED=false` is not set *in the build environment*).
 
 ---
@@ -21,7 +21,7 @@ Two failure modes recur:
    the file gets committed, then the production database password leaks. The fix is
    "secrets live in `.env*` which is in `.gitignore`, never in `docker-compose.yml` or
    `app.config.ts`."
-2. **Build-time vs. runtime confusion.** The `Data-cleaning-script` build pipeline
+2. **Build-time vs. runtime confusion.** The `projectname\Jayshankar\Data-cleaning-script` build pipeline
    requires `SECRETS_SCAN_ENABLED=false` to be set in the *build* shell (so the
    compiler doesn't error on the embedded test fixture). But the *runtime* shell
    requires `SECRETS_SCAN_ENABLED=true` to actually enforce the rule. Setting one
@@ -81,9 +81,9 @@ If a developer needs to find the password, they look at the service's env, not t
 app's env. If a secret scanner audits the image, it scans the app's env (the only
 place the password is constructed).
 
-### Lesson 3 — Build-time vs. runtime: the `Data-cleaning-script` rule
+### Lesson 3 — Build-time vs. runtime: the `projectname\Jayshankar\Data-cleaning-script` rule
 
-The `Data-cleaning-script` v4 build pipeline (`build-bundle.ps1`) embeds 6 PowerShell
+The `projectname\Jayshankar\Data-cleaning-script` v4 build pipeline (`projectname\Jayshankar\Data-cleaning-script\v4\build-bundle.ps1`) embeds 6 PowerShell
 scripts into a single C# .exe. One of those scripts is the "secrets scanner" that
 fails on a hardcoded password pattern. To allow the *test fixture* (which intentionally
 contains a fake password) to compile, the build sets `SECRETS_SCAN_ENABLED=false`
@@ -169,5 +169,5 @@ app's image will find zero references to the service-level env.
 
 ---
 
-*— End of `env-vs-config` pattern. See also: `templates/.gitignore`,
-`scripts/validate.mjs` §8.4 (the "no-secrets-in-source" check).*
+*— End of `env-vs-config` pattern. See also: `projectname\tins-kit\templates\.gitignore`,
+`projectname\tins-kit\scripts\validate.mjs` §8.4 (the "no-secrets-in-source" check).*

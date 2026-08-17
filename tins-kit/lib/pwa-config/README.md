@@ -1,12 +1,12 @@
-# `lib/pwa-config` — kit code module
+# `projectname\tins-kit\lib\pwa-config` — kit code module
 
 > **The offline-capable PWA kit module.** `withPwa` (Vite plugin wrapper) +
 > `useOnlineStatus` (React hook) + `<OfflineBanner />` (React component).
 > The 3-piece offline experience that covers the common case (read offline,
 > write online) without building an offline write-queue.
 >
-> **Source:** `Jayshankar/src/lib/online.ts` + `Jayshankar/src/components/OfflineBanner.tsx`
-> (the canonical implementation). See `lib/patterns/pwa-offline-graceful.md`
+> **Source:** `projectname\Jayshankar\src\lib\online.ts` + `projectname\Jayshankar\src\components\OfflineBanner.tsx`
+> (the canonical implementation). See `projectname\tins-kit\lib\patterns\pwa-offline-graceful.md`
 > for the architect's-eye view.
 
 ---
@@ -15,7 +15,7 @@
 
 ```bash
 # From the kit consumer's root
-cp -r tins-kit/lib/pwa-config/ src/lib/pwa-config/
+cp -r projectname\tins-kit\lib\pwa-config\ src\lib\pwa-config\
 pnpm add vite-plugin-pwa workbox-window
 ```
 
@@ -164,7 +164,7 @@ Read-only offline is fine. Write-while-offline is a 1-2 week project
 (the offline write-queue, conflict resolution, sync on reconnect). The
 default config (above) is read-only. Consumers that need write-while-offline
 should fork the module and document the deviation in
-`BUILDER-DECISIONS-REVIEW.md`.
+`projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md`.
 
 ### 3. Always test the offline path
 
@@ -183,7 +183,7 @@ await expect(page.getByTestId('is-offline')).toBeVisible();
 ## When to extend
 
 - **If the consumer needs an offline write-queue**: build it as a separate
-  module (`lib/offline-write-queue/`), not as an extension to `pwa-config`.
+  module (`projectname\tins-kit\lib\offline-write-queue\`), not as an extension to `pwa-config`.
   The discipline is different (IndexedDB + sync on reconnect + conflict
   resolution).
 - **If the consumer uses a different framework** (Vue / Svelte / SolidJS):
@@ -196,12 +196,12 @@ await expect(page.getByTestId('is-offline')).toBeVisible();
 
 ## Tests
 
-See `tests/pwa-config.test.ts` for the 3-case test suite: happy-path
+See `projectname\tins-kit\lib\pwa-config\tests\pwa-config.test.ts` for the 3-case test suite: happy-path
 (`withPwa` returns a config with the right manifest), edge-case
 (`useOnlineStatus` returns `true` on the server), error-case
 (`OfflineBanner` renders with the right `data-testid`).
 
 ---
 
-*— End of `lib/pwa-config/README.md`. See also:
-`lib/patterns/pwa-offline-graceful.md` (the architect's-eye view).*
+*— End of `projectname\tins-kit\lib\pwa-config\README.md`. See also:
+`projectname\tins-kit\lib\patterns\pwa-offline-graceful.md` (the architect's-eye view).*
