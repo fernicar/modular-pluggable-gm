@@ -1,4 +1,4 @@
-# `projectname\tins-kit\lib\auth-shell` — kit code module
+# `modular-pluggable-gm\tins-kit\lib\auth-shell` — kit code module
 
 > **The "auth shell" kit module.** NOT a full auth implementation — it
 > provides the session shape + the role-gating primitives that consumer apps
@@ -9,8 +9,8 @@
 > (controlled vocabulary), `handleFirstUserIsAdmin` (the "first sign-up
 > becomes admin" pattern).
 >
-> **Source:** `projectname\Jayshankar\src\lib\auth.ts` + `projectname\Jayshankar\src\components\Layout.tsx`.
-> See `projectname\tins-kit\lib\patterns\supabase-auth-trigger.md` for the Supabase-specific
+> **Source:** `modular-pluggable-gm\Jayshankar\src\lib\auth.ts` + `modular-pluggable-gm\Jayshankar\src\components\Layout.tsx`.
+> See `modular-pluggable-gm\tins-kit\lib\patterns\supabase-auth-trigger.md` for the Supabase-specific
 > trigger work.
 
 ---
@@ -18,7 +18,7 @@
 ## Install
 
 ```bash
-cp -r projectname\tins-kit\lib\auth-shell\ src\lib\auth-shell\
+cp -r modular-pluggable-gm\tins-kit\lib\auth-shell\ src\lib\auth-shell\
 ```
 
 The module is zero-dep (just React for the hook + component). The
@@ -219,7 +219,7 @@ security boundary.
   consumers on the old `ROLES` will not see the new role.
 - **If the consumer needs per-resource RBAC** (a user can do X to deal #1
   but not deal #2): the kit's `requireRole` is coarse-grained. Build a
-  per-resource check on top, or use `projectname\tins-kit\lib\tenant-rls\` to enforce at the
+  per-resource check on top, or use `modular-pluggable-gm\tins-kit\lib\tenant-rls\` to enforce at the
   database layer.
 - **If the consumer needs a session refresh interval**: wrap `useSession`
   in a custom hook that re-fetches every N minutes.
@@ -228,13 +228,13 @@ security boundary.
 
 ## Tests
 
-See `projectname\tins-kit\lib\auth-shell\tests\auth-shell.test.ts` for the 3-case test suite: happy-path
+See `modular-pluggable-gm\tins-kit\lib\auth-shell\tests\auth-shell.test.ts` for the 3-case test suite: happy-path
 (`requireRole` returns `ok: true` for the right role), edge-case
 (`requireRole` returns `401` for missing session), error-case
 (`handleFirstUserIsAdmin` returns the right role for the first user).
 
 ---
 
-*— End of `projectname\tins-kit\lib\auth-shell\README.md`. See also:
-`projectname\tins-kit\lib\patterns\supabase-auth-trigger.md` (the Supabase-specific trigger work),
-`projectname\tins-kit\lib\tenant-rls\` (the database-layer enforcement).*
+*— End of `modular-pluggable-gm\tins-kit\lib\auth-shell\README.md`. See also:
+`modular-pluggable-gm\tins-kit\lib\patterns\supabase-auth-trigger.md` (the Supabase-specific trigger work),
+`modular-pluggable-gm\tins-kit\lib\tenant-rls\` (the database-layer enforcement).*

@@ -1,20 +1,20 @@
 # Prompt: INTERVIEW-CHECKLIST
 
 > **The one-page reference for the `SPEC-AUTHOR` prompt's 7-question interview.** When
-> a fresh LLM session runs `projectname\tins-kit\prompts\SPEC-AUTHOR.md`, it must ask these 7 questions
+> a fresh LLM session runs `modular-pluggable-gm\tins-kit\prompts\SPEC-AUTHOR.md`, it must ask these 7 questions
 > and wait for answers before writing any spec. This file is the checklist the
 > *interviewer* (the LLM) uses to make sure no question is skipped.
 >
-> **Source:** `projectname\tins-kit\SPEC.md` §2.1 (the "interview is the highest-leverage 10
-> minutes" promise), `projectname\Jayshankar\AGENT-BRIEF.md` (the 5-question variant the
-> Jayshankar project used), `projectname\tins-kit\archive\exam-forge-reference\SPEC-AUTHOR.md` (the 7-question canonical
+> **Source:** `modular-pluggable-gm\tins-kit\SPEC.md` §2.1 (the "interview is the highest-leverage 10
+> minutes" promise), `modular-pluggable-gm\Jayshankar\AGENT-BRIEF.md` (the 5-question variant the
+> Jayshankar project used), `modular-pluggable-gm\tins-kit\archive\exam-forge-reference\SPEC-AUTHOR.md` (the 7-question canonical
 > interview).
 
 ---
 
 ## When to use
 
-The LLM session that runs `projectname\tins-kit\prompts\SPEC-AUTHOR.md` should open this checklist as a
+The LLM session that runs `modular-pluggable-gm\tins-kit\prompts\SPEC-AUTHOR.md` should open this checklist as a
 "second tab." After asking each question, the LLM ticks the box and moves to the
 next. If the user tries to skip a question ("just write the spec"), the LLM
 **refuses and explains**: "the interview is the highest-leverage 10 minutes of the
@@ -33,7 +33,7 @@ can't, the spec won't either.
 - "It's like X but for Y" → push for the *delta* from X. What does Y add?
 - "It does everything" → push for the *one thing it must do well*.
 
-**What the LLM does with the answer:** writes the first sentence of `projectname\<consumer>\SPEC.md` §1.
+**What the LLM does with the answer:** writes the first sentence of `modular-pluggable-gm\<consumer>\SPEC.md` §1.
 
 ---
 
@@ -50,7 +50,7 @@ large images, no real-time updates) is determined by that one answer.
 - "Modern browsers" → push: which one specifically? Edge cases in Safari < 16
   (no top-level await, no import maps) will eat a week.
 
-**What the LLM does with the answer:** writes `projectname\<consumer>\SPEC.md` §2.2 (the user + device
+**What the LLM does with the answer:** writes `modular-pluggable-gm\<consumer>\SPEC.md` §2.2 (the user + device
 matrix) and §2.3 (the network + browser matrix).
 
 ---
@@ -68,7 +68,7 @@ the spec is wrong from the first line.
 - "It comes from an API" → push: paste a real response. With auth. With errors.
 
 **What the LLM does with the answer:** runs the "A. MEASURE MY INPUT DATA" pass
-from `projectname\tins-kit\prompts\SPEC-AUTHOR.md` (counts records, computes field distributions, finds
+from `modular-pluggable-gm\tins-kit\prompts\SPEC-AUTHOR.md` (counts records, computes field distributions, finds
 malformed rows).
 
 ---
@@ -83,7 +83,7 @@ explicitly, the next contributor will spend 2 weeks building a payment flow.
 - "Just the basics" → push: name 5 things that are NOT in scope.
 - "We'll add it later" → push: then it's NOT in v1. Write that down.
 
-**What the LLM does with the answer:** writes `projectname\<consumer>\SPEC.md` §9 (out-of-scope) as an
+**What the LLM does with the answer:** writes `modular-pluggable-gm\<consumer>\SPEC.md` §9 (out-of-scope) as an
 *exhaustive* list, not a "we'll figure it out" list.
 
 ---
@@ -98,7 +98,7 @@ server is needed. The answer determines the entire architecture.
 - "We don't know yet" → push: pick one. The spec needs an answer to write §3.
 - "Cloud, but cheap" → push: which cloud? The free tier shapes the limits.
 
-**What the LLM does with the answer:** writes `projectname\<consumer>\SPEC.md` §3 (hosting + topology)
+**What the LLM does with the answer:** writes `modular-pluggable-gm\<consumer>\SPEC.md` §3 (hosting + topology)
 and constrains §4 (architecture) accordingly.
 
 ---
@@ -115,7 +115,7 @@ ship" — that's not a definition.
 - "The user will tell us" → push: which user? What's the first thing they
   would say if the build were bad?
 
-**What the LLM does with the answer:** writes `projectname\<consumer>\SPEC.md` §8 (acceptance criteria)
+**What the LLM does with the answer:** writes `modular-pluggable-gm\<consumer>\SPEC.md` §8 (acceptance criteria)
 as a *checklist*, not a paragraph.
 
 ---
@@ -133,7 +133,7 @@ the same thing again, differently, and the user is frustrated.
 - "We have a Notion page" → push: link it. Read it. The structure of the
   Notion page is the user's mental model of the data.
 
-**What the LLM does with the answer:** writes `projectname\<consumer>\SPEC.md` §0.0 (predecessor
+**What the LLM does with the answer:** writes `modular-pluggable-gm\<consumer>\SPEC.md` §0.0 (predecessor
 documents) and §0.1 (the "this replaces" statement).
 
 ---
@@ -155,7 +155,7 @@ These three are non-negotiable. The SPEC-AUTHOR prompt enforces them.
 ## What the LLM records
 
 After the interview + A/B/C pass, the LLM writes a short "what I guessed"
-appendix to `projectname\<consumer>\SPEC.md` §0.3:
+appendix to `modular-pluggable-gm\<consumer>\SPEC.md` §0.3:
 
 ```md
 ## §0.3 What I guessed (call out before building)
@@ -176,6 +176,6 @@ user can correct them *before* the spec is written.
 
 ---
 
-*— End of `INTERVIEW-CHECKLIST` prompt. See also: `projectname\tins-kit\prompts\SPEC-AUTHOR.md` (the
-canonical 7-question interview), `projectname\tins-kit\templates\SPEC.md` §0.3 (the "what I guessed"
+*— End of `INTERVIEW-CHECKLIST` prompt. See also: `modular-pluggable-gm\tins-kit\prompts\SPEC-AUTHOR.md` (the
+canonical 7-question interview), `modular-pluggable-gm\tins-kit\templates\SPEC.md` §0.3 (the "what I guessed"
 appendix).*

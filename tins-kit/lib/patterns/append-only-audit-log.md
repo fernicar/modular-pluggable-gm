@@ -3,9 +3,9 @@
 > **The canonical recipe for "every mutation writes to an audit log; the audit log
 > is append-only, written by trigger only, readable by admin."** Self-contained.
 >
-> **Source:** `projectname\incubos` (the canonical writeup is in
-> `projectname\incubos\TRAININGS.md` §1 "Mental model" + `projectname\incubos\src\lib\prisma.ts`); `projectname\Jayshankar` (the
-> reference `projectname\Jayshankar\supabase\migrations\0001_init.sql` has the `audit_trigger` + `audit_log` table).
+> **Source:** `modular-pluggable-gm\incubos` (the canonical writeup is in
+> `modular-pluggable-gm\incubos\TRAININGS.md` §1 "Mental model" + `modular-pluggable-gm\incubos\src\lib\prisma.ts`); `modular-pluggable-gm\Jayshankar` (the
+> reference `modular-pluggable-gm\Jayshankar\supabase\migrations\0001_init.sql` has the `audit_trigger` + `audit_log` table).
 
 ---
 
@@ -178,9 +178,9 @@ archive, not "skip the before column."
 ---
 
 *— End of pattern. The 600-line rationale lives in
-`projectname\incubos\TRAININGS.md` §1 + `projectname\incubos\src\lib\prisma.ts`. This pattern
+`modular-pluggable-gm\incubos\TRAININGS.md` §1 + `modular-pluggable-gm\incubos\src\lib\prisma.ts`. This pattern
 is the focused 1-page version designed to be read at code-review time.*
 
 ---
 
-*— End of `append-only-audit-log` pattern. See also: `projectname\tins-kit\docs\GAP-ANALYSIS.md` (the source projects) and the other patterns in `projectname\tins-kit\lib\patterns\`.*
+*— End of `append-only-audit-log` pattern. See also: `modular-pluggable-gm\tins-kit\docs\GAP-ANALYSIS.md` (the source projects) and the other patterns in `modular-pluggable-gm\tins-kit\lib\patterns\`.*

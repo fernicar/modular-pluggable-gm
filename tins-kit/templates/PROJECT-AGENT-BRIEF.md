@@ -3,7 +3,7 @@
 > **This is the first file a new LLM session reads in a consumer project.**
 > It tells you exactly what to do, in order. No improvisation. No
 > "I'll just dive in." Follow the 7 steps below. Always. The kit's
-> `projectname\<consumer>\tins-kit\PIPELINE.md` is the universal methodology; this file is
+> `modular-pluggable-gm\<consumer>\tins-kit\PIPELINE.md` is the universal methodology; this file is
 > the project-specific extension.
 
 ---
@@ -16,7 +16,7 @@
 - **Tenancy:** `<single-user | single-tenant | multi-tenant>`
 - **Money:** `<none | yes — Decimal(18,4) + Zod regex + Prisma.Decimal>`
 - **Mode:** `<Mode A (Demo) | Mode B (Pilot) | Mode C (Production)>`
-- **Vendored kit:** `projectname\<consumer>\tins-kit\` (the source of truth is `projectname\tins-kit\`; this is a copy)
+- **Vendored kit:** `modular-pluggable-gm\<consumer>\tins-kit\` (the source of truth is `modular-pluggable-gm\tins-kit\`; this is a copy)
 
 ---
 
@@ -26,32 +26,32 @@
 
 | # | File | Time |
 |---|---|---|
-| 1 | `projectname\<consumer>\tins-kit\PIPELINE.md` | 5 min |
-| 2 | `projectname\<consumer>\tins-kit\AGENTS.md` (the kit's standing rules) | 5 min |
-| 3 | `projectname\<consumer>\HANDOVER.md` (this project's state, W-queue, gotchas) | 10 min |
-| 4 | `projectname\<consumer>\SPEC.md` (the spec — what this project is) | 15 min skim |
+| 1 | `modular-pluggable-gm\<consumer>\tins-kit\PIPELINE.md` | 5 min |
+| 2 | `modular-pluggable-gm\<consumer>\tins-kit\AGENTS.md` (the kit's standing rules) | 5 min |
+| 3 | `modular-pluggable-gm\<consumer>\HANDOVER.md` (this project's state, W-queue, gotchas) | 10 min |
+| 4 | `modular-pluggable-gm\<consumer>\SPEC.md` (the spec — what this project is) | 15 min skim |
 
 ### Step 2 — Pick up the next W (or run coverage)
 
 ```bash
 # See the W-queue
-cat projectname\<consumer>\HANDOVER.md | grep "### W"
+cat modular-pluggable-gm\<consumer>\HANDOVER.md | grep "### W"
 
 # See which kit patterns apply to this project
-node projectname\<consumer>\tins-kit\scripts\kit-coverage.mjs --spec=projectname\<consumer>\SPEC.md
+node modular-pluggable-gm\<consumer>\tins-kit\scripts\kit-coverage.mjs --spec=modular-pluggable-gm\<consumer>\SPEC.md
 ```
 
-If a fresh W, mark it `in_progress` in `projectname\<consumer>\HANDOVER.md`. If the spec is empty
-or you're starting Mode A, run `projectname\<consumer>\tins-kit\prompts\SPEC-AUTHOR.md` in a fresh
+If a fresh W, mark it `in_progress` in `modular-pluggable-gm\<consumer>\HANDOVER.md`. If the spec is empty
+or you're starting Mode A, run `modular-pluggable-gm\<consumer>\tins-kit\prompts\SPEC-AUTHOR.md` in a fresh
 session.
 
 ### Step 3 — Spec first, code second
 
-Edit `projectname\<consumer>\SPEC.md` (or `projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md`) BEFORE writing code.
+Edit `modular-pluggable-gm\<consumer>\SPEC.md` (or `modular-pluggable-gm\<consumer>\BUILDER-DECISIONS-REVIEW.md`) BEFORE writing code.
 Then re-validate:
 
 ```bash
-node projectname\<consumer>\tins-kit\scripts\validate.mjs --spec=projectname\<consumer>\SPEC.md
+node modular-pluggable-gm\<consumer>\tins-kit\scripts\validate.mjs --spec=modular-pluggable-gm\<consumer>\SPEC.md
 ```
 
 The validator must pass before you write a line of code.
@@ -59,7 +59,7 @@ The validator must pass before you write a line of code.
 ### Step 4 — Build, record decisions
 
 ```bash
-node projectname\<consumer>\tins-kit\scripts\decision-log.mjs builder \
+node modular-pluggable-gm\<consumer>\tins-kit\scripts\decision-log.mjs builder \
   --title="<title>" \
   --context="<the problem>" \
   --decision="<the choice>" \
@@ -73,8 +73,8 @@ When you finish a W (or finish Mode A), mine the decisions for
 kit-worthy patterns:
 
 ```bash
-node projectname\<consumer>\tins-kit\scripts\kit-extract.mjs --consumer=.
-# → writes projectname\<consumer>\kit-growth-candidates.md
+node modular-pluggable-gm\<consumer>\tins-kit\scripts\kit-extract.mjs --consumer=.
+# → writes modular-pluggable-gm\<consumer>\kit-growth-candidates.md
 # → exits 0 if no candidates, 1 if there are
 ```
 
@@ -85,10 +85,10 @@ produce the candidates, the kit-growth session triages them.
 ### Step 6 — Pull the latest kit (when needed)
 
 If the kit has grown since you last synced (check
-`projectname\<consumer>\tins-kit\.kit-sync.json`'s `syncedAt` field):
+`modular-pluggable-gm\<consumer>\tins-kit\.kit-sync.json`'s `syncedAt` field):
 
 ```bash
-node projectname\<consumer>\tins-kit\scripts\kit-sync.mjs --to=projectname\<consumer>\tins-kit
+node modular-pluggable-gm\<consumer>\tins-kit\scripts\kit-sync.mjs --to=modular-pluggable-gm\<consumer>\tins-kit
 ```
 
 This pulls the latest patterns / modules / scripts from the top-level
@@ -97,11 +97,11 @@ kit into your vendored copy. Your project code is never touched.
 ### Step 7 — Leave the gate green, update HANDOVER, stop
 
 ```bash
-node projectname\<consumer>\tins-kit\scripts\validate.mjs --spec=projectname\<consumer>\SPEC.md
-node --test projectname\<consumer>\tins-kit\scripts\selftest.mjs
+node modular-pluggable-gm\<consumer>\tins-kit\scripts\validate.mjs --spec=modular-pluggable-gm\<consumer>\SPEC.md
+node --test modular-pluggable-gm\<consumer>\tins-kit\scripts\selftest.mjs
 ```
 
-Both must exit 0. Then update `projectname\<consumer>\HANDOVER.md` (mark W done, add gotchas,
+Both must exit 0. Then update `modular-pluggable-gm\<consumer>\HANDOVER.md` (mark W done, add gotchas,
 update state snapshot). The next session reads HANDOVER and picks up
 where you left off.
 
@@ -111,19 +111,19 @@ where you left off.
 
 ```bash
 # What does the kit recommend for my project?
-node projectname\<consumer>\tins-kit\scripts\kit-coverage.mjs --spec=projectname\<consumer>\SPEC.md
+node modular-pluggable-gm\<consumer>\tins-kit\scripts\kit-coverage.mjs --spec=modular-pluggable-gm\<consumer>\SPEC.md
 
 # Is my spec valid?
-node projectname\<consumer>\tins-kit\scripts\validate.mjs --spec=projectname\<consumer>\SPEC.md
+node modular-pluggable-gm\<consumer>\tins-kit\scripts\validate.mjs --spec=modular-pluggable-gm\<consumer>\SPEC.md
 
 # Record a non-obvious decision
-node projectname\<consumer>\tins-kit\scripts\decision-log.mjs builder --title="..." --context="..." --decision="..."
+node modular-pluggable-gm\<consumer>\tins-kit\scripts\decision-log.mjs builder --title="..." --context="..." --decision="..."
 
 # Mine my learnings back to the kit (for the next kit-growth session)
-node projectname\<consumer>\tins-kit\scripts\kit-extract.mjs --consumer=.
+node modular-pluggable-gm\<consumer>\tins-kit\scripts\kit-extract.mjs --consumer=.
 
 # Pull the latest kit
-node projectname\<consumer>\tins-kit\scripts\kit-sync.mjs --to=projectname\<consumer>\tins-kit
+node modular-pluggable-gm\<consumer>\tins-kit\scripts\kit-sync.mjs --to=modular-pluggable-gm\<consumer>\tins-kit
 ```
 
 ---
@@ -134,10 +134,10 @@ node projectname\<consumer>\tins-kit\scripts\kit-sync.mjs --to=projectname\<cons
 2. **The gate is green before you stop.** Always. A broken gate is
    worse than no gate.
 3. **Decisions are recorded.** Every non-obvious choice goes into
-   `projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md` via `projectname\<consumer>\tins-kit\scripts\decision-log.mjs`.
+   `modular-pluggable-gm\<consumer>\BUILDER-DECISIONS-REVIEW.md` via `modular-pluggable-gm\<consumer>\tins-kit\scripts\decision-log.mjs`.
 4. **The vendored kit is read-only for the kit source.** Don't edit
-   `projectname\<consumer>\tins-kit\` to fix a kit bug — that's the source's job (the
-   top-level kit, at `projectname\tins-kit\`).
+   `modular-pluggable-gm\<consumer>\tins-kit\` to fix a kit bug — that's the source's job (the
+   top-level kit, at `modular-pluggable-gm\tins-kit\`).
 5. **The loop is closed.** Build → record → mine → (kit-growth) → sync.
    Every consumer contributes back to the kit.
 
@@ -148,28 +148,28 @@ node projectname\<consumer>\tins-kit\scripts\kit-sync.mjs --to=projectname\<cons
 - **Worst device that must work:** `<FILL IN>`
 - **Worst network that must work:** `<FILL IN>`
 - **Hosting target:** `<FILL IN>`
-- **What is NOT in v1:** `<FILL IN — see projectname\<consumer>\SPEC.md §9>`
+- **What is NOT in v1:** `<FILL IN — see modular-pluggable-gm\<consumer>\SPEC.md §9>`
 - **First user becomes admin?** `<yes / no / N/A>`
-- **Multi-tenant?** `<yes / no>` (if yes, `projectname\<consumer>\tins-kit\lib\tenant-rls\` is adopted)
-- **Money in scope?** `<yes / no>` (if yes, `projectname\<consumer>\tins-kit\lib\money-as-decimal\` is adopted)
-- **PWA / offline?** `<yes / no>` (if yes, `projectname\<consumer>\tins-kit\lib\pwa-config\` is adopted)
+- **Multi-tenant?** `<yes / no>` (if yes, `modular-pluggable-gm\<consumer>\tins-kit\lib\tenant-rls\` is adopted)
+- **Money in scope?** `<yes / no>` (if yes, `modular-pluggable-gm\<consumer>\tins-kit\lib\money-as-decimal\` is adopted)
+- **PWA / offline?** `<yes / no>` (if yes, `modular-pluggable-gm\<consumer>\tins-kit\lib\pwa-config\` is adopted)
 - **Auth provider:** `<Supabase / NextAuth / Auth0 / custom JWT>`
 
 ---
 
 ## 5. If you get stuck
 
-1. Re-read `projectname\<consumer>\tins-kit\PIPELINE.md` (the universal methodology).
-2. Re-read this project's `projectname\<consumer>\HANDOVER.md` §4 (gotchas).
-3. Run `node projectname\<consumer>\tins-kit\scripts\kit-coverage.mjs --spec=projectname\<consumer>\SPEC.md` to see
+1. Re-read `modular-pluggable-gm\<consumer>\tins-kit\PIPELINE.md` (the universal methodology).
+2. Re-read this project's `modular-pluggable-gm\<consumer>\HANDOVER.md` §4 (gotchas).
+3. Run `node modular-pluggable-gm\<consumer>\tins-kit\scripts\kit-coverage.mjs --spec=modular-pluggable-gm\<consumer>\SPEC.md` to see
    which kit patterns might apply.
 4. If the issue is a kit bug, fix it at the top-level kit root and
-   `projectname\<consumer>\tins-kit\scripts\kit-sync.mjs` the fix to your project.
+   `modular-pluggable-gm\<consumer>\tins-kit\scripts\kit-sync.mjs` the fix to your project.
 5. If the issue is a project bug, fix it in the project. Don't touch
    the kit.
 
 ---
 
-*— End of `AGENT-BRIEF.md`. See also: `projectname\<consumer>\tins-kit\PIPELINE.md` (the
-universal methodology), `projectname\<consumer>\tins-kit\VERSIONING.md` (the version
-control strategy), `projectname\<consumer>\tins-kit\AGENTS.md` (the kit's standing rules).*
+*— End of `AGENT-BRIEF.md`. See also: `modular-pluggable-gm\<consumer>\tins-kit\PIPELINE.md` (the
+universal methodology), `modular-pluggable-gm\<consumer>\tins-kit\VERSIONING.md` (the version
+control strategy), `modular-pluggable-gm\<consumer>\tins-kit\AGENTS.md` (the kit's standing rules).*

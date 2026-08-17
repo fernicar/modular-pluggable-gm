@@ -82,6 +82,6 @@ Each gotcha: symptom → fix → how to reproduce.
 
 ---
 
-*— End of `HANDOVER.md` template. See also: `projectname\tins-kit\templates\AGENTS.md` (the 1-page
-onboarding for the next LLM session), `projectname\tins-kit\HANDOVER.md` (the kit's own
+*— End of `HANDOVER.md` template. See also: `modular-pluggable-gm\tins-kit\templates\AGENTS.md` (the 1-page
+onboarding for the next LLM session), `modular-pluggable-gm\tins-kit\HANDOVER.md` (the kit's own
 self-application).*

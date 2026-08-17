@@ -11,49 +11,49 @@
 ## 0. Methodology
 
 Cross-referenced patterns observed in the user's five reference projects against
-`projectname\tins-kit\SPEC.md` (D1–D16) and the actual file inventory under `projectname\tins-kit\prompts\`, `projectname\tins-kit\schemas\`,
-`projectname\tins-kit\lib\`, `projectname\tins-kit\scripts\`, `projectname\tins-kit\templates\`. For every pattern that recurs in 2+ projects but is not
+`modular-pluggable-gm\tins-kit\SPEC.md` (D1–D16) and the actual file inventory under `modular-pluggable-gm\tins-kit\prompts\`, `modular-pluggable-gm\tins-kit\schemas\`,
+`modular-pluggable-gm\tins-kit\lib\`, `modular-pluggable-gm\tins-kit\scripts\`, `modular-pluggable-gm\tins-kit\templates\`. For every pattern that recurs in 2+ projects but is not
 in the kit, the gap is recorded below as a TODO with the destination file path, the
 source projects it came from, and a one-line description.
 
 The five reference projects:
-- **exam-forge** (`projectname\tins-kit\archive\exam-forge-reference\`) — single-user static site, the
+- **exam-forge** (`modular-pluggable-gm\tins-kit\archive\exam-forge-reference\`) — single-user static site, the
   methodology ancestor.
-- **Jayshankar** (`projectname\Jayshankar\`, `projectname\Jayshankar\tins-kit\archive\atal-incubation-reference\`)
+- **Jayshankar** (`modular-pluggable-gm\Jayshankar\`, `modular-pluggable-gm\Jayshankar\tins-kit\archive\atal-incubation-reference\`)
   — fish-wholesale inventory, single-tenant, 3 roles, Supabase + PWA, Mode A complete.
-- **atal-incubation** (`projectname\incubos\` + `projectname\incubos\HANDOVER.md` + `projectname\incubos\TRAININGS.md` + `projectname\incubos\AGENTS.md`) —
+- **atal-incubation** (`modular-pluggable-gm\incubos\` + `modular-pluggable-gm\incubos\HANDOVER.md` + `modular-pluggable-gm\incubos\TRAININGS.md` + `modular-pluggable-gm\incubos\AGENTS.md`) —
   multi-tenant SaaS, Next.js + Prisma + PostgreSQL + RLS, 25 modules, 7 roles.
-- **Data-cleaning-script** (`projectname\Jayshankar\Data-cleaning-script\`) — the v1→v1.1→v3→v4
+- **Data-cleaning-script** (`modular-pluggable-gm\Jayshankar\Data-cleaning-script\`) — the v1→v1.1→v3→v4
   CSV cleaning station lineage, single-file C# .exe with embedded PowerShell.
-- **package5** (`projectname\Jayshankar\package5\`) — the 3-track Azure AI/ML/Cloud study plan
+- **package5** (`modular-pluggable-gm\Jayshankar\package5\`) — the 3-track Azure AI/ML/Cloud study plan
   (Sem 3, Sem 5 Azure AI, Sem 5 Cloud+Full Stack), 600+ files, 81 companion files,
   the "skill-template" pattern, the job-market report.
 
-Plus the TINS-MCP server (`projectname\TINS-MCP\`) — the LLM-facing tool layer.
+Plus the TINS-MCP server (`modular-pluggable-gm\TINS-MCP\`) — the LLM-facing tool layer.
 
 ---
 
 ## 1. Inventory of the kit *as it was* before this session
 
 ### 1.1 What the kit has
-- `projectname\tins-kit\SPEC.md` (935 lines, 16 locked decisions D1–D16, 12 acceptance sections, 9 out-of-scope items)
-- `projectname\tins-kit\HANDOVER.md` (work queue W1–W9)
-- `projectname\tins-kit\AGENTS.md` (1-page onboarding)
-- `projectname\tins-kit\BUILDER-DECISIONS-REVIEW.md` (9 decisions, self-application)
-- `projectname\tins-kit\context.md` (legacy)
-- `projectname\tins-kit\prompts\SPEC-AUTHOR.md` (W1, 7-question interview + A/B/C pass)
-- `projectname\tins-kit\templates\`: `SPEC.md`, `HANDOVER.md`, `AGENTS.md`, `TRAININGS.md`, `BUILDER-DECISIONS-REVIEW.md`, `REVIEWER-DECISIONS-REVIEW.md`
-- `projectname\tins-kit\lib\patterns\`: 7 entries (`supabase-auth-trigger.md`, `postgres-mutations.md`, `client-side-aggregation.md`, `pwa-offline-graceful.md`, `empty-states.md`, `private-to-public.md`, `FRONTEND-OVERHAUL.md`)
-- `projectname\tins-kit\scripts\`: `validate.mjs` (W1, 10 checks), `selftest.mjs` (W1, 15 cases)
-- `projectname\tins-kit\archive\`: `kit-test-2026-08-04\`, `kit-update-package-2026-08-07\`
+- `modular-pluggable-gm\tins-kit\SPEC.md` (935 lines, 16 locked decisions D1–D16, 12 acceptance sections, 9 out-of-scope items)
+- `modular-pluggable-gm\tins-kit\HANDOVER.md` (work queue W1–W9)
+- `modular-pluggable-gm\tins-kit\AGENTS.md` (1-page onboarding)
+- `modular-pluggable-gm\tins-kit\BUILDER-DECISIONS-REVIEW.md` (9 decisions, self-application)
+- `modular-pluggable-gm\tins-kit\context.md` (legacy)
+- `modular-pluggable-gm\tins-kit\prompts\SPEC-AUTHOR.md` (W1, 7-question interview + A/B/C pass)
+- `modular-pluggable-gm\tins-kit\templates\`: `SPEC.md`, `HANDOVER.md`, `AGENTS.md`, `TRAININGS.md`, `BUILDER-DECISIONS-REVIEW.md`, `REVIEWER-DECISIONS-REVIEW.md`
+- `modular-pluggable-gm\tins-kit\lib\patterns\`: 7 entries (`supabase-auth-trigger.md`, `postgres-mutations.md`, `client-side-aggregation.md`, `pwa-offline-graceful.md`, `empty-states.md`, `private-to-public.md`, `FRONTEND-OVERHAUL.md`)
+- `modular-pluggable-gm\tins-kit\scripts\`: `validate.mjs` (W1, 10 checks), `selftest.mjs` (W1, 15 cases)
+- `modular-pluggable-gm\tins-kit\archive\`: `kit-test-2026-08-04\`, `kit-update-package-2026-08-07\`
 
 ### 1.2 What the kit spec *promises* but doesn't yet have
-- `projectname\tins-kit\schemas\` (4 JSON Schemas)
-- `projectname\tins-kit\lib\`: `no-backend\`, `tenant-rls\`, `audit-viewer\`, `docs-guardian\`, `pwa-config\`, `money-as-decimal\`, `auth-shell\`
-- `projectname\tins-kit\scripts\`: `migration-runner.mjs`, `docs-guardian.mjs`, `docs-update.mjs`, `new-project.mjs`, `decision-log.mjs`
-- `projectname\tins-kit\templates\`: `HANDOVER.md`, `AGENTS.md`, `TRAININGS.md`, `zod-schemas\money.zod.ts`, `sql\rls-policies.sql`, `sql\audit-trigger.sql`, `eslint\no-float-money.js`, `.gitignore`
-- `projectname\tins-kit\docs\`: `WORKFLOW.md`, `LIBRARY-CONVENTIONS.md`, `KITTING.md`
-- `projectname\tins-kit\tests\`: `kit-smoke.mjs`
+- `modular-pluggable-gm\tins-kit\schemas\` (4 JSON Schemas)
+- `modular-pluggable-gm\tins-kit\lib\`: `no-backend\`, `tenant-rls\`, `audit-viewer\`, `docs-guardian\`, `pwa-config\`, `money-as-decimal\`, `auth-shell\`
+- `modular-pluggable-gm\tins-kit\scripts\`: `migration-runner.mjs`, `docs-guardian.mjs`, `docs-update.mjs`, `new-project.mjs`, `decision-log.mjs`
+- `modular-pluggable-gm\tins-kit\templates\`: `HANDOVER.md`, `AGENTS.md`, `TRAININGS.md`, `zod-schemas\money.zod.ts`, `sql\rls-policies.sql`, `sql\audit-trigger.sql`, `eslint\no-float-money.js`, `.gitignore`
+- `modular-pluggable-gm\tins-kit\docs\`: `WORKFLOW.md`, `LIBRARY-CONVENTIONS.md`, `KITTING.md`
+- `modular-pluggable-gm\tins-kit\tests\`: `kit-smoke.mjs`
 
 ---
 
@@ -68,51 +68,51 @@ rationale from the originating projects.
 
 | Gap # | Pattern name | Target file | Source projects | Why |
 |---|---|---|---|---|
-| G01 | `two-prisma-clients` | `projectname\tins-kit\lib\patterns\two-prisma-clients.md` | atal-incubation (the canonical `basePrisma` + `restrictedPrisma` + `getPrismaClientForTenant` + `withTenantTx`), exam-forge (no, doesn't apply), Jayshankar (uses Supabase but the same split is implicit) | Multi-tenant RLS without the kit's `projectname\tins-kit\lib\tenant-rls\` codepath is the most-asked-for pattern. The atal-incubation writeup is 1,000+ lines of rationale; the kit needs a focused recipe. |
-| G02 | `cross-tenant-404` | `projectname\tins-kit\lib\patterns\cross-tenant-404.md` | atal-incubation (the "return 404 not 403" rule) | Security: an attacker probing the resource graph can use 403-vs-404 to learn what exists in other tenants. The pattern is "anywhere a resource lookup might cross tenants, return 404, never 403." |
-| G03 | `outbox-job-queue` | `projectname\tins-kit\lib\patterns\outbox-job-queue.md` | atal-incubation (`NotificationOutbox`, `JobQueue`, `CronLog` tables + cron jobs), package5 (the Azure deployment-heavy capstone that needs async) | "Decouple email delivery from request handling." The pattern ships the 3 tables, the cron worker, the SELECT FOR UPDATE SKIP LOCKED pattern, and the outbox retry schedule. |
-| G04 | `append-only-audit-log` | `projectname\tins-kit\lib\patterns\append-only-audit-log.md` | atal-incubation (full audit log via Postgres trigger, no UPDATE/DELETE policy), Jayshankar (`audit_log` table + `audit_trigger` function, RLS denies INSERT except for the SECURITY DEFINER trigger) | "Every mutation writes to audit_log via a Postgres trigger. The audit log has no INSERT policy (only the trigger writes), no UPDATE policy, no DELETE policy. Admin can SELECT." The pattern is universal; the SPEC mentions it but no `projectname\tins-kit\lib\patterns\` entry exists. |
-| G05 | `multi-tenant-rls` | `projectname\tins-kit\lib\patterns\multi-tenant-rls.md` | atal-incubation (the two-Prisma-clients + `app.current_tenant` + RLS enable+force pattern) | "The kit ships `projectname\tins-kit\lib\tenant-rls\` (code) AND a pattern (doc) for the rationale. The pattern is what an architect reads first to decide if they need tenant RLS at all." |
-| G06 | `fifo-cascade-algorithm` | `projectname\tins-kit\lib\patterns\fifo-cascade-algorithm.md` | Jayshankar (FIFO spoilage, FIFO sale cascade, FIFO transfer), atal-incubation (AIM tranche release guard — same philosophy) | "How to specify an algorithm as a numbered procedure so the validator can test it." The pattern is the canonical "numbered steps + JS fixture + test" template. |
-| G07 | `shortfall-pattern` | `projectname\tins-kit\lib\patterns\shortfall-pattern.md` | Jayshankar ("sale of 999 kg with 7 available records 7 kg with shortfall: 992.000 kg message"), Data-cleaning-script (the 03-audit/04-fix/05-verify `$pkCol = $null` guards) | "Never fail silently when the user's intent can't be fully satisfied — record what was done, surface the gap, and let the user decide." Universal across mutations, migrations, fixes. |
-| G08 | `idempotent-migrations` | `projectname\tins-kit\lib\patterns\idempotent-migrations.md` | Jayshankar (5 SQL files, every CREATE has `IF NOT EXISTS`, every TRIGGER preceded by `DROP TRIGGER IF EXISTS`, every INSERT has `ON CONFLICT DO NOTHING`), atal-incubation (14 migrations, all idempotent), Data-cleaning-script (the seed's idempotency guard) | "A migration that fails on re-apply is not a migration — it's a one-shot." The pattern is the canonical idempotency checklist + the 3 most-frequent gotchas. |
-| G09 | `pinned-deps` | `projectname\tins-kit\lib\patterns\pinned-deps.md` | atal-incubation ("never commit `node_modules`/`.next`/`.turbo`/`build`/`.env*`/log files"), Data-cleaning-script (the v4 build's `/resource:` flag list must stay in sync with `EMBEDDED_RESOURCES`) | "Anything that is generated, embedded, or environment-specific must be in `.gitignore` or in a manifest, never in the source-of-truth." |
-| G10 | `observability-first` | `projectname\tins-kit\lib\patterns\observability-first.md` | atal-incubation (the 7 runbooks, OTel traces + Prometheus + Grafana, the 5 most common alert sources) | "The first 7 runbooks you need." The pattern is the runbook template + the 5 alerts that every multi-tenant consumer will hit. |
-| G11 | `env-vs-config` | `projectname\tins-kit\lib\patterns\env-vs-config.md` | atal-incubation (env vs compose-level env), Data-cleaning-script (the 4 environmental gotchas: `.gitignore`, env-before-build, `SECRETS_SCAN_ENABLED=false`, service-worker caching) | "What's the difference between `DATABASE_URL` (app reads it) and `POSTGRES_PASSWORD` (compose reads it)?" The pattern is the split-the-files discipline. |
-| G12 | `prisma-extensions-rls` | `projectname\tins-kit\lib\patterns\prisma-extensions-rls.md` | atal-incubation (the `$allOperations` extension that injects `tenantId`, the `AsyncLocalStorage` `tenantTxStorage` guard) | The companion to `two-prisma-clients`: a recipe for the Prisma `$extends` pattern itself. The atal-incubation file is dense; the kit needs a focused version. |
-| G13 | `versioned-spec-amendment` | `projectname\tins-kit\lib\patterns\versioned-spec-amendment.md` | Jayshankar (`projectname\Jayshankar\SPEC-AMENDMENT-v2.md`, merge-ready), atal-incubation (`projectname\tins-kit\archive\atal-incubation-reference\specs\SPEC-v3.md` supersedes `projectname\tins-kit\archive\atal-incubation-reference\specs\AICL_updated.md`), exam-forge (SPEC v1, v2 archive) | "A spec amendment is a separate file with the same section numbering and a clear merge path back to `projectname\tins-kit\SPEC.md`." The pattern is the merge-ready convention. |
+| G01 | `two-prisma-clients` | `modular-pluggable-gm\tins-kit\lib\patterns\two-prisma-clients.md` | atal-incubation (the canonical `basePrisma` + `restrictedPrisma` + `getPrismaClientForTenant` + `withTenantTx`), exam-forge (no, doesn't apply), Jayshankar (uses Supabase but the same split is implicit) | Multi-tenant RLS without the kit's `modular-pluggable-gm\tins-kit\lib\tenant-rls\` codepath is the most-asked-for pattern. The atal-incubation writeup is 1,000+ lines of rationale; the kit needs a focused recipe. |
+| G02 | `cross-tenant-404` | `modular-pluggable-gm\tins-kit\lib\patterns\cross-tenant-404.md` | atal-incubation (the "return 404 not 403" rule) | Security: an attacker probing the resource graph can use 403-vs-404 to learn what exists in other tenants. The pattern is "anywhere a resource lookup might cross tenants, return 404, never 403." |
+| G03 | `outbox-job-queue` | `modular-pluggable-gm\tins-kit\lib\patterns\outbox-job-queue.md` | atal-incubation (`NotificationOutbox`, `JobQueue`, `CronLog` tables + cron jobs), package5 (the Azure deployment-heavy capstone that needs async) | "Decouple email delivery from request handling." The pattern ships the 3 tables, the cron worker, the SELECT FOR UPDATE SKIP LOCKED pattern, and the outbox retry schedule. |
+| G04 | `append-only-audit-log` | `modular-pluggable-gm\tins-kit\lib\patterns\append-only-audit-log.md` | atal-incubation (full audit log via Postgres trigger, no UPDATE/DELETE policy), Jayshankar (`audit_log` table + `audit_trigger` function, RLS denies INSERT except for the SECURITY DEFINER trigger) | "Every mutation writes to audit_log via a Postgres trigger. The audit log has no INSERT policy (only the trigger writes), no UPDATE policy, no DELETE policy. Admin can SELECT." The pattern is universal; the SPEC mentions it but no `modular-pluggable-gm\tins-kit\lib\patterns\` entry exists. |
+| G05 | `multi-tenant-rls` | `modular-pluggable-gm\tins-kit\lib\patterns\multi-tenant-rls.md` | atal-incubation (the two-Prisma-clients + `app.current_tenant` + RLS enable+force pattern) | "The kit ships `modular-pluggable-gm\tins-kit\lib\tenant-rls\` (code) AND a pattern (doc) for the rationale. The pattern is what an architect reads first to decide if they need tenant RLS at all." |
+| G06 | `fifo-cascade-algorithm` | `modular-pluggable-gm\tins-kit\lib\patterns\fifo-cascade-algorithm.md` | Jayshankar (FIFO spoilage, FIFO sale cascade, FIFO transfer), atal-incubation (AIM tranche release guard — same philosophy) | "How to specify an algorithm as a numbered procedure so the validator can test it." The pattern is the canonical "numbered steps + JS fixture + test" template. |
+| G07 | `shortfall-pattern` | `modular-pluggable-gm\tins-kit\lib\patterns\shortfall-pattern.md` | Jayshankar ("sale of 999 kg with 7 available records 7 kg with shortfall: 992.000 kg message"), Data-cleaning-script (the 03-audit/04-fix/05-verify `$pkCol = $null` guards) | "Never fail silently when the user's intent can't be fully satisfied — record what was done, surface the gap, and let the user decide." Universal across mutations, migrations, fixes. |
+| G08 | `idempotent-migrations` | `modular-pluggable-gm\tins-kit\lib\patterns\idempotent-migrations.md` | Jayshankar (5 SQL files, every CREATE has `IF NOT EXISTS`, every TRIGGER preceded by `DROP TRIGGER IF EXISTS`, every INSERT has `ON CONFLICT DO NOTHING`), atal-incubation (14 migrations, all idempotent), Data-cleaning-script (the seed's idempotency guard) | "A migration that fails on re-apply is not a migration — it's a one-shot." The pattern is the canonical idempotency checklist + the 3 most-frequent gotchas. |
+| G09 | `pinned-deps` | `modular-pluggable-gm\tins-kit\lib\patterns\pinned-deps.md` | atal-incubation ("never commit `node_modules`/`.next`/`.turbo`/`build`/`.env*`/log files"), Data-cleaning-script (the v4 build's `/resource:` flag list must stay in sync with `EMBEDDED_RESOURCES`) | "Anything that is generated, embedded, or environment-specific must be in `.gitignore` or in a manifest, never in the source-of-truth." |
+| G10 | `observability-first` | `modular-pluggable-gm\tins-kit\lib\patterns\observability-first.md` | atal-incubation (the 7 runbooks, OTel traces + Prometheus + Grafana, the 5 most common alert sources) | "The first 7 runbooks you need." The pattern is the runbook template + the 5 alerts that every multi-tenant consumer will hit. |
+| G11 | `env-vs-config` | `modular-pluggable-gm\tins-kit\lib\patterns\env-vs-config.md` | atal-incubation (env vs compose-level env), Data-cleaning-script (the 4 environmental gotchas: `.gitignore`, env-before-build, `SECRETS_SCAN_ENABLED=false`, service-worker caching) | "What's the difference between `DATABASE_URL` (app reads it) and `POSTGRES_PASSWORD` (compose reads it)?" The pattern is the split-the-files discipline. |
+| G12 | `prisma-extensions-rls` | `modular-pluggable-gm\tins-kit\lib\patterns\prisma-extensions-rls.md` | atal-incubation (the `$allOperations` extension that injects `tenantId`, the `AsyncLocalStorage` `tenantTxStorage` guard) | The companion to `two-prisma-clients`: a recipe for the Prisma `$extends` pattern itself. The atal-incubation file is dense; the kit needs a focused version. |
+| G13 | `versioned-spec-amendment` | `modular-pluggable-gm\tins-kit\lib\patterns\versioned-spec-amendment.md` | Jayshankar (`modular-pluggable-gm\Jayshankar\SPEC-AMENDMENT-v2.md`, merge-ready), atal-incubation (`modular-pluggable-gm\tins-kit\archive\atal-incubation-reference\specs\SPEC-v3.md` supersedes `modular-pluggable-gm\tins-kit\archive\atal-incubation-reference\specs\AICL_updated.md`), exam-forge (SPEC v1, v2 archive) | "A spec amendment is a separate file with the same section numbering and a clear merge path back to `modular-pluggable-gm\tins-kit\SPEC.md`." The pattern is the merge-ready convention. |
 
 ### 2.2 prompts/ — current 1 (SPEC-AUTHOR), need ~6 more
 
 | Gap # | Prompt name | Target file | Source projects | Why |
 |---|---|---|---|---|
-| G14 | `BUILDER-REVIEW-TEMPLATE` | `projectname\tins-kit\prompts\BUILDER-REVIEW-TEMPLATE.md` | exam-forge, atal-incubation, Jayshankar, Data-cleaning-script (all use the format) | "The template for a consumer's `projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md`" — the kit's SPEC promises this file but it's not shipped. |
-| G15 | `REVIEWER-REVIEW-TEMPLATE` | `projectname\tins-kit\prompts\REVIEWER-REVIEW-TEMPLATE.md` | exam-forge, atal-incubation, Jayshankar (the same format) | Same: the kit's SPEC promises this; not shipped. |
-| G16 | `INTERVIEW-CHECKLIST` | `projectname\tins-kit\prompts\INTERVIEW-CHECKLIST.md` | the kit's own `projectname\tins-kit\SPEC.md` §2.1 promises this | "A one-page reference for the SPEC-AUTHOR prompt: 7 questions, A/B/C pass, what I guessed." |
-| G17 | `SPEC-REVIEWER` | `projectname\tins-kit\prompts\SPEC-REVIEWER.md` | atal-incubation (the W1 SPEC-v3 review), Jayshankar (the Mode A review session) | "The reviewer session runs this prompt." Currently the kit promises `projectname\tins-kit\prompts\REVIEWER-REVIEW-TEMPLATE.md` but the *prompt* that runs the review (vs. the template it fills in) is missing. |
-| G18 | `KITTING` | `projectname\tins-kit\prompts\KITTING.md` | the kit's own `projectname\tins-kit\SPEC.md` promises `projectname\tins-kit\docs\KITTING.md` (a how-to-add-a-new-pattern doc) | "When a contributor wants to add a new `projectname\tins-kit\lib\patterns\` entry, they run this prompt." Closes the evergrowing-project loop. |
-| G19 | `RELEASE-CHECKLIST` | `projectname\tins-kit\prompts\RELEASE-CHECKLIST.md` | Data-cleaning-script (the v4 build-bundle + 6 decision disciplines), Jayshankar (the `projectname\tins-kit\lib\patterns\private-to-public.md` pattern), atal-incubation (the "validate before deploy" gate) | "The prompt that runs at the end of Mode A, before shipping publicly." |
+| G14 | `BUILDER-REVIEW-TEMPLATE` | `modular-pluggable-gm\tins-kit\prompts\BUILDER-REVIEW-TEMPLATE.md` | exam-forge, atal-incubation, Jayshankar, Data-cleaning-script (all use the format) | "The template for a consumer's `modular-pluggable-gm\<consumer>\BUILDER-DECISIONS-REVIEW.md`" — the kit's SPEC promises this file but it's not shipped. |
+| G15 | `REVIEWER-REVIEW-TEMPLATE` | `modular-pluggable-gm\tins-kit\prompts\REVIEWER-REVIEW-TEMPLATE.md` | exam-forge, atal-incubation, Jayshankar (the same format) | Same: the kit's SPEC promises this; not shipped. |
+| G16 | `INTERVIEW-CHECKLIST` | `modular-pluggable-gm\tins-kit\prompts\INTERVIEW-CHECKLIST.md` | the kit's own `modular-pluggable-gm\tins-kit\SPEC.md` §2.1 promises this | "A one-page reference for the SPEC-AUTHOR prompt: 7 questions, A/B/C pass, what I guessed." |
+| G17 | `SPEC-REVIEWER` | `modular-pluggable-gm\tins-kit\prompts\SPEC-REVIEWER.md` | atal-incubation (the W1 SPEC-v3 review), Jayshankar (the Mode A review session) | "The reviewer session runs this prompt." Currently the kit promises `modular-pluggable-gm\tins-kit\prompts\REVIEWER-REVIEW-TEMPLATE.md` but the *prompt* that runs the review (vs. the template it fills in) is missing. |
+| G18 | `KITTING` | `modular-pluggable-gm\tins-kit\prompts\KITTING.md` | the kit's own `modular-pluggable-gm\tins-kit\SPEC.md` promises `modular-pluggable-gm\tins-kit\docs\KITTING.md` (a how-to-add-a-new-pattern doc) | "When a contributor wants to add a new `modular-pluggable-gm\tins-kit\lib\patterns\` entry, they run this prompt." Closes the evergrowing-project loop. |
+| G19 | `RELEASE-CHECKLIST` | `modular-pluggable-gm\tins-kit\prompts\RELEASE-CHECKLIST.md` | Data-cleaning-script (the v4 build-bundle + 6 decision disciplines), Jayshankar (the `modular-pluggable-gm\tins-kit\lib\patterns\private-to-public.md` pattern), atal-incubation (the "validate before deploy" gate) | "The prompt that runs at the end of Mode A, before shipping publicly." |
 
 ### 2.3 templates/ — current 7, need ~8 more
 
 | Gap # | Template name | Target file | Source projects | Why |
 |---|---|---|---|---|
-| G20 | `HANDOVER.md` | `projectname\tins-kit\templates\HANDOVER.md` | atal-incubation (the canonical W-queue format), Jayshankar, Data-cleaning-script | The SPEC promises this template; it does not exist. |
-| G21 | `AGENTS.md` | `projectname\tins-kit\templates\AGENTS.md` | atal-incubation, Jayshankar | Same: promised, not shipped. |
-| G22 | `zod-schemas/money.zod.ts` | `projectname\tins-kit\templates\zod-schemas\money.zod.ts` | atal-incubation, Jayshankar | "The Zod schema for money. The regex `^\d+\.\d{2}$` is the contract." |
-| G23 | `sql/rls-policies.sql` | `projectname\tins-kit\templates\sql\rls-policies.sql` | atal-incubation, Jayshankar | The idempotent RLS-enable migration. |
-| G24 | `sql/audit-trigger.sql` | `projectname\tins-kit\templates\sql\audit-trigger.sql` | atal-incubation, Jayshankar | The append-only audit log trigger. |
-| G25 | `eslint/no-float-money.js` | `projectname\tins-kit\templates\eslint\no-float-money.js` | atal-incubation (rule 5), Jayshankar (D7) | The ESLint rule that bans `Number()` and `parseFloat()` on money fields. |
-| G26 | `.gitignore` | `projectname\tins-kit\templates\.gitignore` | all 5 projects | "The kit's recommended `.gitignore` (extends the npm default with `.env*`, `node_modules`, build outputs, log files)." |
-| G27 | `sql/idempotent-migration-pattern.sql` | `projectname\tins-kit\templates\sql\idempotent-migration-pattern.sql` | Jayshankar, atal-incubation | A starter migration showing the idempotency patterns (IF NOT EXISTS, DROP TRIGGER IF EXISTS, ON CONFLICT DO NOTHING, DO block guards). |
+| G20 | `HANDOVER.md` | `modular-pluggable-gm\tins-kit\templates\HANDOVER.md` | atal-incubation (the canonical W-queue format), Jayshankar, Data-cleaning-script | The SPEC promises this template; it does not exist. |
+| G21 | `AGENTS.md` | `modular-pluggable-gm\tins-kit\templates\AGENTS.md` | atal-incubation, Jayshankar | Same: promised, not shipped. |
+| G22 | `zod-schemas/money.zod.ts` | `modular-pluggable-gm\tins-kit\templates\zod-schemas\money.zod.ts` | atal-incubation, Jayshankar | "The Zod schema for money. The regex `^\d+\.\d{2}$` is the contract." |
+| G23 | `sql/rls-policies.sql` | `modular-pluggable-gm\tins-kit\templates\sql\rls-policies.sql` | atal-incubation, Jayshankar | The idempotent RLS-enable migration. |
+| G24 | `sql/audit-trigger.sql` | `modular-pluggable-gm\tins-kit\templates\sql\audit-trigger.sql` | atal-incubation, Jayshankar | The append-only audit log trigger. |
+| G25 | `eslint/no-float-money.js` | `modular-pluggable-gm\tins-kit\templates\eslint\no-float-money.js` | atal-incubation (rule 5), Jayshankar (D7) | The ESLint rule that bans `Number()` and `parseFloat()` on money fields. |
+| G26 | `.gitignore` | `modular-pluggable-gm\tins-kit\templates\.gitignore` | all 5 projects | "The kit's recommended `.gitignore` (extends the npm default with `.env*`, `node_modules`, build outputs, log files)." |
+| G27 | `sql/idempotent-migration-pattern.sql` | `modular-pluggable-gm\tins-kit\templates\sql\idempotent-migration-pattern.sql` | Jayshankar, atal-incubation | A starter migration showing the idempotency patterns (IF NOT EXISTS, DROP TRIGGER IF EXISTS, ON CONFLICT DO NOTHING, DO block guards). |
 
 ### 2.4 lib/ (code modules) — current 0 modules, need 3 minimum
 
 | Gap # | Module name | Target folder | Source | Why |
 |---|---|---|---|---|
-| G28 | `lib/no-backend` | `projectname\tins-kit\lib\no-backend\index.ts`, `projectname\tins-kit\lib\no-backend\README.md`, `projectname\tins-kit\lib\no-backend\tests\` | exam-forge | The kit's `projectname\tins-kit\SPEC.md` §2.3.1 promises this. The module is `useLocalState` + `clearLocalState` + `isLocalStorageAvailable`. |
-| G29 | `lib/money-as-decimal` | `projectname\tins-kit\lib\money-as-decimal\index.ts`, `projectname\tins-kit\lib\money-as-decimal\README.md`, `projectname\tins-kit\lib\money-as-decimal\tests\` | atal-incubation, Jayshankar | The Zod schema + `formatINR` + `formatUSD` + `moneyFromNumber` + `moneyToNumber`. |
-| G30 | `lib/tenant-rls` (the code) | `projectname\tins-kit\lib\tenant-rls\index.ts`, `projectname\tins-kit\lib\tenant-rls\withTenantTx.ts`, `projectname\tins-kit\lib\tenant-rls\rls-policies.sql`, `projectname\tins-kit\lib\tenant-rls\README.md`, `projectname\tins-kit\lib\tenant-rls\tests\` | atal-incubation | The two-Prisma-clients + `withTenantTx` primitive. |
+| G28 | `lib/no-backend` | `modular-pluggable-gm\tins-kit\lib\no-backend\index.ts`, `modular-pluggable-gm\tins-kit\lib\no-backend\README.md`, `modular-pluggable-gm\tins-kit\lib\no-backend\tests\` | exam-forge | The kit's `modular-pluggable-gm\tins-kit\SPEC.md` §2.3.1 promises this. The module is `useLocalState` + `clearLocalState` + `isLocalStorageAvailable`. |
+| G29 | `lib/money-as-decimal` | `modular-pluggable-gm\tins-kit\lib\money-as-decimal\index.ts`, `modular-pluggable-gm\tins-kit\lib\money-as-decimal\README.md`, `modular-pluggable-gm\tins-kit\lib\money-as-decimal\tests\` | atal-incubation, Jayshankar | The Zod schema + `formatINR` + `formatUSD` + `moneyFromNumber` + `moneyToNumber`. |
+| G30 | `lib/tenant-rls` (the code) | `modular-pluggable-gm\tins-kit\lib\tenant-rls\index.ts`, `modular-pluggable-gm\tins-kit\lib\tenant-rls\withTenantTx.ts`, `modular-pluggable-gm\tins-kit\lib\tenant-rls\rls-policies.sql`, `modular-pluggable-gm\tins-kit\lib\tenant-rls\README.md`, `modular-pluggable-gm\tins-kit\lib\tenant-rls\tests\` | atal-incubation | The two-Prisma-clients + `withTenantTx` primitive. |
 
 The remaining 4 lib modules (audit-viewer, docs-guardian, pwa-config, auth-shell) are
 deferred to a future kit release — the patterns (doc-only) cover their rationale
@@ -122,28 +122,28 @@ already.
 
 | Gap # | Script | Target file | Why |
 |---|---|---|---|
-| G31 | `migration-runner.mjs` | `projectname\tins-kit\scripts\migration-runner.mjs` | Apply SQL migrations in order, idempotent, track in `migrations_applied` table. |
-| G32 | `decision-log.mjs` | `projectname\tins-kit\scripts\decision-log.mjs` | Append a decision to the consumer's `projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md`. |
-| G33 | `kit-coverage.mjs` | `projectname\tins-kit\scripts\kit-coverage.mjs` | Given a consumer `projectname\<consumer>\SPEC.md`, print which `projectname\tins-kit\lib\patterns\` entries apply. (Helps the consumer decide what to copy.) |
-| G34 | `kit-listing.mjs` | `projectname\tins-kit\scripts\kit-listing.mjs` | List every pattern, prompt, schema, template, script. (Discovery — a "what's in the kit?" one-liner.) |
-| G35 | `kit-new-pattern.mjs` | `projectname\tins-kit\scripts\kit-new-pattern.mjs` | Scaffold a new `projectname\tins-kit\lib\patterns\<name>.md` from the standard template. |
+| G31 | `migration-runner.mjs` | `modular-pluggable-gm\tins-kit\scripts\migration-runner.mjs` | Apply SQL migrations in order, idempotent, track in `migrations_applied` table. |
+| G32 | `decision-log.mjs` | `modular-pluggable-gm\tins-kit\scripts\decision-log.mjs` | Append a decision to the consumer's `modular-pluggable-gm\<consumer>\BUILDER-DECISIONS-REVIEW.md`. |
+| G33 | `kit-coverage.mjs` | `modular-pluggable-gm\tins-kit\scripts\kit-coverage.mjs` | Given a consumer `modular-pluggable-gm\<consumer>\SPEC.md`, print which `modular-pluggable-gm\tins-kit\lib\patterns\` entries apply. (Helps the consumer decide what to copy.) |
+| G34 | `kit-listing.mjs` | `modular-pluggable-gm\tins-kit\scripts\kit-listing.mjs` | List every pattern, prompt, schema, template, script. (Discovery — a "what's in the kit?" one-liner.) |
+| G35 | `kit-new-pattern.mjs` | `modular-pluggable-gm\tins-kit\scripts\kit-new-pattern.mjs` | Scaffold a new `modular-pluggable-gm\tins-kit\lib\patterns\<name>.md` from the standard template. |
 
 ### 2.6 schemas/ — current 0, need 4
 
 | Gap # | Schema | Target file | Why |
 |---|---|---|---|
-| G36 | `tins-markers.schema.json` | `projectname\tins-kit\schemas\tins-markers.schema.json` | Validate the `<!-- TINS -->` and `<!-- ZS: -->` block. |
-| G37 | `locked-decisions.schema.json` | `projectname\tins-kit\schemas\locked-decisions.schema.json` | Validate the §0.2 table. |
-| G38 | `handover.schema.json` | `projectname\tins-kit\schemas\handover.schema.json` | Validate the HANDOVER header (Last updated, Last worked on by, Queue position) + the W-item structure. |
-| G39 | `tins-spec-minimal.schema.json` | `projectname\tins-kit\schemas\tins-spec-minimal.schema.json` | Validate the minimum viable `projectname\<consumer>\SPEC.md` shape (§0, §1, §2, §4, §8, §9). |
+| G36 | `tins-markers.schema.json` | `modular-pluggable-gm\tins-kit\schemas\tins-markers.schema.json` | Validate the `<!-- TINS -->` and `<!-- ZS: -->` block. |
+| G37 | `locked-decisions.schema.json` | `modular-pluggable-gm\tins-kit\schemas\locked-decisions.schema.json` | Validate the §0.2 table. |
+| G38 | `handover.schema.json` | `modular-pluggable-gm\tins-kit\schemas\handover.schema.json` | Validate the HANDOVER header (Last updated, Last worked on by, Queue position) + the W-item structure. |
+| G39 | `tins-spec-minimal.schema.json` | `modular-pluggable-gm\tins-kit\schemas\tins-spec-minimal.schema.json` | Validate the minimum viable `modular-pluggable-gm\<consumer>\SPEC.md` shape (§0, §1, §2, §4, §8, §9). |
 
 ### 2.7 docs/ — current 0 files, need 3
 
 | Gap # | Doc | Target file | Why |
 |---|---|---|---|
-| G40 | `WORKFLOW.md` | `projectname\tins-kit\docs\WORKFLOW.md` | "How a consumer uses the kit, end to end." |
-| G41 | `LIBRARY-CONVENTIONS.md` | `projectname\tins-kit\docs\LIBRARY-CONVENTIONS.md` | "How to write a new `projectname\tins-kit\lib\` module." |
-| G42 | `KITTING.md` | `projectname\tins-kit\docs\KITTING.md` | "How to add a new pattern to the kit." |
+| G40 | `WORKFLOW.md` | `modular-pluggable-gm\tins-kit\docs\WORKFLOW.md` | "How a consumer uses the kit, end to end." |
+| G41 | `LIBRARY-CONVENTIONS.md` | `modular-pluggable-gm\tins-kit\docs\LIBRARY-CONVENTIONS.md` | "How to write a new `modular-pluggable-gm\tins-kit\lib\` module." |
+| G42 | `KITTING.md` | `modular-pluggable-gm\tins-kit\docs\KITTING.md` | "How to add a new pattern to the kit." |
 
 ### 2.8 SPEC.md itself — needs updates
 
@@ -151,7 +151,7 @@ already.
 |---|---|---|
 | G43 | Add D17–D24 | 8 new locked decisions captured in this gap analysis: each new pattern gets a one-row entry in the §0.2 table. |
 | G44 | Update §0.4 absorption table | The §0.4 table currently lists 7 patterns (the 7 from Jayshankar) plus the tin-kit pwa off the atal-incubation doc; the 13 new patterns need rows. |
-| G45 | Update §2 (functionality) | Each new `projectname\tins-kit\lib\`, `projectname\tins-kit\prompts\`, `projectname\tins-kit\schemas\`, `projectname\tins-kit\templates\`, `projectname\tins-kit\scripts\` file needs a description in §2. |
+| G45 | Update §2 (functionality) | Each new `modular-pluggable-gm\tins-kit\lib\`, `modular-pluggable-gm\tins-kit\prompts\`, `modular-pluggable-gm\tins-kit\schemas\`, `modular-pluggable-gm\tins-kit\templates\`, `modular-pluggable-gm\tins-kit\scripts\` file needs a description in §2. |
 | G46 | Update §4.1 architecture | The directory tree needs the new files. |
 | G47 | Update §8 acceptance criteria | Each new file needs at least one §8 check. The current §8 has 12 sections; we'll go to ~20. |
 | G48 | Update §9 out-of-scope | Add "auto-generated API client SDKs" and "a hosted docs site" (already implied but list explicitly). |
@@ -160,12 +160,12 @@ already.
 
 | Gap # | Doc change | What |
 |---|---|---|
-| G49 | `projectname\tins-kit\HANDOVER.md` W2–W6 marked done | The "still in progress" tasks that are now done. |
+| G49 | `modular-pluggable-gm\tins-kit\HANDOVER.md` W2–W6 marked done | The "still in progress" tasks that are now done. |
 | G50 | New W7+ work queue | What's next: code the 3 lib modules, write the runbooks, etc. |
-| G51 | `projectname\tins-kit\AGENTS.md` "Built and working" updated | The kit is no longer "the spec and nothing else." |
+| G51 | `modular-pluggable-gm\tins-kit\AGENTS.md` "Built and working" updated | The kit is no longer "the spec and nothing else." |
 | G52 | AGENTS reading list expanded | Add the 5 new file types (schemas, scripts, lib modules, templates) to the "Read these in this order" list. |
 | G53 | New standing rules | E.g. "every new pattern must come with a §0 'Why this exists' + a worked example from a reference project + a validator check + a self-test case." |
-| G54 | Ask-vs-try expanded | E.g. "always try: adding a new `projectname\tins-kit\lib\patterns\` entry following the KITTING.md template." |
+| G54 | Ask-vs-try expanded | E.g. "always try: adding a new `modular-pluggable-gm\tins-kit\lib\patterns\` entry following the KITTING.md template." |
 
 ### 2.10 BUILDER-DECISIONS-REVIEW.md — needs new entries
 
@@ -216,7 +216,7 @@ Specifically deferred:
 - Multi-language prompts (Hindi, Tamil)
 - A migration path for projects built without the kit
 
-These are out of scope per `projectname\tins-kit\SPEC.md` §9; the gap analysis does not re-open them.
+These are out of scope per `modular-pluggable-gm\tins-kit\SPEC.md` §9; the gap analysis does not re-open them.
 
 ---
 

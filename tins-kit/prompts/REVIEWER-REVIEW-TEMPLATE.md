@@ -2,13 +2,13 @@
 
 > **What this is:** the structural template a TINS consumer uses to record every
 > *reviewer-side* decision made during the review pass. The companion to
-> `projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md`. Reviewer decisions are the *meta* decisions: "we
+> `modular-pluggable-gm\<consumer>\BUILDER-DECISIONS-REVIEW.md`. Reviewer decisions are the *meta* decisions: "we
 > accept this PR because X", "we reject this PR because Y", "we merged this amendment
 > into the spec because Z."
 >
-> **Source:** `projectname\exam-forge\REVIEWER-DECISIONS-REVIEW.md` (the 4-decision format:
+> **Source:** `modular-pluggable-gm\exam-forge\REVIEWER-DECISIONS-REVIEW.md` (the 4-decision format:
   "we approved mode-A", "we rejected the no-backend variant", etc.), the kit's own
-  `projectname\tins-kit\BUILDER-DECISIONS-REVIEW.md` (the dual format: builder side + reviewer side).
+  `modular-pluggable-gm\tins-kit\BUILDER-DECISIONS-REVIEW.md` (the dual format: builder side + reviewer side).
 
 ---
 
@@ -20,7 +20,7 @@ deliverable, not *during* the deliverable. The 4 canonical cases:
 1. You approved a Mode A / Mode B / Mode C milestone — what did the verification
    actually show?
 2. You rejected a PR or amendment — what was the reason, and what would unblock it?
-3. You merged a `projectname\<consumer>\SPEC-AMENDMENT-vN.md` into `projectname\<consumer>\SPEC.md` — what's the audit trail?
+3. You merged a `modular-pluggable-gm\<consumer>\SPEC-AMENDMENT-vN.md` into `modular-pluggable-gm\<consumer>\SPEC.md` — what's the audit trail?
 4. You accepted a builder decision as "the right call" — what's the evidence?
 
 ---
@@ -32,7 +32,7 @@ deliverable, not *during* the deliverable. The 4 canonical cases:
 
 > **Audience:** the next reviewer session. The decisions below are made *about*
 > deliverables, not during them. If you change a decision (e.g. "we now reject D3
-> from `projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md`"), update this file in the same PR.
+> from `modular-pluggable-gm\<consumer>\BUILDER-DECISIONS-REVIEW.md`"), update this file in the same PR.
 >
 > **Format:** one decision per ## section. Numbered R1, R2, ... (separate namespace
 > from builder D<n>).
@@ -53,12 +53,12 @@ deliverable, not *during* the deliverable. The 4 canonical cases:
 **Evidence reviewed.**
 - <test run, e.g. `pnpm test` passed in 4.2s, 32/32 cases green>
 - <endpoint hit, e.g. `curl POST /api/auth/login` returned 200 with valid JWT>
-- <spec section, e.g. `projectname\<consumer>\SPEC.md` §3.4 was read and matches the implementation>
+- <spec section, e.g. `modular-pluggable-gm\<consumer>\SPEC.md` §3.4 was read and matches the implementation>
 
 **Decision.** <1–3 sentences. Approved / rejected / approved-with-conditions.>
 
 **Conditions (if any).** <"Builder must add a regression test for case X before
-merging"> or <"Spec author must absorb D3 into `projectname\<consumer>\SPEC.md` §4.2 in the next amendment">.
+merging"> or <"Spec author must absorb D3 into `modular-pluggable-gm\<consumer>\SPEC.md` §4.2 in the next amendment">.
 
 **What this enables / forecloses.**
 - <Enables: the next milestone can build on this>
@@ -84,7 +84,7 @@ merging"> or <"Spec author must absorb D3 into `projectname\<consumer>\SPEC.md` 
 **Context.** Builder claimed Mode A was complete: login form posts to
 `/api/auth/login`, server validates against `users` table, returns JWT in HTTP-only
 cookie, middleware reads cookie, sets `x-user-id` header, protected page reads header
-and renders. We ran the canonical 5-command smoke test from `projectname\tins-kit\AGENTS.md` §2.
+and renders. We ran the canonical 5-command smoke test from `modular-pluggable-gm\tins-kit\AGENTS.md` §2.
 
 **Evidence reviewed.**
 - `GET /` → 200 (page renders).
@@ -99,8 +99,8 @@ and renders. We ran the canonical 5-command smoke test from `projectname\tins-ki
 **Decision.** ✅ approved. Mode A is the foundation; subsequent modes (B, C) build
 on this. The smoke test is the contract.
 
-**Conditions.** None. The `projectname\<consumer>\AGENTS.md` §2 smoke test now lives in
-`projectname\<consumer>\scripts\smoke.mjs` and is part of the CI gate.
+**Conditions.** None. The `modular-pluggable-gm\<consumer>\AGENTS.md` §2 smoke test now lives in
+`modular-pluggable-gm\<consumer>\scripts\smoke.mjs` and is part of the CI gate.
 ```
 
 ---
@@ -125,7 +125,7 @@ If you can't answer 1–3 with concrete artefacts, the review is incomplete.
 
 ---
 
-*— End of `REVIEWER-REVIEW-TEMPLATE` prompt. See also: `projectname\tins-kit\prompts\BUILDER-REVIEW-TEMPLATE.md`
-(the builder-side companion), `projectname\tins-kit\prompts\SPEC-REVIEWER.md` (the prompt a reviewer session
-runs to do the review itself), `projectname\tins-kit\templates\REVIEWER-DECISIONS-REVIEW.md` (the file
+*— End of `REVIEWER-REVIEW-TEMPLATE` prompt. See also: `modular-pluggable-gm\tins-kit\prompts\BUILDER-REVIEW-TEMPLATE.md`
+(the builder-side companion), `modular-pluggable-gm\tins-kit\prompts\SPEC-REVIEWER.md` (the prompt a reviewer session
+runs to do the review itself), `modular-pluggable-gm\tins-kit\templates\REVIEWER-DECISIONS-REVIEW.md` (the file
 template, not the prompt).*

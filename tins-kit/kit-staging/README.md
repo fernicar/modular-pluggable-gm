@@ -1,7 +1,7 @@
 # kit-staging/ — the inbox for remote / future projects
 
 > **The transport layer between a consumer project (anywhere) and the
-> top-level kit.** A consumer that doesn't have a vendored `projectname\<consumer>\tins-kit\`
+> top-level kit.** A consumer that doesn't have a vendored `modular-pluggable-gm\<consumer>\tins-kit\`
 > — because it's on a different machine, or because it started before
 > the kit existed, or because it's a one-off experiment — drops its
 > kit-worthy artefacts here. A kit-growth session at the kit root
@@ -14,11 +14,11 @@
 
 | Artefact | What it is | How the kit-ingest script handles it |
 |---|---|---|
-| `projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md` | The consumer's decision log | Re-runs `projectname\tins-kit\scripts\kit-extract.mjs` heuristic on it; produces candidates |
-| `projectname\<consumer>\kit-growth-candidates.md` | The pre-mined report (from `projectname\tins-kit\scripts\kit-extract.mjs --consumer=.`) | Reads the candidate sections; uses them as-is |
-| `projectname\tins-kit\lib\patterns\<name>.md` | A new pattern the consumer wants to contribute | Validates the 4-section structure; adds directly if conformant |
-| `projectname\tins-kit\lib\<module>\` | A new code module the consumer wants to contribute | Validates the canonical layout (index.ts + README.md + tests/); adds if conformant |
-| `projectname\tins-kit\prompts\<name>.md` | A new prompt the consumer wants to contribute | Validates the paste-into-session format; adds if conformant |
+| `modular-pluggable-gm\<consumer>\BUILDER-DECISIONS-REVIEW.md` | The consumer's decision log | Re-runs `modular-pluggable-gm\tins-kit\scripts\kit-extract.mjs` heuristic on it; produces candidates |
+| `modular-pluggable-gm\<consumer>\kit-growth-candidates.md` | The pre-mined report (from `modular-pluggable-gm\tins-kit\scripts\kit-extract.mjs --consumer=.`) | Reads the candidate sections; uses them as-is |
+| `modular-pluggable-gm\tins-kit\lib\patterns\<name>.md` | A new pattern the consumer wants to contribute | Validates the 4-section structure; adds directly if conformant |
+| `modular-pluggable-gm\tins-kit\lib\<module>\` | A new code module the consumer wants to contribute | Validates the canonical layout (index.ts + README.md + tests/); adds if conformant |
+| `modular-pluggable-gm\tins-kit\prompts\<name>.md` | A new prompt the consumer wants to contribute | Validates the paste-into-session format; adds if conformant |
 
 The consumer can drop any combination. The ingest script handles all 5
 types in a single pass.
@@ -89,29 +89,29 @@ types in a single pass.
 **At the consumer's machine** (anywhere; doesn't need the kit installed):
 
 ```bash
-# 1. Run the export script (ships with projectname\<consumer>\.kit-shell\)
-node projectname\<consumer>\.kit-shell\scripts\kit-staging-export.mjs
+# 1. Run the export script (ships with modular-pluggable-gm\<consumer>\.kit-shell\)
+node modular-pluggable-gm\<consumer>\.kit-shell\scripts\kit-staging-export.mjs
 
 # This produces:
-#   projectname\<consumer>\kit-staging-export-<date>.tar.gz
-#   (contains: projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md + any lib/ + any prompts/ + the
-#    projectname\<consumer>\.kit-shell\.kit-shell.json marker)
+#   modular-pluggable-gm\<consumer>\kit-staging-export-<date>.tar.gz
+#   (contains: modular-pluggable-gm\<consumer>\BUILDER-DECISIONS-REVIEW.md + any lib/ + any prompts/ + the
+#    modular-pluggable-gm\<consumer>\.kit-shell\.kit-shell.json marker)
 ```
 
 **At the kit machine**:
 
 ```bash
 # 2. Extract the bundle into the inbox
-mkdir -p projectname\tins-kit\kit-staging\inbox\<project-name>\
-tar -xzf projectname\<consumer>\kit-staging-export-<date>.tar.gz -C projectname\tins-kit\kit-staging\inbox\<project-name>\
+mkdir -p modular-pluggable-gm\tins-kit\kit-staging\inbox\<project-name>\
+tar -xzf modular-pluggable-gm\<consumer>\kit-staging-export-<date>.tar.gz -C modular-pluggable-gm\tins-kit\kit-staging\inbox\<project-name>\
 
 # 3. (Optional) Trigger the kit-growth session manually
-cd projectname\tins-kit
-node projectname\tins-kit\scripts\kit-ingest.mjs
-# → produces projectname\tins-kit\kit-staging\triage-<date>.md
+cd modular-pluggable-gm\tins-kit
+node modular-pluggable-gm\tins-kit\scripts\kit-ingest.mjs
+# → produces modular-pluggable-gm\tins-kit\kit-staging\triage-<date>.md
 
-# 4. Open a fresh LLM session, paste projectname\tins-kit\prompts\KIT-GROWTH-SESSION.md
-#    The session reads projectname\tins-kit\kit-staging\triage-<date>.md, triages each candidate,
+# 4. Open a fresh LLM session, paste modular-pluggable-gm\tins-kit\prompts\KIT-GROWTH-SESSION.md
+#    The session reads modular-pluggable-gm\tins-kit\kit-staging\triage-<date>.md, triages each candidate,
 #    runs KITTING for the accepted ones.
 ```
 
@@ -119,15 +119,15 @@ node projectname\tins-kit\scripts\kit-ingest.mjs
 
 ## The inbox lifecycle
 
-1. **Consumer drops:** `projectname\tins-kit\kit-staging\inbox\<project-name>\<files>`.
-2. **Kit-growth session ingests:** `node projectname\tins-kit\scripts\kit-ingest.mjs` produces
-   `projectname\tins-kit\kit-staging\triage-<date>.md`.
+1. **Consumer drops:** `modular-pluggable-gm\tins-kit\kit-staging\inbox\<project-name>\<files>`.
+2. **Kit-growth session ingests:** `node modular-pluggable-gm\tins-kit\scripts\kit-ingest.mjs` produces
+   `modular-pluggable-gm\tins-kit\kit-staging\triage-<date>.md`.
 3. **Triage happens:** the session triages the candidates via
-   `projectname\tins-kit\prompts\KITTING-REVIEW.md`. Accepted ones land in the kit via `projectname\tins-kit\prompts\KITTING.md`.
+   `modular-pluggable-gm\tins-kit\prompts\KITTING-REVIEW.md`. Accepted ones land in the kit via `modular-pluggable-gm\tins-kit\prompts\KITTING.md`.
 4. **Archive:** the session moves the inbox entry to
-   `projectname\tins-kit\kit-staging\archive\<date>\<project-name>\` (so the inbox stays
+   `modular-pluggable-gm\tins-kit\kit-staging\archive\<date>\<project-name>\` (so the inbox stays
    clean for the next consumer).
-5. **Sync to projects:** the session runs `projectname\tins-kit\scripts\kit-sync.mjs --to=projectname\<each-project>`
+5. **Sync to projects:** the session runs `modular-pluggable-gm\tins-kit\scripts\kit-sync.mjs --to=modular-pluggable-gm\<each-project>`
    to push the new kit.
 
 The inbox is *self-cleaning*: every kit-growth session empties it (by
@@ -150,11 +150,11 @@ kit-staging/
 
 ## Why a staging area, not direct sync
 
-The current `projectname\tins-kit\scripts\kit-sync.mjs` + `projectname\tins-kit\scripts\kit-extract.mjs` loop assumes the
-consumer's repo is **adjacent** to the kit (`projectname\<project>\`). That's
+The current `modular-pluggable-gm\tins-kit\scripts\kit-sync.mjs` + `modular-pluggable-gm\tins-kit\scripts\kit-extract.mjs` loop assumes the
+consumer's repo is **adjacent** to the kit (`modular-pluggable-gm\<project>\`). That's
 fine for the 5 reference projects (Jayshankar, incubos,
 Data-cleaning-script, package5, exam-forge) and for any future project
-that's scaffolded via `projectname\tins-kit\scripts\new-project.mjs` into the same workspace root.
+that's scaffolded via `modular-pluggable-gm\tins-kit\scripts\new-project.mjs` into the same workspace root.
 
 But it doesn't work for:
 - A project on a **different machine** (the user has a laptop + a
@@ -171,6 +171,6 @@ session at the kit root ingests them.
 ---
 
 *— End of `kit-staging/README.md`. The ingest script is at
-`projectname\tins-kit\scripts\kit-ingest.mjs`. The portable project shell is at
-`projectname\tins-kit\scripts\kit-new-project-shell.mjs`. The export helper is at
-`projectname\tins-kit\scripts\kit-staging-export.mjs`.*
+`modular-pluggable-gm\tins-kit\scripts\kit-ingest.mjs`. The portable project shell is at
+`modular-pluggable-gm\tins-kit\scripts\kit-new-project-shell.mjs`. The export helper is at
+`modular-pluggable-gm\tins-kit\scripts\kit-staging-export.mjs`.*

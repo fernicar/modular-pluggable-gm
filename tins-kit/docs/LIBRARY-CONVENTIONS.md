@@ -1,7 +1,7 @@
 # LIBRARY-CONVENTIONS.md — How to write a new `lib/` module
 
-> **The conventions every `projectname\tins-kit\lib\<name>\` module must follow.** Read this before
-> adding a new module to the kit. The kit's `projectname\tins-kit\scripts\validate.mjs` and `projectname\tins-kit\scripts\selftest.mjs`
+> **The conventions every `modular-pluggable-gm\tins-kit\lib\<name>\` module must follow.** Read this before
+> adding a new module to the kit. The kit's `modular-pluggable-gm\tins-kit\scripts\validate.mjs` and `modular-pluggable-gm\tins-kit\scripts\selftest.mjs`
 > enforce these conventions — a module that doesn't follow them fails the
 > gate.
 
@@ -10,7 +10,7 @@
 ## 1. Directory layout
 
 ```
-projectname\tins-kit\lib\<name>\
+modular-pluggable-gm\tins-kit\lib\<name>\
 ├── index.ts           # the public API (export everything from here)
 ├── README.md          # the consumer-facing doc (install, import, use)
 ├── <impl files>.ts    # the implementation (split if >300 lines)
@@ -139,7 +139,7 @@ localStorage, not cookies.
 If a module grows to >500 lines, split it. The `tenant-rls` module
 currently has the two-Prisma-clients + `withTenantTx` + RLS migration
 helper. If a future requirement is "per-tenant schema routing", that
-becomes a new module (`projectname\tins-kit\lib\tenant-schema\`) and `tenant-rls` is unchanged.
+becomes a new module (`modular-pluggable-gm\tins-kit\lib\tenant-schema\`) and `tenant-rls` is unchanged.
 
 ---
 
@@ -153,10 +153,10 @@ If you need to make a breaking change:
 
 1. Add a `## Migration` section to the module's README explaining how to
    upgrade.
-2. Add a row to the kit's `projectname\tins-kit\BUILDER-DECISIONS-REVIEW.md` documenting the
+2. Add a row to the kit's `modular-pluggable-gm\tins-kit\BUILDER-DECISIONS-REVIEW.md` documenting the
    decision.
-3. Bump the kit's version in `projectname\tins-kit\SPEC.md` §0.0.
-4. Update every consumer's `projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md` with a link to
+3. Bump the kit's version in `modular-pluggable-gm\tins-kit\SPEC.md` §0.0.
+4. Update every consumer's `modular-pluggable-gm\<consumer>\BUILDER-DECISIONS-REVIEW.md` with a link to
    the migration section.
 
 ---
@@ -167,11 +167,11 @@ Once a module is in the kit, the kit owns its evolution. Consumers
 fork at their own risk. If a consumer needs a custom behaviour, they
 either:
 
-- Add a wrapper module in their consumer (`projectname\<consumer>\src\lib\my-money.ts` that
+- Add a wrapper module in their consumer (`modular-pluggable-gm\<consumer>\src\lib\my-money.ts` that
   imports `@tins-kit/money-as-decimal` and adds the custom behaviour), or
-- Propose the change back to the kit via `projectname\tins-kit\prompts\KITTING.md`.
+- Propose the change back to the kit via `modular-pluggable-gm\tins-kit\prompts\KITTING.md`.
 
-They do NOT edit the kit's `projectname\tins-kit\lib\<name>\` directly. The kit is read-only
+They do NOT edit the kit's `modular-pluggable-gm\tins-kit\lib\<name>\` directly. The kit is read-only
 once installed.
 
 ---

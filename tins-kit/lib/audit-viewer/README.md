@@ -1,12 +1,12 @@
-# `projectname\tins-kit\lib\audit-viewer` — kit code module
+# `modular-pluggable-gm\tins-kit\lib\audit-viewer` — kit code module
 
 > **The read-only audit log table UI module.** Pure-TS types + a small render
 > function (`renderAuditViewer`) + filter/paginate/diff helpers. The consumer's
 > framework adapter layer (React / Vue / Svelte) wires it into a component.
 >
-> **Companion to:** `projectname\tins-kit\lib\patterns\append-only-audit-log.md` (the trigger + RLS
+> **Companion to:** `modular-pluggable-gm\tins-kit\lib\patterns\append-only-audit-log.md` (the trigger + RLS
 > side; this module is the consumer-facing reader). Source:
-> `projectname\incubos\src\components\AuditLogTable.tsx` (focused, ~100-line
+> `modular-pluggable-gm\incubos\src\components\AuditLogTable.tsx` (focused, ~100-line
 > drop-in).
 
 ---
@@ -15,9 +15,9 @@
 
 ```bash
 # From the kit consumer's root
-cp -r projectname\tins-kit\lib\audit-viewer\ projectname\<consumer>\src\lib\audit-viewer\
+cp -r modular-pluggable-gm\tins-kit\lib\audit-viewer\ modular-pluggable-gm\<consumer>\src\lib\audit-viewer\
 # Then wire up the trigger:
-cp projectname\tins-kit\templates\sql\audit-trigger.sql projectname\<consumer>\prisma\migrations\<n>_audit_trigger\migration.sql
+cp modular-pluggable-gm\tins-kit\templates\sql\audit-trigger.sql modular-pluggable-gm\<consumer>\prisma\migrations\<n>_audit_trigger\migration.sql
 ```
 
 ---
@@ -27,7 +27,7 @@ cp projectname\tins-kit\templates\sql\audit-trigger.sql projectname\<consumer>\p
 ### `AuditLogEntry`
 
 The type of a single audit log row. Matches the schema produced by
-`projectname\tins-kit\templates\sql\audit-trigger.sql`:
+`modular-pluggable-gm\tins-kit\templates\sql\audit-trigger.sql`:
 
 ```ts
 interface AuditLogEntry {
@@ -116,7 +116,7 @@ expose any mutation API.
 
 ### 2. Always filter by tenant in a multi-tenant consumer
 
-In a multi-tenant consumer (`projectname\tins-kit\lib\tenant-rls\` adopted), the audit log is
+In a multi-tenant consumer (`modular-pluggable-gm\tins-kit\lib\tenant-rls\` adopted), the audit log is
 also tenant-scoped. The consumer's API route that fetches `audit_log` rows
 must wrap in `withTenantTx` and pass the session's `tenantId` to the
 query. The audit-viewer does not enforce this — it's a pure-TS render
@@ -144,11 +144,11 @@ once.
 
 ## Tests
 
-See `projectname\tins-kit\lib\audit-viewer\tests\audit-viewer.test.ts` for the 3-case test suite: happy-path
+See `modular-pluggable-gm\tins-kit\lib\audit-viewer\tests\audit-viewer.test.ts` for the 3-case test suite: happy-path
 (render with 100 rows, expect pagination), edge-case (empty array, expect
 empty message), error-case (diff with null before/after).
 
 ---
 
-*— End of `projectname\tins-kit\lib\audit-viewer\README.md`. See also:
-`projectname\tins-kit\lib\patterns\append-only-audit-log.md`, `projectname\tins-kit\templates\sql\audit-trigger.sql`.*
+*— End of `modular-pluggable-gm\tins-kit\lib\audit-viewer\README.md`. See also:
+`modular-pluggable-gm\tins-kit\lib\patterns\append-only-audit-log.md`, `modular-pluggable-gm\tins-kit\templates\sql\audit-trigger.sql`.*

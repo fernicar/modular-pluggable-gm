@@ -1,6 +1,6 @@
-// projectname\tins-kit\lib\docs-guardian\tests\docs-guardian.test.ts
+// modular-pluggable-gm\tins-kit\lib\docs-guardian\tests\docs-guardian.test.ts
 //
-// The 3-case test suite for `projectname\tins-kit\lib\docs-guardian`:
+// The 3-case test suite for `modular-pluggable-gm\tins-kit\lib\docs-guardian`:
 //   1. happy-path: freshness check returns pass for fresh docs
 //   2. edge-case: empty source refs returns all-pass
 //   3. error-case: loadDocMap throws on malformed JSON

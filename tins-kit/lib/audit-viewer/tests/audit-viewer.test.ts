@@ -1,6 +1,6 @@
-// projectname\tins-kit\lib\audit-viewer\tests\audit-viewer.test.ts
+// modular-pluggable-gm\tins-kit\lib\audit-viewer\tests\audit-viewer.test.ts
 //
-// The 3-case test suite for `projectname\tins-kit\lib\audit-viewer`:
+// The 3-case test suite for `modular-pluggable-gm\tins-kit\lib\audit-viewer`:
 //   1. happy-path: render with 100 rows, expect pagination
 //   2. edge-case: empty array, expect empty message
 //   3. error-case: diff with null before/after

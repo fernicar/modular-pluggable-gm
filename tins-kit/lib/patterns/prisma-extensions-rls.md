@@ -6,7 +6,7 @@
 > consumer can copy this pattern and follow the recipe without reading the rest of
 > the kit.
 >
-> **Source:** `projectname\incubos\src\lib\prisma.ts` (the canonical implementation:
+> **Source:** `modular-pluggable-gm\incubos\src\lib\prisma.ts` (the canonical implementation:
   `restrictedPrisma = basePrisma.$extends({ query: { $allOperations: ({ args, query }) =>
   ... } })`, the `tenantTxStorage` `AsyncLocalStorage<TenantTx>` guard, the
   `withTenantTx(tenantId, fn)` helper).
@@ -40,7 +40,7 @@ impossibility.
 ### Lesson 1 — The `$allOperations` extension injects `tenantId`
 
 ```ts
-// projectname\<consumer>\src\lib\prisma.ts (companion to two-prisma-clients)
+// modular-pluggable-gm\<consumer>\src\lib\prisma.ts (companion to two-prisma-clients)
 import { PrismaClient } from '@prisma/client';
 
 export const basePrisma = new PrismaClient({
@@ -84,15 +84,15 @@ function injectTenantId(model: string, args: any, tenantId: string): any {
 ```
 
 The list of `TENANT_SCOPED` models is **explicit**, not implicit. The kit's
-`projectname\tins-kit\scripts\selftest.mjs` runs a check: "every model in
-`projectname\<consumer>\prisma\schema.prisma` that has a `tenantId` field is in
+`modular-pluggable-gm\tins-kit\scripts\selftest.mjs` runs a check: "every model in
+`modular-pluggable-gm\<consumer>\prisma\schema.prisma` that has a `tenantId` field is in
 the `TENANT_SCOPED` set." If you add a new model with `tenantId` but forget to add it
 to the set, the test fails.
 
 ### Lesson 2 — `withTenantTx` sets the context once, for the whole request
 
 ```ts
-// projectname\<consumer>\src\lib\prisma.ts
+// modular-pluggable-gm\<consumer>\src\lib\prisma.ts
 export async function withTenantTx<T>(
   tenantId: string,
   fn: (tx: PrismaClient) => Promise<T>
@@ -105,7 +105,7 @@ export async function withTenantTx<T>(
 }
 
 // Usage in an API route:
-// projectname\<consumer>\src\app\api\deals\route.ts
+// modular-pluggable-gm\<consumer>\src\app\api\deals\route.ts
 export async function GET() {
   const session = await getServerSession();
   return withTenantTx(session.tenantId, async (tx) => {
@@ -125,7 +125,7 @@ jobs, the seeder, the migration runner). The escape hatch is `basePrisma` — bu
 every call site that uses it must be explicit about it:
 
 ```ts
-// projectname\<consumer>\src\app\api\superadmin\tenants\route.ts
+// modular-pluggable-gm\<consumer>\src\app\api\superadmin\tenants\route.ts
 import { basePrisma } from '@/lib/prisma';
 
 export async function GET() {
@@ -136,8 +136,8 @@ export async function GET() {
 }
 ```
 
-The kit's `projectname\tins-kit\scripts\selftest.mjs` runs a `grep` for `basePrisma` and flags any usage outside
-`projectname\<consumer>\src\app\api\superadmin\`, `projectname\<consumer>\src\lib\`, `projectname\<consumer>\prisma\seed.ts`, and `projectname\<consumer>\scripts\migration-runner.mjs`.
+The kit's `modular-pluggable-gm\tins-kit\scripts\selftest.mjs` runs a `grep` for `basePrisma` and flags any usage outside
+`modular-pluggable-gm\<consumer>\src\app\api\superadmin\`, `modular-pluggable-gm\<consumer>\src\lib\`, `modular-pluggable-gm\<consumer>\prisma\seed.ts`, and `modular-pluggable-gm\<consumer>\scripts\migration-runner.mjs`.
 Every `basePrisma` call site must be a known escape hatch.
 
 ---
@@ -224,6 +224,6 @@ untyped `prisma` usage in helpers.
 
 ---
 
-*— End of `prisma-extensions-rls` pattern. See also: `projectname\tins-kit\lib\patterns\two-prisma-clients.md`
-(companion pattern), `projectname\tins-kit\lib\patterns\multi-tenant-rls.md` (architect's-eye view), the
-upcoming `projectname\tins-kit\lib\tenant-rls\` code module (G30).*
+*— End of `prisma-extensions-rls` pattern. See also: `modular-pluggable-gm\tins-kit\lib\patterns\two-prisma-clients.md`
+(companion pattern), `modular-pluggable-gm\tins-kit\lib\patterns\multi-tenant-rls.md` (architect's-eye view), the
+upcoming `modular-pluggable-gm\tins-kit\lib\tenant-rls\` code module (G30).*

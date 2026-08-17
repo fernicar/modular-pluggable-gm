@@ -6,11 +6,11 @@
 > subset of the kit). At the end, the LLM produces a tarball that you copy
 > back to the kit machine.
 >
-> **Source:** the kit's `projectname\tins-kit\kit-staging\` architecture. Companion to
-> `projectname\tins-kit\prompts\KIT-GROWTH-SESSION.md` (the prompt for triaging the inbox).
+> **Source:** the kit's `modular-pluggable-gm\tins-kit\kit-staging\` architecture. Companion to
+> `modular-pluggable-gm\tins-kit\prompts\KIT-GROWTH-SESSION.md` (the prompt for triaging the inbox).
 > The shell script that scaffolds the kit shell is
-> `projectname\tins-kit\scripts\kit-new-project-shell.mjs` (or, on a remote machine, the
-> `projectname\<consumer>\.kit-shell\` directory that ships with this prompt).
+> `modular-pluggable-gm\tins-kit\scripts\kit-new-project-shell.mjs` (or, on a remote machine, the
+> `modular-pluggable-gm\<consumer>\.kit-shell\` directory that ships with this prompt).
 
 ---
 
@@ -21,17 +21,17 @@ You are starting a new TINS project. Your working directory is $PWD
 ($PWD expands to the absolute path the user gives you).
 
 You do NOT have the full kit installed. You have a "kit shell" — a
-portable subset of the kit at `projectname\<consumer>\.kit-shell\`. It contains:
-  - projectname\<consumer>\.kit-shell\scripts\decision-log.mjs (records builder decisions)
-  - projectname\<consumer>\.kit-shell\scripts\kit-extract.mjs (mines the decisions for kit-worthy patterns)
-  - projectname\<consumer>\.kit-shell\scripts\kit-staging-export.mjs (dumps the candidates to a tarball)
-  - projectname\<consumer>\.kit-shell\prompts\SPEC-AUTHOR.md (interview the user)
-  - projectname\<consumer>\.kit-shell\prompts\INTERVIEW-CHECKLIST.md
-  - projectname\<consumer>\.kit-shell\prompts\BUILDER-REVIEW-TEMPLATE.md
-  - projectname\<consumer>\.kit-shell\templates\HANDOVER.md, BUILDER-DECISIONS-REVIEW.md, etc.
+portable subset of the kit at `modular-pluggable-gm\<consumer>\.kit-shell\`. It contains:
+  - modular-pluggable-gm\<consumer>\.kit-shell\scripts\decision-log.mjs (records builder decisions)
+  - modular-pluggable-gm\<consumer>\.kit-shell\scripts\kit-extract.mjs (mines the decisions for kit-worthy patterns)
+  - modular-pluggable-gm\<consumer>\.kit-shell\scripts\kit-staging-export.mjs (dumps the candidates to a tarball)
+  - modular-pluggable-gm\<consumer>\.kit-shell\prompts\SPEC-AUTHOR.md (interview the user)
+  - modular-pluggable-gm\<consumer>\.kit-shell\prompts\INTERVIEW-CHECKLIST.md
+  - modular-pluggable-gm\<consumer>\.kit-shell\prompts\BUILDER-REVIEW-TEMPLATE.md
+  - modular-pluggable-gm\<consumer>\.kit-shell\templates\HANDOVER.md, BUILDER-DECISIONS-REVIEW.md, etc.
   - .kit-shell.json (marker: {"shell": true, "kitVersion": "2.0"})
 
-The kit's full projectname\tins-kit\scripts\validate.mjs / projectname\tins-kit\scripts\selftest.mjs / KITTING workflow runs at
+The kit's full modular-pluggable-gm\tins-kit\scripts\validate.mjs / modular-pluggable-gm\tins-kit\scripts\selftest.mjs / KITTING workflow runs at
 the KIT MACHINE, not here. Your job is to build the project + record
 decisions + produce a tarball for transport back to the kit machine.
 
@@ -44,32 +44,32 @@ decisions + produce a tarball for transport back to the kit machine.
 ```bash
 pwd
 ls -la
-ls projectname\<consumer>\.kit-shell\    # confirm the kit shell is here
-cat projectname\<consumer>\.kit-shell\.kit-shell.json   # confirm the marker
+ls modular-pluggable-gm\<consumer>\.kit-shell\    # confirm the kit shell is here
+cat modular-pluggable-gm\<consumer>\.kit-shell\.kit-shell.json   # confirm the marker
 ```
 
-If `projectname\<consumer>\.kit-shell\` is missing, the user forgot to scaffold the shell. Tell
-them to run `node projectname\tins-kit\scripts\kit-new-project-shell.mjs <project-name>`
+If `modular-pluggable-gm\<consumer>\.kit-shell\` is missing, the user forgot to scaffold the shell. Tell
+them to run `node modular-pluggable-gm\tins-kit\scripts\kit-new-project-shell.mjs <project-name>`
 at the kit machine and copy the resulting folder here.
 
 ### Step 1 — Read the project shell
 
 | # | File | Why |
 |---|---|---|
-| 1 | `projectname\<consumer>\AGENT-BRIEF.md` (the per-project onboarding the scaffolder produced) | The project context |
-| 2 | `projectname\<consumer>\HANDOVER.md` (template; you'll fill it in) | The project's W-queue + state |
-| 3 | `projectname\<consumer>\.kit-shell\prompts\SPEC-AUTHOR.md` | The 7-question interview + A/B/C pass |
-| 4 | `projectname\<consumer>\.kit-shell\prompts\INTERVIEW-CHECKLIST.md` | The interview checklist |
-| 5 | `projectname\<consumer>\.kit-shell\prompts\BUILDER-REVIEW-TEMPLATE.md` | The decision-log format |
+| 1 | `modular-pluggable-gm\<consumer>\AGENT-BRIEF.md` (the per-project onboarding the scaffolder produced) | The project context |
+| 2 | `modular-pluggable-gm\<consumer>\HANDOVER.md` (template; you'll fill it in) | The project's W-queue + state |
+| 3 | `modular-pluggable-gm\<consumer>\.kit-shell\prompts\SPEC-AUTHOR.md` | The 7-question interview + A/B/C pass |
+| 4 | `modular-pluggable-gm\<consumer>\.kit-shell\prompts\INTERVIEW-CHECKLIST.md` | The interview checklist |
+| 5 | `modular-pluggable-gm\<consumer>\.kit-shell\prompts\BUILDER-REVIEW-TEMPLATE.md` | The decision-log format |
 
-### Step 2 — Interview the user (paste `projectname\<consumer>\.kit-shell\prompts\SPEC-AUTHOR.md` as your guide)
+### Step 2 — Interview the user (paste `modular-pluggable-gm\<consumer>\.kit-shell\prompts\SPEC-AUTHOR.md` as your guide)
 
 Ask the user the 7 questions. Then run the A/B/C pass. Get their approval
 on the "what I guessed" appendix BEFORE drafting the spec.
 
-### Step 3 — Draft `projectname\<consumer>\SPEC.md` (at the project root)
+### Step 3 — Draft `modular-pluggable-gm\<consumer>\SPEC.md` (at the project root)
 
-Use `projectname\<consumer>\.kit-shell\templates\SPEC.md` as the scaffold. The TINS markers at the top are
+Use `modular-pluggable-gm\<consumer>\.kit-shell\templates\SPEC.md` as the scaffold. The TINS markers at the top are
 required:
 
 ```
@@ -86,16 +86,16 @@ decisions table, "what I guessed" appendix), §1 description, §2 functionality,
 ### Step 4 — Build the project (spec first, code second)
 
 For every non-trivial W (a feature, a schema, a route, a module):
-1. Edit the relevant section of `projectname\<consumer>\SPEC.md`.
+1. Edit the relevant section of `modular-pluggable-gm\<consumer>\SPEC.md`.
 2. Write the code.
 3. Run the project's own validator if it has one.
 
-### Step 5 — Record every non-obvious decision in `projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md`
+### Step 5 — Record every non-obvious decision in `modular-pluggable-gm\<consumer>\BUILDER-DECISIONS-REVIEW.md`
 
 Use the kit shell's `decision-log.mjs`:
 
 ```bash
-node projectname\<consumer>\.kit-shell\scripts\decision-log.mjs builder \
+node modular-pluggable-gm\<consumer>\.kit-shell\scripts\decision-log.mjs builder \
   --title="<title>" \
   --context="<the problem>" \
   --decision="<the choice>" \
@@ -109,8 +109,8 @@ was forced by a real failure, or would trip up a future contributor.
 ### Step 6 — When done (or at a meaningful milestone), mine your learnings
 
 ```bash
-node projectname\<consumer>\.kit-shell\scripts\kit-extract.mjs --consumer=projectname\<consumer>
-# → produces projectname\<consumer>\kit-growth-candidates.md
+node modular-pluggable-gm\<consumer>\.kit-shell\scripts\kit-extract.mjs --consumer=modular-pluggable-gm\<consumer>
+# → produces modular-pluggable-gm\<consumer>\kit-growth-candidates.md
 # → exits 0 if no candidates, 1 if there are
 ```
 
@@ -120,46 +120,46 @@ session at the kit machine will triage them.
 ### Step 7 — Ship back to the kit machine (via the staging tarball)
 
 ```bash
-node projectname\<consumer>\.kit-shell\scripts\kit-staging-export.mjs
-# → produces projectname\<consumer>\kit-staging-export-<project-name>-<date>.zip (Windows) or .tar.gz (POSIX)
+node modular-pluggable-gm\<consumer>\.kit-shell\scripts\kit-staging-export.mjs
+# → produces modular-pluggable-gm\<consumer>\kit-staging-export-<project-name>-<date>.zip (Windows) or .tar.gz (POSIX)
 ```
 
 The user then copies the tarball to the kit machine:
 
 ```bash
 # at the kit machine
-mkdir -p projectname\tins-kit\kit-staging\inbox\<project-name>\
+mkdir -p modular-pluggable-gm\tins-kit\kit-staging\inbox\<project-name>\
 # Windows: Expand-Archive the .zip into the inbox dir
 # POSIX:   tar -xzf the .tar.gz into the inbox dir
 ```
 
 The next kit-growth session at the kit root will run
-`projectname\tins-kit\scripts\kit-ingest.mjs` to scan the inbox, triage the candidates, and
+`modular-pluggable-gm\tins-kit\scripts\kit-ingest.mjs` to scan the inbox, triage the candidates, and
 land the accepted ones in the kit via the KITTING workflow.
 
 ---
 
 ## What you do NOT do (the kit machine does these)
 
-- **Validate the spec** — `projectname\tins-kit\scripts\validate.mjs` is at the kit machine.
-  You can use it locally if you also `cp -r` the kit's `projectname\tins-kit\scripts\validate.mjs`
+- **Validate the spec** — `modular-pluggable-gm\tins-kit\scripts\validate.mjs` is at the kit machine.
+  You can use it locally if you also `cp -r` the kit's `modular-pluggable-gm\tins-kit\scripts\validate.mjs`
   to your project, but it's not required for the shell workflow.
 - **Run the KITTING workflow** — that's the kit-growth session at the kit
   root. You just produce the candidates; the kit decides which to add.
-- **Sync back** — `projectname\tins-kit\scripts\kit-sync.mjs` is at the kit machine. The
+- **Sync back** — `modular-pluggable-gm\tins-kit\scripts\kit-sync.mjs` is at the kit machine. The
   kit-growth session runs it after the new patterns are landed.
 
 ---
 
 ## When you get stuck
 
-1. Re-read `projectname\<consumer>\.kit-shell\prompts\SPEC-AUTHOR.md` (the interview is
+1. Re-read `modular-pluggable-gm\<consumer>\.kit-shell\prompts\SPEC-AUTHOR.md` (the interview is
    the load-bearing piece).
-2. Re-read this project's `projectname\<consumer>\HANDOVER.md` (the W-queue).
+2. Re-read this project's `modular-pluggable-gm\<consumer>\HANDOVER.md` (the W-queue).
 3. If a kit question comes up (e.g. "should this be Decimal or Float?"),
-  look at `projectname\<consumer>\.kit-shell\prompts\BUILDER-REVIEW-TEMPLATE.md` for the decision
+  look at `modular-pluggable-gm\<consumer>\.kit-shell\prompts\BUILDER-REVIEW-TEMPLATE.md` for the decision
   format — but the answer is "record the decision in
-  `projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md` and let the kit-growth session decide
+  `modular-pluggable-gm\<consumer>\BUILDER-DECISIONS-REVIEW.md` and let the kit-growth session decide
   whether it's a new pattern."
 4. If you discover a generalizable pattern (the same decision appears
   in 2+ projects), the kit's growth loop will add it to the kit
@@ -177,13 +177,13 @@ pwd; ls -la
 # (no command — this is a conversation)
 
 # Step 5: record a decision
-node projectname\<consumer>\.kit-shell\scripts\decision-log.mjs builder --title="..." --context="..." --decision="..." --alternatives="..." --consequences="..."
+node modular-pluggable-gm\<consumer>\.kit-shell\scripts\decision-log.mjs builder --title="..." --context="..." --decision="..." --alternatives="..." --consequences="..."
 
 # Step 6: mine your learnings
-node projectname\<consumer>\.kit-shell\scripts\kit-extract.mjs --consumer=projectname\<consumer>
+node modular-pluggable-gm\<consumer>\.kit-shell\scripts\kit-extract.mjs --consumer=modular-pluggable-gm\<consumer>
 
 # Step 7: ship back
-node projectname\<consumer>\.kit-shell\scripts\kit-staging-export.mjs
+node modular-pluggable-gm\<consumer>\.kit-shell\scripts\kit-staging-export.mjs
 ```
 
 ---
@@ -192,11 +192,11 @@ node projectname\<consumer>\.kit-shell\scripts\kit-staging-export.mjs
 
 1. The user gives you a project idea.
 2. You interview them (7 questions + A/B/C pass).
-3. You draft `projectname\<consumer>\SPEC.md`, get their sign-off.
+3. You draft `modular-pluggable-gm\<consumer>\SPEC.md`, get their sign-off.
 4. You build the project (spec first, code second).
-5. You record every non-obvious decision in `projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md`.
-6. You mine the decisions → `projectname\<consumer>\kit-growth-candidates.md`.
-7. You produce a tarball via `projectname\<consumer>\.kit-shell\scripts\kit-staging-export.mjs`.
+5. You record every non-obvious decision in `modular-pluggable-gm\<consumer>\BUILDER-DECISIONS-REVIEW.md`.
+6. You mine the decisions → `modular-pluggable-gm\<consumer>\kit-growth-candidates.md`.
+7. You produce a tarball via `modular-pluggable-gm\<consumer>\.kit-shell\scripts\kit-staging-export.mjs`.
 8. The user copies the tarball to the kit machine.
 9. The next kit-growth session at the kit root triages the candidates
    and decides which to add to the kit.
@@ -207,7 +207,7 @@ Begin with Step 0.
 
 ---
 
-*— End of `NEW-PROJECT.md` prompt. See also: `projectname\tins-kit\prompts\KIT-GROWTH-SESSION.md`
-(the prompt for triaging the inbox at the kit root), `projectname\tins-kit\prompts\SPEC-AUTHOR.md`
-(the canonical interview), `projectname\tins-kit\scripts\kit-new-project-shell.mjs` (the
+*— End of `NEW-PROJECT.md` prompt. See also: `modular-pluggable-gm\tins-kit\prompts\KIT-GROWTH-SESSION.md`
+(the prompt for triaging the inbox at the kit root), `modular-pluggable-gm\tins-kit\prompts\SPEC-AUTHOR.md`
+(the canonical interview), `modular-pluggable-gm\tins-kit\scripts\kit-new-project-shell.mjs` (the
 scaffolder that produces the kit shell).*

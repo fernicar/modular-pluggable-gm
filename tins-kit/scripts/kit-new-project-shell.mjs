@@ -53,9 +53,9 @@ const args = process.argv.slice(2);
 const outArg = args.find(a => a.startsWith('--out='));
 const tarballArg = args.find(a => a.startsWith('--tarball='));
 const positional = args.filter(a => !a.startsWith('--'));
-const projectName = positional[0];
+const modular-pluggable-gm = positional[0];
 
-if (!projectName) {
+if (!modular-pluggable-gm) {
   console.error('Usage: node kit-new-project-shell.mjs <project-name> [--out=<path>] [--tarball=<path>]');
   console.error('  Example: node kit-new-project-shell.mjs my-saas');
   process.exit(2);
@@ -63,7 +63,7 @@ if (!projectName) {
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const kitRoot = resolve(scriptDir, '..');
-const targetDir = outArg ? resolve(outArg.split('=')[1]) : resolve(process.cwd(), projectName);
+const targetDir = outArg ? resolve(outArg.split('=')[1]) : resolve(process.cwd(), modular-pluggable-gm);
 
 if (existsSync(targetDir)) {
   console.error(`ERROR: target directory already exists: ${targetDir}`);
@@ -72,7 +72,7 @@ if (existsSync(targetDir)) {
 
 const today = new Date().toISOString().slice(0, 10);
 
-console.log(`Scaffolding portable kit shell for: ${projectName}`);
+console.log(`Scaffolding portable kit shell for: ${modular-pluggable-gm}`);
 console.log(`  Target: ${targetDir}`);
 
 // 1. Create directory structure
@@ -92,7 +92,7 @@ for (const [src, dst] of topLevelTemplates) {
   const srcPath = join(kitRoot, src);
   if (!existsSync(srcPath)) continue;
   let content = readFileSync(srcPath, 'utf8');
-  content = content.replace(/<project-name>/g, projectName);
+  content = content.replace(/<project-name>/g, modular-pluggable-gm);
   content = content.replace(/<YYYY-MM-DD>/g, today);
   writeFileSync(join(targetDir, dst), content, 'utf8');
   console.log(`  ✓ ${dst}`);
@@ -131,7 +131,7 @@ const marker = {
   kitVersion: '2.0',
   kitSource: kitRoot,
   createdAt: new Date().toISOString(),
-  project: projectName,
+  project: modular-pluggable-gm,
   instructions: 'See .kit-shell/prompts/NEW-PROJECT.md for the workflow. When done, run `node .kit-shell/scripts/kit-staging-export.mjs` to produce a tarball for transport to the kit machine.',
 };
 writeFileSync(
@@ -142,7 +142,7 @@ writeFileSync(
 console.log(`  ✓ .kit-shell/.kit-shell.json`);
 
 // 6. Write a starter README in the project
-const readme = `# ${projectName} — a TINS project shell
+const readme = `# ${modular-pluggable-gm} — a TINS project shell
 
 > **This is a portable kit shell, not a full TINS consumer.** It contains the
 > minimum subset of the kit needed to start a new project in any directory,
@@ -168,8 +168,8 @@ const readme = `# ${projectName} — a TINS project shell
 7. Copy the tarball to the kit machine:
    \`\`\`bash
    # at the kit machine
-   mkdir -p ../tins-kit/kit-staging/inbox/${projectName}/
-   tar -xzf kit-staging-export-<date>.tar.gz -C ../tins-kit/kit-staging/inbox/${projectName}/
+   mkdir -p ../tins-kit/kit-staging/inbox/${modular-pluggable-gm}/
+   tar -xzf kit-staging-export-<date>.tar.gz -C ../tins-kit/kit-staging/inbox/${modular-pluggable-gm}/
    \`\`\`
 8. The kit-growth session at the kit root triages the candidates (via
    \`prompts/KIT-GROWTH-SESSION.md\`) and decides which to add to the kit.
@@ -187,7 +187,7 @@ const readme = `# ${projectName} — a TINS project shell
 ## File layout
 
 \`\`\`
-${projectName}/
+${modular-pluggable-gm}/
 ├── README.md                       ← this file
 ├── AGENT-BRIEF.md                  ← per-project onboarding
 ├── HANDOVER.md                     ← the project's W-queue + state
@@ -225,12 +225,12 @@ if (tarballArg) {
 console.log('\n✅ Scaffolded.');
 console.log('');
 console.log('Next steps:');
-console.log('  1. cd', projectName);
+console.log('  1. cd', modular-pluggable-gm);
 console.log('  2. Read AGENT-BRIEF.md');
 console.log('  3. Open a fresh LLM session, paste .kit-shell/prompts/NEW-PROJECT.md');
 console.log('  4. The LLM runs the SPEC-AUTHOR interview + builds the project');
 console.log('  5. When done: node .kit-shell/scripts/kit-staging-export.mjs');
-console.log('  6. Copy the tarball to the kit machine\'s kit-staging/inbox/' + projectName + '/');
+console.log('  6. Copy the tarball to the kit machine\'s kit-staging/inbox/' + modular-pluggable-gm + '/');
 console.log('  7. The kit-growth session at the kit root triages the candidates.');
 
 // ============================================================================

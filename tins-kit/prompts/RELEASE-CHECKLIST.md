@@ -4,12 +4,12 @@
 > the TINS loop: the spec author wrote the spec, the builder implemented it, the
 > reviewer audited it — now is the moment of truth: "is this ready to ship?"
 >
-> **Source:** `projectname\Jayshankar\Data-cleaning-script\v4\build-bundle.ps1` (the 6-decision
+> **Source:** `modular-pluggable-gm\Jayshankar\Data-cleaning-script\v4\build-bundle.ps1` (the 6-decision
 > discipline: "all 6 PowerShell scripts embedded, no hardcoded paths,
 > secrets-scanner passes, version is bumped, .gitignore is clean, build
-> artefact exists"), `Jayshankar` (the `projectname\tins-kit\lib\patterns\private-to-public.md` pattern: every
+> artefact exists"), `Jayshankar` (the `modular-pluggable-gm\tins-kit\lib\patterns\private-to-public.md` pattern: every
 > decision that was "private" during dev must be made "public" at release),
-> `projectname\tins-kit\archive\atal-incubation-reference\incubos\DEPLOYMENT.md` (the "validate before deploy" gate:
+> `modular-pluggable-gm\tins-kit\archive\atal-incubation-reference\incubos\DEPLOYMENT.md` (the "validate before deploy" gate:
 > `pnpm typecheck`, `pnpm build`, `pnpm test`, smoke test, 5 min of staging soak).
 
 ---
@@ -48,7 +48,7 @@ The deployment target is: <URL, e.g. https://app.example.com>
 
 ---
 
-## 2. The smoke test (the kit's `projectname\tins-kit\AGENTS.md` §2 5-command test, adapted)
+## 2. The smoke test (the kit's `modular-pluggable-gm\tins-kit\AGENTS.md` §2 5-command test, adapted)
 
 For Next.js + Prisma:
 - [ ] `curl -s -o NUL -w "%{http_code}" http://localhost:3000/` → 200
@@ -98,13 +98,13 @@ is it now "public-safe"?
 
 ## 5. The documentation gate (red/amber/green)
 
-- [ ] `projectname\<consumer>\SPEC.md` is up to date with the as-built behaviour
-- [ ] `projectname\<consumer>\HANDOVER.md` W-queue is current (no `⏳` items that are actually `✅`)
-- [ ] `projectname\<consumer>\AGENTS.md` smoke test still works on a fresh clone
-- [ ] `projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md` has every builder decision recorded
-- [ ] `projectname\<consumer>\REVIEWER-DECISIONS-REVIEW.md` has the Mode A approval
-- [ ] `projectname\<consumer>\CHANGELOG.md` (if exists) has the release entry
-- [ ] `projectname\<consumer>\README.md` (if public) has the install / run / deploy instructions
+- [ ] `modular-pluggable-gm\<consumer>\SPEC.md` is up to date with the as-built behaviour
+- [ ] `modular-pluggable-gm\<consumer>\HANDOVER.md` W-queue is current (no `⏳` items that are actually `✅`)
+- [ ] `modular-pluggable-gm\<consumer>\AGENTS.md` smoke test still works on a fresh clone
+- [ ] `modular-pluggable-gm\<consumer>\BUILDER-DECISIONS-REVIEW.md` has every builder decision recorded
+- [ ] `modular-pluggable-gm\<consumer>\REVIEWER-DECISIONS-REVIEW.md` has the Mode A approval
+- [ ] `modular-pluggable-gm\<consumer>\CHANGELOG.md` (if exists) has the release entry
+- [ ] `modular-pluggable-gm\<consumer>\README.md` (if public) has the install / run / deploy instructions
 
 **Amber = fix before deploy. Red = STOP.**
 
@@ -126,7 +126,7 @@ is it now "public-safe"?
 
 ## 7. The observability gate (red/amber/green)
 
-- [ ] The 5 must-have alerts (per `projectname\tins-kit\lib\patterns\observability-first.md`) are
+- [ ] The 5 must-have alerts (per `modular-pluggable-gm\tins-kit\lib\patterns\observability-first.md`) are
   configured in the monitoring tool
 - [ ] The 5 must-have runbooks are linked from the runbook index
 - [ ] The health check endpoint has the liveness / readiness split
@@ -151,7 +151,7 @@ is it now "public-safe"?
 
 ## 9. The "go / no-go" decision
 
-After the 8 sections above, record the result in `projectname\<consumer>\REVIEWER-DECISIONS-REVIEW.md`:
+After the 8 sections above, record the result in `modular-pluggable-gm\<consumer>\REVIEWER-DECISIONS-REVIEW.md`:
 
 ```md
 ## R<N> — Release v<version> go/no-go
@@ -194,6 +194,6 @@ After the 8 sections above, record the result in `projectname\<consumer>\REVIEWE
 
 ---
 
-*— End of `RELEASE-CHECKLIST` prompt. See also: `projectname\tins-kit\lib\patterns\observability-first.md`
-(the 5 alerts + 5 runbooks), `projectname\tins-kit\lib\patterns\pinned-deps.md` (the `.gitignore` /
-lockfile discipline), `projectname\tins-kit\lib\patterns\env-vs-config.md` (the secrets / env split).*
+*— End of `RELEASE-CHECKLIST` prompt. See also: `modular-pluggable-gm\tins-kit\lib\patterns\observability-first.md`
+(the 5 alerts + 5 runbooks), `modular-pluggable-gm\tins-kit\lib\patterns\pinned-deps.md` (the `.gitignore` /
+lockfile discipline), `modular-pluggable-gm\tins-kit\lib\patterns\env-vs-config.md` (the secrets / env split).*

@@ -3,8 +3,8 @@
 > **The canonical recipe for "specify an algorithm as a numbered procedure so the
 > validator can test it."** Self-contained. The most-tested pattern in the kit.
 >
-> **Source:** projectname\Jayshankar (FIFO spoilage, FIFO sale cascade, FIFO transfer — the
-> canonical worked examples) + projectname\incubos (AIM tranche release guard, the
+> **Source:** modular-pluggable-gm\Jayshankar (FIFO spoilage, FIFO sale cascade, FIFO transfer — the
+> canonical worked examples) + modular-pluggable-gm\incubos (AIM tranche release guard, the
 > "oldest first" philosophy applied to grant tranches).
 
 ---
@@ -21,7 +21,7 @@ for keywords; it can't tell if your FIFO cascade handles the edge case where the
 oldest batch has 0 kg remaining but the second-oldest has the full amount.
 
 The pattern: **write the algorithm as a numbered procedure, with a JS fixture
-that exercises the edge cases, and a self-test in `projectname\tins-kit\scripts\selftest.mjs` that
+that exercises the edge cases, and a self-test in `modular-pluggable-gm\tins-kit\scripts\selftest.mjs` that
 asserts the fixture's behaviour**. The fixture runs in Node, no external deps,
 exits 0 on pass.
 
@@ -49,7 +49,7 @@ Given: batches = [{ id, kg_remaining, delivered_at }, ...], kg = X, location_id 
 The validator's self-test then runs a fixture:
 
 ```js
-// projectname\tins-kit\scripts\fixtures\fifo-spoilage.test.mjs
+// modular-pluggable-gm\tins-kit\scripts\fixtures\fifo-spoilage.test.mjs
 import { test } from 'node:test';
 import { fifoSpoilage } from './fifo-spoilage.mjs';
 
@@ -87,7 +87,7 @@ test('3 batches, insufficient stock', () => {
 ```
 
 The fixture runs in `node --test` (zero deps, built into Node 18+). The
-`projectname\tins-kit\scripts\selftest.mjs` aggregates all such fixtures and exits 1 if any fails.
+`modular-pluggable-gm\tins-kit\scripts\selftest.mjs` aggregates all such fixtures and exits 1 if any fails.
 
 ---
 
@@ -104,7 +104,7 @@ requests. A spec that says "or whichever" creates a flaky test.
 
 A spec that says "raise if insufficient stock" forces the user to retry. A spec
 that says "record the partial spoilage and surface the shortfall" lets the
-user confirm "yes, this is what I have" and move on. projectname\Jayshankar's pattern: the
+user confirm "yes, this is what I have" and move on. modular-pluggable-gm\Jayshankar's pattern: the
 mutation form shows "Recorded 7 kg of 999 requested. Shortfall: 992 kg." The
 worker decides whether to correct the form or accept the partial.
 
@@ -147,7 +147,7 @@ edge cases, not just confirm the happy path.
 ## 5. When this changes (the V2 upgrade path)
 
 - **If the algorithm is migrated to a database function** (e.g. for atomicity
-  across tables, see `projectname\tins-kit\lib\patterns\postgres-mutations.md`), the JS fixture is
+  across tables, see `modular-pluggable-gm\tins-kit\lib\patterns\postgres-mutations.md`), the JS fixture is
   replaced by a SQL fixture. The self-test still runs; it just talks to the
   database now.
 - **If the algorithm grows past 10 steps**, split it into two algorithms. The
@@ -156,10 +156,10 @@ edge cases, not just confirm the happy path.
 
 ---
 
-*— End of pattern. The 100-line projectname\Jayshankar `fifoSpoilage` implementation lives
-at `projectname\Jayshankar\src\lib\mutations.ts:90-150` (the canonical worked example). This pattern
+*— End of pattern. The 100-line modular-pluggable-gm\Jayshankar `fifoSpoilage` implementation lives
+at `modular-pluggable-gm\Jayshankar\src\lib\mutations.ts:90-150` (the canonical worked example). This pattern
 is the recipe designed to be applied to any new algorithm in any consumer.*
 
 ---
 
-*— End of `fifo-cascade-algorithm` pattern. See also: `projectname\tins-kit\docs\GAP-ANALYSIS.md` (the source projects) and the other patterns in `projectname\tins-kit\lib\patterns\`.*
+*— End of `fifo-cascade-algorithm` pattern. See also: `modular-pluggable-gm\tins-kit\docs\GAP-ANALYSIS.md` (the source projects) and the other patterns in `modular-pluggable-gm\tins-kit\lib\patterns\`.*

@@ -1,6 +1,6 @@
-// projectname\tins-kit\lib\pwa-config\tests\pwa-config.test.ts
+// modular-pluggable-gm\tins-kit\lib\pwa-config\tests\pwa-config.test.ts
 //
-// The 3-case test suite for `projectname\tins-kit\lib\pwa-config`:
+// The 3-case test suite for `modular-pluggable-gm\tins-kit\lib\pwa-config`:
 //   1. happy-path: withPwa returns a config with the right manifest
 //   2. edge-case: useOnlineStatus returns true on the server (SSR)
 //   3. error-case: OfflineBanner renders with the right data-testid

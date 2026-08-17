@@ -5,7 +5,7 @@
 > switches between them. Self-contained: a consumer can copy this pattern and follow
 > the recipe without reading the rest of the kit.
 >
-> **Source:** `projectname\incubos\src\lib\prisma.ts` (the canonical implementation, 254
+> **Source:** `modular-pluggable-gm\incubos\src\lib\prisma.ts` (the canonical implementation, 254
 > lines). The pattern is the architect's-eye-view of why this file exists.
 
 ---
@@ -34,7 +34,7 @@ caller's role.
 ### Lesson 1 — Two clients, one connection pool each
 
 ```ts
-// projectname\<consumer>\src\lib\prisma.ts
+// modular-pluggable-gm\<consumer>\src\lib\prisma.ts
 export const basePrisma = new PrismaClient({
   datasources: { db: { url: process.env.DATABASE_URL } },  // superuser
 });
@@ -64,7 +64,7 @@ export function getPrismaClient(session: SessionContext) {
 
 Callers do `const prisma = getPrismaClient(session);` at the top of every route
 handler. They never `import { basePrisma }` directly. The `basePrisma` is only used
-inside `projectname\<consumer>\lib\prisma.ts` itself.
+inside `modular-pluggable-gm\<consumer>\lib\prisma.ts` itself.
 
 ### Lesson 3 — The `$allOperations` extension that injects `tenantId`
 
@@ -97,7 +97,7 @@ restrictedPrisma.$extends({
 ```
 
 The `TENANT_SCOPED_MODELS` set is the canonical list (the same set that RLS is enabled
-on). The two sets MUST agree; the kit's `projectname\tins-kit\lib\tenant-rls\` ships a helper that
+on). The two sets MUST agree; the kit's `modular-pluggable-gm\tins-kit\lib\tenant-rls\` ships a helper that
 verifies this at startup.
 
 ---
@@ -115,15 +115,15 @@ verifies this at startup.
 ## 3. The shape of the helper module
 
 ```
-projectname\<consumer>\src\lib\prisma.ts         # the 3 things: basePrisma, restrictedPrisma, getPrismaClient
-projectname\<consumer>\src\lib\withTenantTx.ts   # the interactive-transaction wrapper
-projectname\<consumer>\src\lib\tenant-rls\
+modular-pluggable-gm\<consumer>\src\lib\prisma.ts         # the 3 things: basePrisma, restrictedPrisma, getPrismaClient
+modular-pluggable-gm\<consumer>\src\lib\withTenantTx.ts   # the interactive-transaction wrapper
+modular-pluggable-gm\<consumer>\src\lib\tenant-rls\
   TENANT_SCOPED_MODELS    # the canonical set
   README.md               # when to use, when not to use
 ```
 
-The kit's `projectname\tins-kit\lib\tenant-rls\` module IS this pattern's code counterpart. See
-`projectname\tins-kit\templates\AGENTS.md` § "Read these, in this order" for which to read first (pattern vs
+The kit's `modular-pluggable-gm\tins-kit\lib\tenant-rls\` module IS this pattern's code counterpart. See
+`modular-pluggable-gm\tins-kit\templates\AGENTS.md` § "Read these, in this order" for which to read first (pattern vs
 code).
 
 ---
@@ -131,7 +131,7 @@ code).
 ## 4. When this changes (the V2 upgrade path)
 
 - **If you add a new tenant-scoped model**, add it to BOTH `TENANT_SCOPED_MODELS`
-  (TS) AND `projectname\<consumer>\prisma\rls-policies.sql` (Postgres). The kit's `projectname\tins-kit\scripts\validate.mjs` will
+  (TS) AND `modular-pluggable-gm\<consumer>\prisma\rls-policies.sql` (Postgres). The kit's `modular-pluggable-gm\tins-kit\scripts\validate.mjs` will
   warn if the two sets diverge.
 - **If you switch from Prisma to Drizzle or Kysely**, port the `$extends` hook
   to Drizzle's `customTypes` or Kysely's `plugins`. The pattern's three lessons
@@ -141,9 +141,9 @@ code).
 
 ---
 
-*— End of pattern. The recipe's 1,000-line rationale lives in `projectname\incubos\src\lib\prisma.ts`;
+*— End of pattern. The recipe's 1,000-line rationale lives in `modular-pluggable-gm\incubos\src\lib\prisma.ts`;
 this pattern is the entry point.*
 
 ---
 
-*— End of `two-prisma-clients` pattern. See also: `projectname\tins-kit\docs\GAP-ANALYSIS.md` (the source projects) and the other patterns in `projectname\tins-kit\lib\patterns\`.*
+*— End of `two-prisma-clients` pattern. See also: `modular-pluggable-gm\tins-kit\docs\GAP-ANALYSIS.md` (the source projects) and the other patterns in `modular-pluggable-gm\tins-kit\lib\patterns\`.*

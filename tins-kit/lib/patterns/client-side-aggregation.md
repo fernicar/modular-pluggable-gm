@@ -4,7 +4,7 @@
 > view?" with a worked example.** Self-contained: a consumer can copy
 > this pattern and follow the recipe without reading the rest of the kit.
 >
-> **Source:** projectname\Jayshankar decision 24. The admin dashboard's "stock by
+> **Source:** modular-pluggable-gm\Jayshankar decision 24. The admin dashboard's "stock by
 > SKU" view was the first aggregation that *could* have been a view; we
 > chose JS for V1 and explicitly deferred the view to Pilot.
 
@@ -78,12 +78,12 @@ the page. Don't pre-aggregate the whole table.
 
 ---
 
-## 2. The recipe (projectname\Jayshankar's StockBySku)
+## 2. The recipe (modular-pluggable-gm\Jayshankar's StockBySku)
 
 **Step 1: fetch the raw rows.**
 
 ```ts
-// projectname\Jayshankar\src\components\StockBySku.tsx
+// modular-pluggable-gm\Jayshankar\src\components\StockBySku.tsx
 const { data: batches } = useQuery({
   queryKey: ['stock-by-sku'],
   queryFn: async () => {
@@ -197,7 +197,7 @@ The component signature stays the same; the data is just pre-aggregated.
 | Pilot/Production: 2+ consumers need the same data | Switch to a view — the duplication is the cost |
 | The aggregation logic is *trivial* (e.g. count) | Stay on JS even at 500ms; the server round-trip isn't worth the migration |
 
-For projectname\Jayshankar's V1, the raw query takes <50ms over 130 batches. JS wins.
+For modular-pluggable-gm\Jayshankar's V1, the raw query takes <50ms over 130 batches. JS wins.
 
 ---
 
@@ -217,12 +217,12 @@ For projectname\Jayshankar's V1, the raw query takes <50ms over 130 batches. JS 
 
 ## 5. Cross-references
 
-- projectname\Jayshankar\BUILDER-DECISIONS-REVIEW decision 24 — the original
+- modular-pluggable-gm\Jayshankar\BUILDER-DECISIONS-REVIEW decision 24 — the original
   decision to keep StockBySku client-side for V1.
-- projectname\Jayshankar\src\components\StockBySku.tsx — the worked example.
-- `projectname\tins-kit\lib\patterns\postgres-mutations.md` — the SECURITY DEFINER pattern, for the
+- modular-pluggable-gm\Jayshankar\src\components\StockBySku.tsx — the worked example.
+- `modular-pluggable-gm\tins-kit\lib\patterns\postgres-mutations.md` — the SECURITY DEFINER pattern, for the
   aggregation-over-RLS case in §4.
 
 ---
 
-*— End of `client-side-aggregation` pattern. See also: `projectname\tins-kit\docs\GAP-ANALYSIS.md` (the source projects) and the other patterns in `projectname\tins-kit\lib\patterns\`.*
+*— End of `client-side-aggregation` pattern. See also: `modular-pluggable-gm\tins-kit\docs\GAP-ANALYSIS.md` (the source projects) and the other patterns in `modular-pluggable-gm\tins-kit\lib\patterns\`.*

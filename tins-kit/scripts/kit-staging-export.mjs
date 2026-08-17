@@ -39,9 +39,9 @@ if (!marker) {
   process.exit(2);
 }
 
-const projectName = marker.project;
+const modular-pluggable-gm = marker.project;
 const today = new Date().toISOString().slice(0, 10);
-const exportName = `kit-staging-export-${projectName}-${today}`;
+const exportName = `kit-staging-export-${modular-pluggable-gm}-${today}`;
 
 // 1. If --auto-mine, run kit-extract.mjs to produce the candidates file (if missing)
 const candidatesPath = join(projectRoot, 'kit-growth-candidates.md');
@@ -149,10 +149,10 @@ if (isWindows) {
     if (code === 0) {
       console.log(`\n✅ Tarball: ${tarballPath}`);
       console.log(`\nNext step: copy this file to the kit machine, then:`);
-      console.log(`  mkdir -p <kit-machine>/tins-kit/kit-staging/inbox/${projectName}/`);
-      console.log(`  tar -xzf ${tarballPath} -C <kit-machine>/tins-kit/kit-staging/inbox/${projectName}/`);
+      console.log(`  mkdir -p <kit-machine>/tins-kit/kit-staging/inbox/${modular-pluggable-gm}/`);
+      console.log(`  tar -xzf ${tarballPath} -C <kit-machine>/tins-kit/kit-staging/inbox/${modular-pluggable-gm}/`);
       console.log(`  # or unzip on Windows:`);
-      console.log(`  Expand-Archive -Path ${tarballPath} -DestinationPath <kit-machine>/tins-kit/kit-staging/inbox/${projectName}/`);
+      console.log(`  Expand-Archive -Path ${tarballPath} -DestinationPath <kit-machine>/tins-kit/kit-staging/inbox/${modular-pluggable-gm}/`);
     } else {
       console.error(`PowerShell Compress-Archive exited with ${code}`);
       process.exit(1);
@@ -165,8 +165,8 @@ if (isWindows) {
     if (code === 0) {
       console.log(`\n✅ Tarball: ${tarballPath}`);
       console.log(`\nNext step: copy this file to the kit machine, then:`);
-      console.log(`  mkdir -p <kit-machine>/tins-kit/kit-staging/inbox/${projectName}/`);
-      console.log(`  tar -xzf ${tarballPath} -C <kit-machine>/tins-kit/kit-staging/inbox/${projectName}/`);
+      console.log(`  mkdir -p <kit-machine>/tins-kit/kit-staging/inbox/${modular-pluggable-gm}/`);
+      console.log(`  tar -xzf ${tarballPath} -C <kit-machine>/tins-kit/kit-staging/inbox/${modular-pluggable-gm}/`);
     } else {
       console.error(`tar exited with ${code}`);
       process.exit(1);

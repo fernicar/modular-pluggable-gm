@@ -4,7 +4,7 @@
 > worked example of each, and the rule for which to use when.
 > Self-contained.
 >
-> **Source:** projectname\Jayshankar decision 28. The "stock by SKU" empty state
+> **Source:** modular-pluggable-gm\Jayshankar decision 28. The "stock by SKU" empty state
 > (no batches in the system yet), the "active vendors" empty state
 > (vendor-rep can't create vendors), and the "audit log" empty state
 > (a fresh DB) were the three cases that crystallised the rubric.
@@ -73,7 +73,7 @@ snippet that tells the user what to do *somewhere else*).
     <p className="text-amber-800 text-sm mt-1">
       Run the seed in Supabase SQL Editor (the one-time setup):
       <code className="block mt-1 font-mono text-xs">
-        psql -f projectname\Jayshankar\supabase\seed.sql
+        psql -f modular-pluggable-gm\Jayshankar\supabase\seed.sql
       </code>
     </p>
   </div>
@@ -154,12 +154,12 @@ is the right call. The hint is for users who *might* not know.
 
 ---
 
-## 4. The worked example (projectname\Jayshankar)
+## 4. The worked example (modular-pluggable-gm\Jayshankar)
 
 | Surface | Empty state | Tier | Why |
 |---|---|---|---|
 | Floor dashboard, "Active batches on the floor" | "+ Transfer from storage" button → `/#/floor/transfer` | Tier 1 | The worker can resolve "no active batches" in 30 seconds |
-| Rep dashboard, "Active vendors" | Hint card pointing to `psql -f projectname\Jayshankar\supabase\seed.sql` | Tier 2 | The vendor-rep can't create vendors (admin-only) |
+| Rep dashboard, "Active vendors" | Hint card pointing to `psql -f modular-pluggable-gm\Jayshankar\supabase\seed.sql` | Tier 2 | The vendor-rep can't create vendors (admin-only) |
 | Floor dashboard, "Recent spoilage" | "No spoilage recorded in the last 7 days" message | Tier 3 | The user is on a dashboard; the empty list is a *result*, not an *input* |
 | Audit log, "No entries" | "No activity yet. Mutations will appear here as they happen." | Tier 3 | A viewer page; nothing to do |
 | Sign-in form, "No demo users" | N/A — there are always demo users | N/A | The page itself is the action |
@@ -182,13 +182,13 @@ is the right call. The hint is for users who *might* not know.
 
 ## 6. Cross-references
 
-- projectname\Jayshankar\BUILDER-DECISIONS-REVIEW decision 28 — the rubric
+- modular-pluggable-gm\Jayshankar\BUILDER-DECISIONS-REVIEW decision 28 — the rubric
   crystallised.
-- projectname\Jayshankar\src\pages\FloorDashboard.tsx — Tier 1 example.
-- projectname\Jayshankar\src\pages\RepDashboard.tsx — Tier 2 example.
-- projectname\Jayshankar\src\pages\AuditLog.tsx — Tier 3 example.
-- projectname\Jayshankar SPEC §3.7 — the original "primary action button" mandate.
+- modular-pluggable-gm\Jayshankar\src\pages\FloorDashboard.tsx — Tier 1 example.
+- modular-pluggable-gm\Jayshankar\src\pages\RepDashboard.tsx — Tier 2 example.
+- modular-pluggable-gm\Jayshankar\src\pages\AuditLog.tsx — Tier 3 example.
+- modular-pluggable-gm\Jayshankar SPEC §3.7 — the original "primary action button" mandate.
 
 ---
 
-*— End of `empty-states` pattern. See also: `projectname\tins-kit\docs\GAP-ANALYSIS.md` (the source projects) and the other patterns in `projectname\tins-kit\lib\patterns\`.*
+*— End of `empty-states` pattern. See also: `modular-pluggable-gm\tins-kit\docs\GAP-ANALYSIS.md` (the source projects) and the other patterns in `modular-pluggable-gm\tins-kit\lib\patterns\`.*

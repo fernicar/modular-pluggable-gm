@@ -2,12 +2,12 @@
 
 > **What this is:** the structural template a TINS consumer uses to record every
 > *builder-side* decision made during implementation. The companion to
-> `projectname\<consumer>\REVIEWER-DECISIONS-REVIEW.md`. Every TINS project that adopts the kit must produce
+> `modular-pluggable-gm\<consumer>\REVIEWER-DECISIONS-REVIEW.md`. Every TINS project that adopts the kit must produce
 > this file within 1 week of starting implementation.
 >
-> **Source:** `projectname\exam-forge\BUILDER-DECISIONS-REVIEW.md` (the 7-decision format),
-> `projectname\Jayshankar\BUILDER-DECISIONS-REVIEW.md` (the 4-decision format with cross-refs to
-> `projectname\Jayshankar\AGENTS.md` / `projectname\Jayshankar\HANDOVER.md` / `projectname\Jayshankar\SPEC.md`), `projectname\tins-kit\BUILDER-DECISIONS-REVIEW.md`
+> **Source:** `modular-pluggable-gm\exam-forge\BUILDER-DECISIONS-REVIEW.md` (the 7-decision format),
+> `modular-pluggable-gm\Jayshankar\BUILDER-DECISIONS-REVIEW.md` (the 4-decision format with cross-refs to
+> `modular-pluggable-gm\Jayshankar\AGENTS.md` / `modular-pluggable-gm\Jayshankar\HANDOVER.md` / `modular-pluggable-gm\Jayshankar\SPEC.md`), `modular-pluggable-gm\tins-kit\BUILDER-DECISIONS-REVIEW.md`
 > (the self-application, 9 decisions so far).
 
 ---
@@ -29,13 +29,13 @@ implementation* — not in the spec. The 4 canonical cases:
 
 ## The template
 
-Copy this into your consumer's `projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md` and fill in:
+Copy this into your consumer's `modular-pluggable-gm\<consumer>\BUILDER-DECISIONS-REVIEW.md` and fill in:
 
 ```md
 # BUILDER-DECISIONS-REVIEW.md
 
 > **Audience:** the next LLM session that picks up this project. The decisions below
-> are made during implementation and are NOT in `projectname\<consumer>\SPEC.md` (those are in the spec
+> are made during implementation and are NOT in `modular-pluggable-gm\<consumer>\SPEC.md` (those are in the spec
 > itself). If you change one, update this file in the same PR.
 >
 > **Format:** one decision per ## section. Numbered sequentially (D1, D2, ...) in the
@@ -50,7 +50,7 @@ Copy this into your consumer's `projectname\<consumer>\BUILDER-DECISIONS-REVIEW.
 **Date:** <YYYY-MM-DD>
 **Status:** ✅ accepted · 🟡 proposed · ❌ rejected
 **Decided by:** <name>
-**Cross-references:** `projectname\<consumer>\SPEC.md` §<X>, `projectname\<consumer>\AGENTS.md` §<Y>, `projectname\<consumer>\HANDOVER.md` W<N>
+**Cross-references:** `modular-pluggable-gm\<consumer>\SPEC.md` §<X>, `modular-pluggable-gm\<consumer>\AGENTS.md` §<Y>, `modular-pluggable-gm\<consumer>\HANDOVER.md` W<N>
 
 **Context.** <2–5 sentences. What problem were we solving? What did the spec say?
 What did we discover?>
@@ -82,7 +82,7 @@ What did we discover?>
 **Date:** 2026-08-15
 **Status:** ✅ accepted
 **Decided by:** Sai Ram
-**Cross-references:** `projectname\<consumer>\SPEC.md` §2.1, `projectname\<consumer>\AGENTS.md` standing rule #5
+**Cross-references:** `modular-pluggable-gm\<consumer>\SPEC.md` §2.1, `modular-pluggable-gm\<consumer>\AGENTS.md` standing rule #5
 
 **Context.** The spec said "all money fields are Decimal." We had to pick the
 representation at three layers: Postgres (column type), Zod (input validation),
@@ -106,7 +106,7 @@ Prisma (in-process). Float was the obvious-wrong choice.
 **Consequences.**
 - Every `findMany` returns `Prisma.Decimal`, which is JSON-serialised as a string.
   Frontend must parse with `new Prisma.Decimal(str)`, not `Number(str)`.
-- ESLint rule `no-float-money` (template: `projectname\tins-kit\templates\eslint\no-float-money.js`) blocks
+- ESLint rule `no-float-money` (template: `modular-pluggable-gm\tins-kit\templates\eslint\no-float-money.js`) blocks
   `Number()` and `parseFloat()` on any field ending in `Amount`, `Price`, `Cost`,
   `TrancheSize`.
 
@@ -126,11 +126,11 @@ matches a hand calculation.
   point.
 - **When the spec changes to absorb a builder decision**: add a
   `BUILDER→SPEC-ABSORBED` note in the builder decision, and link to the
-  `projectname\<consumer>\SPEC-AMENDMENT-vN.md` that did the absorbing.
+  `modular-pluggable-gm\<consumer>\SPEC-AMENDMENT-vN.md` that did the absorbing.
 
 ---
 
-*— End of `BUILDER-REVIEW-TEMPLATE` prompt. See also: `projectname\tins-kit\prompts\REVIEWER-REVIEW-TEMPLATE.md`
-(the reviewer-side companion), `projectname\tins-kit\templates\BUILDER-DECISIONS-REVIEW.md` (the
-file-template, not the prompt), `projectname\tins-kit\BUILDER-DECISIONS-REVIEW.md` (the
+*— End of `BUILDER-REVIEW-TEMPLATE` prompt. See also: `modular-pluggable-gm\tins-kit\prompts\REVIEWER-REVIEW-TEMPLATE.md`
+(the reviewer-side companion), `modular-pluggable-gm\tins-kit\templates\BUILDER-DECISIONS-REVIEW.md` (the
+file-template, not the prompt), `modular-pluggable-gm\tins-kit\BUILDER-DECISIONS-REVIEW.md` (the
 self-application).*

@@ -1,12 +1,12 @@
-# `projectname\tins-kit\lib\money-as-decimal` — kit code module
+# `modular-pluggable-gm\tins-kit\lib\money-as-decimal` — kit code module
 
 > **The "money is Decimal, never Float" kit module.** Zod schema + safe arithmetic
 > + formatters, all in one drop-in. Prevents the IEEE 754 float trap (0.1 + 0.2 =
 > 0.30000000000000004) and the JSON float-coercion trap ({"amount": 100} → 100, not
 > "100.00").
 >
-> **Source:** `projectname\incubos\src\lib\validations\money.ts` (canonical),
-> `projectname\Jayshankar\src\lib\money.ts` (the consumer-side companion).
+> **Source:** `modular-pluggable-gm\incubos\src\lib\validations\money.ts` (canonical),
+> `modular-pluggable-gm\Jayshankar\src\lib\money.ts` (the consumer-side companion).
 
 ---
 
@@ -14,7 +14,7 @@
 
 ```bash
 # From the kit consumer's root
-cp -r projectname\tins-kit\lib\money-as-decimal\ projectname\<consumer>\src\lib\money-as-decimal\
+cp -r modular-pluggable-gm\tins-kit\lib\money-as-decimal\ modular-pluggable-gm\<consumer>\src\lib\money-as-decimal\
 pnpm add @prisma/client  # already required for Prisma
 ```
 
@@ -111,7 +111,7 @@ return Response.json({ amount: toString(amount) });
 ### 2. Always use `Prisma.Decimal` in the app
 
 Inside the app, money is `Prisma.Decimal`, never `Number`. The ESLint rule
-`no-float-money` (template: `projectname\tins-kit\templates\eslint\no-float-money.js`) enforces this.
+`no-float-money` (template: `modular-pluggable-gm\tins-kit\templates\eslint\no-float-money.js`) enforces this.
 
 ```ts
 // ❌ WRONG — float arithmetic
@@ -152,12 +152,12 @@ amount DECIMAL(18, 4)  -- covers up to ₹999,999,999,999,999.9999 per cell
 
 ## Tests
 
-See `projectname\tins-kit\lib\money-as-decimal\tests\money-as-decimal.test.ts` for the 3-case test suite: happy-path
+See `modular-pluggable-gm\tins-kit\lib\money-as-decimal\tests\money-as-decimal.test.ts` for the 3-case test suite: happy-path
 (format, arithmetic, compare), edge-case (the `0.1 + 0.2` trap), error-case
 (division by zero, malformed wire format).
 
 ---
 
-*— End of `projectname\tins-kit\lib\money-as-decimal\README.md`. See also: `projectname\tins-kit\templates\zod-schemas\money.zod.ts`
-(the schema-only template), `projectname\tins-kit\templates\eslint\no-float-money.js` (the lint rule),
-`projectname\tins-kit\lib\patterns\pinned-deps.md` (the "no NaN floats" rule).*
+*— End of `modular-pluggable-gm\tins-kit\lib\money-as-decimal\README.md`. See also: `modular-pluggable-gm\tins-kit\templates\zod-schemas\money.zod.ts`
+(the schema-only template), `modular-pluggable-gm\tins-kit\templates\eslint\no-float-money.js` (the lint rule),
+`modular-pluggable-gm\tins-kit\lib\patterns\pinned-deps.md` (the "no NaN floats" rule).*

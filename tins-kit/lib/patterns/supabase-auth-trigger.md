@@ -4,7 +4,7 @@
 > hard-won gotchas already avoided.** Self-contained: a consumer can copy this file and
 > follow the recipe without reading the rest of the kit.
 >
-> **Source:** the 3 decisions in `projectname\Jayshankar\BUILDER-DECISIONS-REVIEW.md` (decisions 8, 10, 11)
+> **Source:** the 3 decisions in `modular-pluggable-gm\Jayshankar\BUILDER-DECISIONS-REVIEW.md` (decisions 8, 10, 11)
 > — all surfaced by the W1.5 live Supabase apply. The lessons crystallised there; this
 > pattern carries them forward to every future TINS consumer on Supabase.
 
@@ -41,7 +41,7 @@ UUID Supabase Auth generates, not one you choose).
 `handle_user_delete()` AFTER DELETE trigger removes the matching `public.users` row
 when an `auth.users` row is deleted, so there's no orphan-leak.
 
-This is the `projectname\Jayshankar\BUILDER-DECISIONS-REVIEW.md` decision 8.
+This is the `modular-pluggable-gm\Jayshankar\BUILDER-DECISIONS-REVIEW.md` decision 8.
 
 ### Lesson 2 — `handle_new_user()` must read every NOT NULL field from `NEW.raw_user_meta_data`
 
@@ -57,14 +57,14 @@ values (new.id, new.email, 'worker', now());  -- display_name missing → 23502
 Admin API stores from `user_metadata`), with a safe fallback. Caller-supplied wins;
 otherwise synthesise from the email or use a default.
 
-This is the `projectname\Jayshankar\BUILDER-DECISIONS-REVIEW.md` decision 10.
+This is the `modular-pluggable-gm\Jayshankar\BUILDER-DECISIONS-REVIEW.md` decision 10.
 
 ### Lesson 3 — `service_role` needs explicit GRANTs on `public.*`
 
 `service_role` has `BYPASSRLS` (bypasses row-level security policies) but does **not**
 have `GRANT SELECT/INSERT/UPDATE/DELETE` on tables in `public` by default. Those are
 two different Postgres privilege layers. Any server-side script that uses the secret
-key (e.g. `projectname\Jayshankar\scripts\seed-auth-users.mjs`, future admin scripts, Edge Functions) hits
+key (e.g. `modular-pluggable-gm\Jayshankar\scripts\seed-auth-users.mjs`, future admin scripts, Edge Functions) hits
 `SQLSTATE 42501` on every DML without explicit GRANTs.
 
 The `seed.sql` works because it runs in the SQL Editor as `postgres` (the schema
@@ -75,7 +75,7 @@ even though both bypass RLS).
 functions in `public` to `service_role`, plus `ALTER DEFAULT PRIVILEGES` so future
 tables also inherit the GRANTs.
 
-This is the `projectname\Jayshankar\BUILDER-DECISIONS-REVIEW.md` decision 11.
+This is the `modular-pluggable-gm\Jayshankar\BUILDER-DECISIONS-REVIEW.md` decision 11.
 
 ### Lesson 4 — `authenticated` ALSO needs explicit GRANTs on `public.*`
 
@@ -93,11 +93,11 @@ evaluated. The RLS layer is downstream of the GRANT layer; without the
 GRANT, RLS is moot. The browser console shows the error; the UI shows
 nothing (no rows, no error, no clue).
 
-**The fix.** A separate migration `projectname\Jayshankar\supabase\migrations\0003_grant_authenticated.sql` (after
+**The fix.** A separate migration `modular-pluggable-gm\Jayshankar\supabase\migrations\0003_grant_authenticated.sql` (after
 the init migration) that GRANTs the appropriate rights on every table:
 
 ```sql
--- projectname\Jayshankar\supabase\migrations\0003_grant_authenticated.sql
+-- modular-pluggable-gm\Jayshankar\supabase\migrations\0003_grant_authenticated.sql
 grant usage on schema public to authenticated;
 grant select on all tables in schema public to authenticated;
 grant insert, update on public.batches, public.movements, public.sales, public.spoilage to authenticated;
@@ -122,7 +122,7 @@ deferral of the actual UI testing.
 migration for `grant select ... to authenticated` and `grant insert, update ... to authenticated`. Without it, the future contributor will
 re-introduce the bug.
 
-This is the `projectname\Jayshankar\BUILDER-DECISIONS-REVIEW.md` decision 16.
+This is the `modular-pluggable-gm\Jayshankar\BUILDER-DECISIONS-REVIEW.md` decision 16.
 
 ---
 
@@ -130,7 +130,7 @@ This is the `projectname\Jayshankar\BUILDER-DECISIONS-REVIEW.md` decision 16.
 
 The recipe is 5 files, applied in order. Total: ~250 lines of SQL + ~180 lines of JS.
 
-### 2.1 File 1: `projectname\Jayshankar\supabase\migrations\0001_init.sql` (or your own numbered migration)
+### 2.1 File 1: `modular-pluggable-gm\Jayshankar\supabase\migrations\0001_init.sql` (or your own numbered migration)
 
 The relevant blocks — copy these into your migration. The full migration has more
 (specs for the rest of your schema), but the blocks below are the non-negotiable parts.
@@ -142,7 +142,7 @@ The relevant blocks — copy these into your migration. The full migration has m
 -- IMPORTANT: do NOT add "references auth.users(id)" on the id column.
 -- The FK is redundant (the trigger creates the matching public.users row)
 -- and it creates a chicken-and-egg with the seed. See kit pattern
--- projectname\tins-kit\lib\patterns\supabase-auth-trigger.md, Lesson 1.
+-- modular-pluggable-gm\tins-kit\lib\patterns\supabase-auth-trigger.md, Lesson 1.
 create table if not exists public.users (
   id            uuid primary key,
   email         text not null,
@@ -157,7 +157,7 @@ create table if not exists public.users (
 -- ============================================================
 -- 2. handle_new_user — first signup becomes admin, others become worker
 --    Reads role + display_name from NEW.raw_user_meta_data with fallbacks.
---    See kit pattern projectname\tins-kit\lib\patterns\supabase-auth-trigger.md, Lesson 2.
+--    See kit pattern modular-pluggable-gm\tins-kit\lib\patterns\supabase-auth-trigger.md, Lesson 2.
 -- ============================================================
 create or replace function public.handle_new_user()
 returns trigger
@@ -232,12 +232,12 @@ create trigger trg_handle_user_delete
   for each row execute function public.handle_user_delete();
 ```
 
-### 2.2 File 2: `projectname\Jayshankar\supabase\migrations\0002_grant_service_role.sql`
+### 2.2 File 2: `modular-pluggable-gm\Jayshankar\supabase\migrations\0002_grant_service_role.sql`
 
 Always a separate file so the intent is clear and re-running is safe.
 
 ```sql
--- See kit pattern projectname\tins-kit\lib\patterns\supabase-auth-trigger.md, Lesson 3.
+-- See kit pattern modular-pluggable-gm\tins-kit\lib\patterns\supabase-auth-trigger.md, Lesson 3.
 -- service_role has BYPASSRLS but no table-level GRANTs by default.
 -- Without these GRANTs, every server-side script that uses the secret
 -- key fails with SQLSTATE 42501.
@@ -254,7 +254,7 @@ alter default privileges in schema public grant all on sequences to service_role
 alter default privileges in schema public grant all on functions to service_role;
 ```
 
-### 2.3 File 3: `projectname\Jayshankar\supabase\migrations\0003_grant_authenticated.sql`
+### 2.3 File 3: `modular-pluggable-gm\Jayshankar\supabase\migrations\0003_grant_authenticated.sql`
 
 This is the lesson Jayshankar hit **after** shipping the seed script. Even with
 `service_role` GRANTed, the browser code (with a signed-in user) runs as
@@ -265,7 +265,7 @@ Migrating into a project that doesn't have the defaults (or applying to a
 recreated schema) → SQLSTATE 42501 on the very first `from('users').select(...)`.
 
 ```sql
--- See kit pattern projectname\tins-kit\lib\patterns\supabase-auth-trigger.md, Lesson 4.
+-- See kit pattern modular-pluggable-gm\tins-kit\lib\patterns\supabase-auth-trigger.md, Lesson 4.
 -- Without these GRANTs, every Supabase JS query from a signed-in browser
 -- fails with SQLSTATE 42501 (BYPASSRLS is irrelevant here; the publishable
 -- key runs as `authenticated`, not `service_role`).
@@ -282,7 +282,7 @@ alter default privileges in schema public grant all on sequences to authenticate
 alter default privileges in schema public grant all on functions to authenticated;
 ```
 
-### 2.4 File 4: `projectname\Jayshankar\scripts\seed-auth-users.mjs`
+### 2.4 File 4: `modular-pluggable-gm\Jayshankar\scripts\seed-auth-users.mjs`
 
 Zero-dep Node ESM (no `@supabase/supabase-js`, no `dotenv`). Uses `fetch` (built-in
 since Node 18). The script is idempotent — re-running it updates existing users'
@@ -290,9 +290,9 @@ role/display_name instead of failing.
 
 ```js
 #!/usr/bin/env node
-// projectname\Jayshankar\scripts\seed-auth-users.mjs — create the N demo auth users in Supabase Auth.
-// Idempotent. Zero-dep. Reads from projectname\Jayshankar\scripts\.env.
-// See kit pattern projectname\tins-kit\lib\patterns\supabase-auth-trigger.md.
+// modular-pluggable-gm\Jayshankar\scripts\seed-auth-users.mjs — create the N demo auth users in Supabase Auth.
+// Idempotent. Zero-dep. Reads from modular-pluggable-gm\Jayshankar\scripts\.env.
+// See kit pattern modular-pluggable-gm\tins-kit\lib\patterns\supabase-auth-trigger.md.
 
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -405,10 +405,10 @@ async function main() {
 main().catch(err => { console.error('Fatal:', err.message); process.exit(1); });
 ```
 
-### 2.5 File 5: `projectname\Jayshankar\scripts\.env.example`
+### 2.5 File 5: `modular-pluggable-gm\Jayshankar\scripts\.env.example`
 
 ```bash
-# Supabase credentials. Copy to projectname\Jayshankar\scripts\.env and fill in.
+# Supabase credentials. Copy to modular-pluggable-gm\Jayshankar\scripts\.env and fill in.
 # Find in: Supabase Dashboard → Project Settings → API Keys
 SUPABASE_URL=
 SUPABASE_SECRET_KEY=
@@ -423,7 +423,7 @@ SEED_WORKER_PASSWORD=
 
 ## 3. The validator checks (pin the design)
 
-Add these to your `projectname\tins-kit\scripts\validate.mjs` (kit's D7 — every validator ships a self-test).
+Add these to your `modular-pluggable-gm\tins-kit\scripts\validate.mjs` (kit's D7 — every validator ships a self-test).
 Each check corresponds to one of the 4 lessons.
 
 ```js
@@ -494,9 +494,9 @@ if (/create\s+trigger\s+trg_handle_user_delete\b[\s\S]{0,200}?on\s+auth\.users/i
 #      grant all on schema public to public;
 
 # 3. Apply the 3 migrations in order, in the SQL Editor (one query at a time)
-#    projectname\Jayshankar\supabase\migrations\0001_init.sql
-#    projectname\Jayshankar\supabase\migrations\0002_grant_service_role.sql
-#    projectname\Jayshankar\supabase\migrations\0003_grant_authenticated.sql
+#    modular-pluggable-gm\Jayshankar\supabase\migrations\0001_init.sql
+#    modular-pluggable-gm\Jayshankar\supabase\migrations\0002_grant_service_role.sql
+#    modular-pluggable-gm\Jayshankar\supabase\migrations\0003_grant_authenticated.sql
 
 # 4. Apply the RLS policies (your consumer's own file, not part of this pattern)
 #    rls-policies.sql
@@ -505,9 +505,9 @@ if (/create\s+trigger\s+trg_handle_user_delete\b[\s\S]{0,200}?on\s+auth\.users/i
 #    seed.sql
 
 # 6. Create the demo auth users
-Copy-Item projectname\Jayshankar\scripts\.env.example projectname\Jayshankar\scripts\.env
+Copy-Item modular-pluggable-gm\Jayshankar\scripts\.env.example modular-pluggable-gm\Jayshankar\scripts\.env
 # paste SUPABASE_URL and SUPABASE_SECRET_KEY
-node projectname\Jayshankar\scripts\seed-auth-users.mjs
+node modular-pluggable-gm\Jayshankar\scripts\seed-auth-users.mjs
 # expect: "N created, 0 updated, 0 failed"
 
 # 7. Verify
@@ -530,7 +530,7 @@ where email in (
 );
 ```
 
-Re-run `node projectname\Jayshankar\scripts\seed-auth-users.mjs` to recreate them. The script is idempotent.
+Re-run `node modular-pluggable-gm\Jayshankar\scripts\seed-auth-users.mjs` to recreate them. The script is idempotent.
 
 ---
 
@@ -541,28 +541,28 @@ Re-run `node projectname\Jayshankar\scripts\seed-auth-users.mjs` to recreate the
 | Free projects per org | 2 (as of 2024) — see Supabase pricing |
 | Idle projects | Free projects pause after 7 days of no API activity. Data is preserved; unpause is one click. |
 | DB + transfer limits | 500 MB DB + 2 GB transfer, shared across all projects in the org |
-| For multi-app reuse | One project per concept. Pause when not in use. The demo users don't pollute the schema unless you run `projectname\Jayshankar\scripts\seed-auth-users.mjs`. |
+| For multi-app reuse | One project per concept. Pause when not in use. The demo users don't pollute the schema unless you run `modular-pluggable-gm\Jayshankar\scripts\seed-auth-users.mjs`. |
 
 ---
 
 ## 7. Cross-references
 
-- **`projectname\Jayshankar\BUILDER-DECISIONS-REVIEW.md`** — the source of all 3 lessons. Decisions 8, 10, 11.
-- **`projectname\Jayshankar\docs\SUPABASE-SETUP.md`** — the full operator-facing procedure (this pattern
+- **`modular-pluggable-gm\Jayshankar\BUILDER-DECISIONS-REVIEW.md`** — the source of all 3 lessons. Decisions 8, 10, 11.
+- **`modular-pluggable-gm\Jayshankar\docs\SUPABASE-SETUP.md`** — the full operator-facing procedure (this pattern
   is the kit-level abstraction; that doc is the Jayshankar-specific apply guide).
-- **`projectname\Jayshankar\supabase\migrations\`** — 0001_init.sql, 0002_handle_new_user_meta.sql,
+- **`modular-pluggable-gm\Jayshankar\supabase\migrations\`** — 0001_init.sql, 0002_handle_new_user_meta.sql,
   0003_grant_service_role.sql. Real-world applications of this pattern.
-- **`projectname\Jayshankar\scripts\seed-auth-users.mjs`** — the working reference implementation of
+- **`modular-pluggable-gm\Jayshankar\scripts\seed-auth-users.mjs`** — the working reference implementation of
   File 4 above (slightly extended; handles 3 specific demo users with display_name values).
-- **`projectname\Jayshankar\scripts\.env.example`** — File 5 above, applied to the Jayshankar use case.
+- **`modular-pluggable-gm\Jayshankar\scripts\.env.example`** — File 5 above, applied to the Jayshankar use case.
 
 ---
 
 *Pattern version 1. Last updated 2026-08-06. Source: Jayshankar W1.5 live apply.
 A future kit revision may extract the seed-auth-users.mjs into a templates/ entry
-under `projectname\tins-kit\templates\scripts\seed-auth-users.mjs.template` so consumers can copy a
+under `modular-pluggable-gm\tins-kit\templates\scripts\seed-auth-users.mjs.template` so consumers can copy a
 slightly-customised version rather than following the recipe.*
 
 ---
 
-*— End of `supabase-auth-trigger` pattern. See also: `projectname\tins-kit\docs\GAP-ANALYSIS.md` (the source projects) and the other patterns in `projectname\tins-kit\lib\patterns\`.*
+*— End of `supabase-auth-trigger` pattern. See also: `modular-pluggable-gm\tins-kit\docs\GAP-ANALYSIS.md` (the source projects) and the other patterns in `modular-pluggable-gm\tins-kit\lib\patterns\`.*

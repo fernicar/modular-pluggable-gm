@@ -1,12 +1,12 @@
 # TRAININGS.md — debugging-wisdom handbook
 
 > **A symptom-driven lookup table for "I've seen this error before"** — the
-> cousin of `projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md` (which is decision-driven). When you
+> cousin of `modular-pluggable-gm\<consumer>\BUILDER-DECISIONS-REVIEW.md` (which is decision-driven). When you
 > hit a confusing error, grep this file. When you fix a confusing error,
 > add an entry here.
 >
 > **Source:** tins-kit's atal-incubation reference project shipped a
-> `projectname\tins-kit\archive\atal-incubation-reference\TRAININGS.md` (with the 3-doc handover system: HANDOVER + AGENTS +
+> `modular-pluggable-gm\tins-kit\archive\atal-incubation-reference\TRAININGS.md` (with the 3-doc handover system: HANDOVER + AGENTS +
 > TRAININGS). The pattern proved valuable; the kit adopts it as a
 > recommended template for any non-trivial consumer.
 
@@ -26,7 +26,7 @@ when a build is broken.
 
 **Examples that DON'T belong here:**
 - "How to use Vite" — that's a Vite tutorial, not training
-- "Why we chose X over Y" — that's a decision, in `projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md`
+- "Why we chose X over Y" — that's a decision, in `modular-pluggable-gm\<consumer>\BUILDER-DECISIONS-REVIEW.md`
 - "How to deploy" — that's in the deployment doc
 
 ---
@@ -40,7 +40,7 @@ when a build is broken.
 - When a kit pattern's worked example surfaces a gotcha (e.g. the 3 W1.5
   Supabase lessons all became TRAININGS entries in Jayshankar).
 
-If you wrote a `projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md` entry AND the fix has a memorable
+If you wrote a `modular-pluggable-gm\<consumer>\BUILDER-DECISIONS-REVIEW.md` entry AND the fix has a memorable
 symptom, add a TRAININGS entry too. They serve different lookups
 (decision-driven vs symptom-driven).
 
@@ -58,7 +58,7 @@ the SQLSTATE / HTTP code if any.
 Google thinks is wrong.
 
 **Fix.** The 1-2 line fix. File name + what to change. Link to the
-`projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md` decision if there is one.
+`modular-pluggable-gm\<consumer>\BUILDER-DECISIONS-REVIEW.md` decision if there is one.
 
 **How to avoid.** The 1-2 line prevention. Usually a validator check ID
 (e.g. "the `js-handle-new-user-meta` check now catches this").
@@ -86,7 +86,7 @@ role, created_at)` — it never sets `display_name`, which is NOT NULL on
 
 **Fix.** Migration 0002 — the trigger now reads `role` + `display_name`
 from `NEW.raw_user_meta_data` with safe fallbacks. See
-`projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md` decision 10.
+`modular-pluggable-gm\<consumer>\BUILDER-DECISIONS-REVIEW.md` decision 10.
 
 **How to avoid.** Validator check `js-handle-new-user-meta` greps the
 migration for `raw_user_meta_data` inside `handle_new_user()`. A future
@@ -111,7 +111,7 @@ privilege layers.
 
 **Fix.** Migration 0003 — GRANT ALL on all tables/sequences/functions in
 `public` to `service_role`, plus ALTER DEFAULT PRIVILEGES for future
-tables. See `projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md` decision 11.
+tables. See `modular-pluggable-gm\<consumer>\BUILDER-DECISIONS-REVIEW.md` decision 11.
 
 **How to avoid.** Validator check `js-grant-service-role` greps the
 migration for any GRANT to `service_role`. A future contributor who
@@ -134,7 +134,7 @@ on delete cascade`. The seed inserts `public.users` rows with fixed UUIDs
 
 **Fix.** Migration 0001 — drop the FK; integrity is enforced by the
 `handle_new_user()` and `handle_user_delete()` triggers. See
-`projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md` decision 8.
+`modular-pluggable-gm\<consumer>\BUILDER-DECISIONS-REVIEW.md` decision 8.
 
 **How to avoid.** Validator check `js-noauthfk` greps the users table
 definition for `references auth.users` and fails if found. A future
@@ -152,7 +152,7 @@ contributor who re-adds the FK fails the gate.
 3. **The reviewer session:** the reviewer cross-references this file to
    find recurring patterns (e.g. "we hit 3 auth-related SQLSTATEs in W1.5
    — build a kit pattern for Supabase auth setup" → became
-   `projectname\tins-kit\lib\patterns\supabase-auth-trigger.md`).
+   `modular-pluggable-gm\tins-kit\lib\patterns\supabase-auth-trigger.md`).
 4. **Mode boundary:** this file is one of the inputs to the next mode's
    planning. If TRAININGS has 5 entries on the same surface area, that
    surface is a refactor candidate.
@@ -161,11 +161,11 @@ contributor who re-adds the FK fails the gate.
 
 ## Cross-references
 
-- `projectname\tins-kit\HANDOVER.md` §7 — the handover protocol
-- `projectname\tins-kit\templates\BUILDER-DECISIONS-REVIEW.md` — decision-driven (this file is symptom-driven)
-- `projectname\tins-kit\templates\REVIEWER-DECISIONS-REVIEW.md` — meta-review (end-of-mode)
-- `projectname\tins-kit\lib\patterns\supabase-auth-trigger.md` — the W1.5 lessons, abstracted
-- A worked-example with 3 entries: `projectname\Jayshankar\TRAININGS.md` (planned; written when the Jayshankar consumer adopts the kit's templates in W7)
+- `modular-pluggable-gm\tins-kit\HANDOVER.md` §7 — the handover protocol
+- `modular-pluggable-gm\tins-kit\templates\BUILDER-DECISIONS-REVIEW.md` — decision-driven (this file is symptom-driven)
+- `modular-pluggable-gm\tins-kit\templates\REVIEWER-DECISIONS-REVIEW.md` — meta-review (end-of-mode)
+- `modular-pluggable-gm\tins-kit\lib\patterns\supabase-auth-trigger.md` — the W1.5 lessons, abstracted
+- A worked-example with 3 entries: `modular-pluggable-gm\Jayshankar\TRAININGS.md` (planned; written when the Jayshankar consumer adopts the kit's templates in W7)
 
 ---
 

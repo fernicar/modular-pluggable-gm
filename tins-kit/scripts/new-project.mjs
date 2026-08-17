@@ -32,9 +32,9 @@ const modules = withArg
   ? withArg.split('=')[1].split(',').map(s => s.trim()).filter(Boolean)
   : [];
 const positional = args.filter(a => !a.startsWith('--'));
-const projectName = positional[0];
+const modular-pluggable-gm = positional[0];
 
-if (!projectName) {
+if (!modular-pluggable-gm) {
   console.error('Usage: node scripts/new-project.mjs <project-name> [--with=<modules>]');
   console.error('  Example: node scripts/new-project.mjs my-saas --with=tenant-rls,money-as-decimal');
   process.exit(2);
@@ -42,7 +42,7 @@ if (!projectName) {
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const kitRoot = resolve(scriptDir, '..');
-const targetDir = resolve(process.cwd(), projectName);
+const targetDir = resolve(process.cwd(), modular-pluggable-gm);
 
 if (existsSync(targetDir)) {
   console.error(`ERROR: target directory already exists: ${targetDir}`);
@@ -65,7 +65,7 @@ for (const m of modules) {
   }
 }
 
-console.log(`Scaffolding new TINS project: ${projectName}`);
+console.log(`Scaffolding new TINS project: ${modular-pluggable-gm}`);
 console.log(`  Target: ${targetDir}`);
 console.log(`  Modules: ${modules.length === 0 ? '(none)' : modules.join(', ')}`);
 
@@ -93,7 +93,7 @@ for (const [src, dst] of templateFiles) {
   const dstPath = join(targetDir, dst);
   let content = readFileSync(srcPath, 'utf8');
   // Substitute project name into templates that mention it
-  content = content.replace(/<project-name>/g, projectName);
+  content = content.replace(/<project-name>/g, modular-pluggable-gm);
   content = content.replace(/<YYYY-MM-DD>/g, new Date().toISOString().slice(0, 10));
   writeFileSync(dstPath, content, 'utf8');
   console.log(`  ✓ ${dst}`);
@@ -187,7 +187,7 @@ if (existsSync(ciSrc)) {
 // 11. Write a starter package.json
 const today = new Date().toISOString().slice(0, 10);
 const packageJson = {
-  name: projectName,
+  name: modular-pluggable-gm,
   version: '0.1.0',
   private: true,
   type: 'module',
@@ -237,7 +237,7 @@ console.log('');
 console.log('✅ Scaffolded.');
 console.log('');
 console.log('Next steps:');
-console.log('  1. cd', projectName);
+console.log('  1. cd', modular-pluggable-gm);
 console.log('  2. pnpm install');
 console.log('  3. node scripts/validate.mjs --spec=SPEC.md   # should be green');
 console.log('  4. node --test scripts/selftest.mjs            # should be green');

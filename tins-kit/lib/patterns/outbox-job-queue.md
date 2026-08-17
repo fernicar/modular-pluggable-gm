@@ -3,8 +3,8 @@
 > **The canonical recipe for "decouple email delivery from request handling" + the
 > 3 tables you need: NotificationOutbox, JobQueue, CronLog.** Self-contained.
 >
-> **Source:** `projectname\incubos` (the canonical implementation, with `outbox-cron` and
-> `jobs-cron` containers in `projectname\incubos\docker-compose.yml`).
+> **Source:** `modular-pluggable-gm\incubos` (the canonical implementation, with `outbox-cron` and
+> `jobs-cron` containers in `modular-pluggable-gm\incubos\docker-compose.yml`).
 
 ---
 
@@ -155,7 +155,7 @@ second worker's transaction sees the row in its new state and moves on.
 ### Lesson 3 — The retry schedule is exponential, not linear
 
 The 5-attempt schedule: 0 → 5m → 30m → 2h → 24h. The `outboxNextRetryDelayMs(attempt)`
-function (in the kit's `projectname\tins-kit\lib\retry.ts`) returns the right delay. Linear retry (every
+function (in the kit's `modular-pluggable-gm\tins-kit\lib\retry.ts`) returns the right delay. Linear retry (every
 5 minutes) hammers a failing SMTP server; exponential gives the server time to
 recover.
 
@@ -188,9 +188,9 @@ emails failed in the last 24h" as an alert source.
 ---
 
 *— End of pattern. The 1,000-line rationale lives in
-`projectname\incubos\src\lib\retry.ts` + the cron workers under `projectname\incubos\src\app\api\cron\`
-and `projectname\incubos\src\app\api\jobs\`. This pattern is the focused 1-page version.*
+`modular-pluggable-gm\incubos\src\lib\retry.ts` + the cron workers under `modular-pluggable-gm\incubos\src\app\api\cron\`
+and `modular-pluggable-gm\incubos\src\app\api\jobs\`. This pattern is the focused 1-page version.*
 
 ---
 
-*— End of `outbox-job-queue` pattern. See also: `projectname\tins-kit\docs\GAP-ANALYSIS.md` (the source projects) and the other patterns in `projectname\tins-kit\lib\patterns\`.*
+*— End of `outbox-job-queue` pattern. See also: `modular-pluggable-gm\tins-kit\docs\GAP-ANALYSIS.md` (the source projects) and the other patterns in `modular-pluggable-gm\tins-kit\lib\patterns\`.*

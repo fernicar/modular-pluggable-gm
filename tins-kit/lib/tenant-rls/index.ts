@@ -1,4 +1,4 @@
-// projectname\tins-kit\lib\tenant-rls\index.ts
+// modular-pluggable-gm\tins-kit\lib\tenant-rls\index.ts
 //
 // The "multi-tenant Postgres with RLS" kit module. Provides:
 //
@@ -9,10 +9,10 @@
 //   - tenantTxStorage: the AsyncLocalStorage instance (escape hatch for advanced use)
 //
 // This is the CODE module. The pattern (architect's-eye view) is at
-// `projectname\tins-kit\lib\patterns\two-prisma-clients.md` and `projectname\tins-kit\lib\patterns\multi-tenant-rls.md`.
+// `modular-pluggable-gm\tins-kit\lib\patterns\two-prisma-clients.md` and `modular-pluggable-gm\tins-kit\lib\patterns\multi-tenant-rls.md`.
 //
-// Source: projectname\incubos\src\lib\prisma.ts (canonical), the kit's own
-// `projectname\tins-kit\lib\patterns\prisma-extensions-rls.md` (the recipe).
+// Source: modular-pluggable-gm\incubos\src\lib\prisma.ts (canonical), the kit's own
+// `modular-pluggable-gm\tins-kit\lib\patterns\prisma-extensions-rls.md` (the recipe).
 
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { PrismaClient, Prisma } from '@prisma/client';
@@ -62,7 +62,7 @@ export const basePrisma = new PrismaClient({
  * throws.
  *
  * The TENANT_SCOPED list is the explicit set of models that have a `tenantId`
- * column. The kit's `projectname\tins-kit\scripts\validate.mjs` checks this list against the
+ * column. The kit's `modular-pluggable-gm\tins-kit\scripts\validate.mjs` checks this list against the
  * schema. If you add a new model with `tenantId`, add it here too.
  */
 const TENANT_SCOPED = new Set<string>([

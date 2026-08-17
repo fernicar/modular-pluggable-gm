@@ -1,8 +1,8 @@
 # Prompt: write a TINS specification for a new project
 
 Paste this into a fresh AI session when you want to start a new TINS project. It produces the
-`projectname\<consumer>\SPEC.md` that the software will be generated from. Adapted from the exam-forge canonical
-prompt per `projectname\tins-kit\archive\exam-forge-reference\SPEC-AUTHOR.md`; the kit's contribution is the
+`modular-pluggable-gm\<consumer>\SPEC.md` that the software will be generated from. Adapted from the exam-forge canonical
+prompt per `modular-pluggable-gm\tins-kit\archive\exam-forge-reference\SPEC-AUTHOR.md`; the kit's contribution is the
 explicit §0.4 "interview-reveals-reality" requirement (the highest-value structural
 element the kit's gap analysis identified as missing).
 
@@ -48,8 +48,8 @@ C. PROPOSE THE DATA FORMAT FIRST, before any feature. Ask: what will a program a
    consume? If the answer is "prose an AI wrote", stop and redesign — that leads to parsers,
    and parsers to silent data loss. Choose a structured format and show me the schema.
 
-Wait for me to approve A, B and C. Then write `projectname\<consumer>\SPEC.md` with these sections (use the kit's
-`projectname\tins-kit\templates\SPEC.md` as the skeleton — copy it and fill in):
+Wait for me to approve A, B and C. Then write `modular-pluggable-gm\<consumer>\SPEC.md` with these sections (use the kit's
+`modular-pluggable-gm\tins-kit\templates\SPEC.md` as the skeleton — copy it and fill in):
 
   0. Preamble
      0.0 Cheapest version that would work (REQUIRED — name a concrete artefact, not "a
@@ -89,7 +89,7 @@ Wait for me to approve A, B and C. Then write `projectname\<consumer>\SPEC.md` w
      full, permission denied, network gone, corrupt saved state, clock changed.
   8. Acceptance criteria — numbered, each one mechanically checkable. "Loads fast" is not.
      "First interactive under 3 seconds on the named device" is. The kit's validator
-     (`projectname\tins-kit\scripts\validate.mjs`) will run §8.X-style criteria; a spec with fewer than 5
+     (`modular-pluggable-gm\tins-kit\scripts\validate.mjs`) will run §8.X-style criteria; a spec with fewer than 5
      criteria has gaps.
   9. Out of scope — an explicit list, so a keen implementer does not build it anyway.
 
@@ -137,7 +137,7 @@ Without §0.4, a future session reads the spec and sees 17 locked decisions but 
 know what was being decided against. The spec appears arbitrary. With §0.4, the spec is
 a record of a conversation, and the conversation is recoverable.
 
-The kit's validator (`projectname\tins-kit\scripts\validate.mjs`) fails any spec missing §0.4.
+The kit's validator (`modular-pluggable-gm\tins-kit\scripts\validate.mjs`) fails any spec missing §0.4.
 
 ---
 
@@ -168,10 +168,10 @@ of problems are hiding.
 
 ## After the specification exists
 
-1. Save it as `projectname\<consumer>\SPEC.md`.
+1. Save it as `modular-pluggable-gm\<consumer>\SPEC.md`.
 2. Build the **validator** and its self-tests next — before any application code. The
-   kit's `projectname\tins-kit\scripts\validate.mjs` and `projectname\tins-kit\scripts\selftest.mjs` are the templates.
+   kit's `modular-pluggable-gm\tins-kit\scripts\validate.mjs` and `modular-pluggable-gm\tins-kit\scripts\selftest.mjs` are the templates.
 3. Then generate the application, in a **separate session**, from the specification
-   alone. The kit's `projectname\tins-kit\scripts\new-project.mjs` scaffolds the directory structure.
-4. When something is wrong: fix `projectname\<consumer>\SPEC.md`, then regenerate. Never patch generated code.
+   alone. The kit's `modular-pluggable-gm\tins-kit\scripts\new-project.mjs` scaffolds the directory structure.
+4. When something is wrong: fix `modular-pluggable-gm\<consumer>\SPEC.md`, then regenerate. Never patch generated code.
    The moment you patch, the document stops being true, and the whole method collapses.

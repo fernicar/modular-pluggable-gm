@@ -54,8 +54,8 @@ for (const d of projectDirs) console.log(`  - ${d.replace(inboxDir + '\\', '').r
 // --- For each project, gather candidates ---
 const allCandidates = [];  // { project, source, score, title, body, type }
 for (const projectDir of projectDirs) {
-  const projectName = projectDir.replace(inboxDir + '\\', '').replace(inboxDir + '/', '');
-  console.log(`\nProcessing: ${projectName}`);
+  const modular-pluggable-gm = projectDir.replace(inboxDir + '\\', '').replace(inboxDir + '/', '');
+  console.log(`\nProcessing: ${modular-pluggable-gm}`);
 
   // 1. Pre-mined kit-growth-candidates.md (if present, use as-is)
   const candidatesPath = join(projectDir, 'kit-growth-candidates.md');
@@ -69,7 +69,7 @@ for (const projectDir of projectDirs) {
       const idMatch = titleLine.match(/^(C\d+)\s*[—\-:]\s*(.+?)\s*\(score:\s*(\d+)\)/);
       if (!idMatch) continue;
       allCandidates.push({
-        project: projectName,
+        project: modular-pluggable-gm,
         source: 'kit-growth-candidates.md',
         id: idMatch[1],
         title: idMatch[2].trim(),
@@ -97,7 +97,7 @@ for (const projectDir of projectDirs) {
       const score = scoreDecision(title, body);
       if (score >= 3) {
         allCandidates.push({
-          project: projectName,
+          project: modular-pluggable-gm,
           source: 'BUILDER-DECISIONS-REVIEW.md',
           id: `D${idMatch[1]}`,
           title,
@@ -126,7 +126,7 @@ for (const projectDir of projectDirs) {
         text.includes('## 3. When this')
       ) {
         allCandidates.push({
-          project: projectName,
+          project: modular-pluggable-gm,
           source: `lib/patterns/${f}`,
           id: `pattern:${name}`,
           title: name,
@@ -154,7 +154,7 @@ for (const projectDir of projectDirs) {
       const hasTests = existsSync(testsDir) && readdirSync(testsDir).some(f => f.endsWith('.test.ts'));
       if (hasIndex && hasReadme && hasTests) {
         allCandidates.push({
-          project: projectName,
+          project: modular-pluggable-gm,
           source: `lib/${entry}/`,
           id: `module:${entry}`,
           title: entry,
@@ -178,7 +178,7 @@ for (const projectDir of projectDirs) {
       // Heuristic: a valid prompt has a "## The prompt" section or a "```" code block
       if (text.length > 1000 && (text.includes('The prompt') || text.includes('```\n'))) {
         allCandidates.push({
-          project: projectName,
+          project: modular-pluggable-gm,
           source: `prompts/${f}`,
           id: `prompt:${f.replace(/\.md$/, '')}`,
           title: f.replace(/\.md$/, ''),

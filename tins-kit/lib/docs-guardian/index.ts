@@ -1,10 +1,10 @@
-// projectname\tins-kit\lib\docs-guardian\index.ts
+// modular-pluggable-gm\tins-kit\lib\docs-guardian\index.ts
 //
 // The "self-maintaining docs" kit module. Pure-TS types + the canonical
 // `loadDocMap` + `checkDocFreshness` functions. The consumer's CLI script
-// (`projectname\tins-kit\scripts\docs-guardian.mjs`) wraps this with a filesystem scan.
+// (`modular-pluggable-gm\tins-kit\scripts\docs-guardian.mjs`) wraps this with a filesystem scan.
 //
-// Source: projectname\incubos\docs\DOC-MAP.md + projectname\incubos\scripts\docs-guardian.mjs
+// Source: modular-pluggable-gm\incubos\docs\DOC-MAP.md + modular-pluggable-gm\incubos\scripts\docs-guardian.mjs
 // (the canonical implementation, focused).
 
 export type DocArea =

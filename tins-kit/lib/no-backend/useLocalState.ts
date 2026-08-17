@@ -1,4 +1,4 @@
-// projectname\tins-kit\lib\no-backend\useLocalState.ts
+// modular-pluggable-gm\tins-kit\lib\no-backend\useLocalState.ts
 //
 // A React hook for state that persists to localStorage. SSR-safe (returns the
 // initial value on the server, hydrates on mount). Serialises as JSON.

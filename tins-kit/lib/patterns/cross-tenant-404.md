@@ -3,7 +3,7 @@
 > **The security pattern for multi-tenant APIs: return 404, never 403, when a
 > resource exists in another tenant.** Self-contained.
 >
-> **Source:** `projectname\incubos\TRAININGS.md` §9 "Multi-tenant architecture — why 404
+> **Source:** `modular-pluggable-gm\incubos\TRAININGS.md` §9 "Multi-tenant architecture — why 404
 > beats 403" (the canonical writeup). This pattern is the focused 1-page version
 > designed to be read at code-review time.
 
@@ -112,15 +112,15 @@ the SUPER_ADMIN's actions are visible to a (future) auditor role.
   auditor), add the same audit-logging rule.
 - **If you add rate-limiting** to a multi-tenant endpoint, the rate limiter must
   see only the caller's own resources (otherwise an attacker can probe by
-  rate-limit-induced 429s). The kit's `projectname\tins-kit\lib\docs-guardian\` documentation references
+  rate-limit-induced 429s). The kit's `modular-pluggable-gm\tins-kit\lib\docs-guardian\` documentation references
   this pattern in § "Anti-patterns to avoid in API design."
 
 ---
 
 *— End of pattern. The 1,200-line rationale lives in
-`projectname\incubos\TRAININGS.md` §9. This pattern is the focused version
+`modular-pluggable-gm\incubos\TRAININGS.md` §9. This pattern is the focused version
 designed to be read at code-review time.*
 
 ---
 
-*— End of `cross-tenant-404` pattern. See also: `projectname\tins-kit\docs\GAP-ANALYSIS.md` (the source projects) and the other patterns in `projectname\tins-kit\lib\patterns\`.*
+*— End of `cross-tenant-404` pattern. See also: `modular-pluggable-gm\tins-kit\docs\GAP-ANALYSIS.md` (the source projects) and the other patterns in `modular-pluggable-gm\tins-kit\lib\patterns\`.*

@@ -1,10 +1,10 @@
 # `multi-tenant-rls` — kit pattern
 
 > **The architect's-eye-view of when and why to use PostgreSQL Row-Level Security for
-> multi-tenant isolation.** Self-contained. (The code is in `projectname\tins-kit\lib\tenant-rls\`;
+> multi-tenant isolation.** Self-contained. (The code is in `modular-pluggable-gm\tins-kit\lib\tenant-rls\`;
 > this pattern is the *why*, not the *how*.)
 >
-> **Source:** `projectname\incubos` (the canonical implementation, with RLS on 23
+> **Source:** `modular-pluggable-gm\incubos` (the canonical implementation, with RLS on 23
 > tables, 4 Postgres roles, the `app.current_tenant` session var pattern).
 
 ---
@@ -51,7 +51,7 @@ A **tenant root** (some tables are shared across tenants, e.g. a global
 `vendors` catalog) is the hard case. RLS works, but the policy is
 `using (tenant_id is null or tenant_id = current_setting('app.current_tenant'))` —
 the application code has to know when to set `tenant_id` and when to leave it
-null. This is what the `projectname\incubos` `InvestorContact` table does (intentionally
+null. This is what the `modular-pluggable-gm\incubos` `InvestorContact` table does (intentionally
 network-global, no `tenantId`).
 
 **The rule:** if your data model is a tenant graph, RLS is straightforward. If
@@ -60,12 +60,12 @@ it's a tenant root, RLS works but the app code has to be more careful.
 ### Q3 — Will you have SUPER_ADMIN or auditor roles that need cross-tenant access?
 
 If yes, the pattern needs a second Prisma client (the superuser one) that
-bypasses RLS. The `projectname\incubos` `getPrismaClient(session)` helper returns
+bypasses RLS. The `modular-pluggable-gm\incubos` `getPrismaClient(session)` helper returns
 `basePrisma` (superuser) for SUPER_ADMIN sessions, `restrictedPrisma` (RLS) for
 everyone else.
 
 **The rule:** if you have any cross-tenant role, you need the two-Prisma-clients
-pattern (`projectname\tins-kit\lib\patterns\two-prisma-clients.md`). RLS alone isn't enough.
+pattern (`modular-pluggable-gm\tins-kit\lib\patterns\two-prisma-clients.md`). RLS alone isn't enough.
 
 ### Q4 — How will you test that RLS is actually working?
 
@@ -88,13 +88,13 @@ you don't have RLS. You have a config file.
 
 Prisma's engine on Windows may fail to resolve `localhost:5432` even when the
 port is reachable. Use `127.0.0.1` in `DATABASE_URL` and `DATABASE_URL_APP`. The
-kit's `projectname\tins-kit\scripts\validate.mjs` warns (does not fail) if `localhost` is found.
+kit's `modular-pluggable-gm\tins-kit\scripts\validate.mjs` warns (does not fail) if `localhost` is found.
 
 ### Gotcha 2 — Two Postgres installations on the same host
 
 The Windows host often has a host Postgres service on `:5432`; Docker Postgres
 also wants `:5432`. The first listener wins; the second is silently down. The
-kit's `projectname\tins-kit\lib\tenant-rls\README.md` documents the fix (`Stop-Service postgresql-x64-18`
+kit's `modular-pluggable-gm\tins-kit\lib\tenant-rls\README.md` documents the fix (`Stop-Service postgresql-x64-18`
 or change Docker's published port). Always verify with
 `netstat -ano | Select-String ':5432.*LISTENING'` before debugging RLS.
 
@@ -108,7 +108,7 @@ or change Docker's published port). Always verify with
    `docker exec -i db psql -U user -d db < prisma/rls-policies.sql`.
 2. **The `service_role` and `authenticated` roles need GRANTs, not just RLS.**
    Postgres privilege layers: GRANTs are table-level, RLS is row-level. Without
-   the GRANT, RLS is moot. See `projectname\tins-kit\lib\patterns\supabase-auth-trigger.md` Lesson 3
+   the GRANT, RLS is moot. See `modular-pluggable-gm\tins-kit\lib\patterns\supabase-auth-trigger.md` Lesson 3
    and 4.
 3. **`BYPASSRLS` is a privilege, not a role property.** Set it on the
    `incubos_superadmin` role (or whatever your superuser role is called).
@@ -138,16 +138,16 @@ filter is the developer's first check.
 - **If you add a row-level encryption requirement** (encrypt each tenant's
   sensitive rows with a per-tenant key), RLS is still the access boundary, but
   the encryption layer sits *below* RLS. The
-  `projectname\tins-kit\archive\atal-incubation-reference\specs\SPEC-v3.md` §25.4
+  `modular-pluggable-gm\tins-kit\archive\atal-incubation-reference\specs\SPEC-v3.md` §25.4
   documents the pattern; the kit does not yet ship it.
 
 ---
 
 *— End of pattern. The 1,000-line rationale lives in
-`projectname\incubos\TRAININGS.md` §1 "Mental model" and
-`projectname\incubos\prisma\rls-policies.sql`. This pattern is the focused architect's-eye
+`modular-pluggable-gm\incubos\TRAININGS.md` §1 "Mental model" and
+`modular-pluggable-gm\incubos\prisma\rls-policies.sql`. This pattern is the focused architect's-eye
 view designed to be read before adopting RLS, not while debugging it.*
 
 ---
 
-*— End of `multi-tenant-rls` pattern. See also: `projectname\tins-kit\docs\GAP-ANALYSIS.md` (the source projects) and the other patterns in `projectname\tins-kit\lib\patterns\`.*
+*— End of `multi-tenant-rls` pattern. See also: `modular-pluggable-gm\tins-kit\docs\GAP-ANALYSIS.md` (the source projects) and the other patterns in `modular-pluggable-gm\tins-kit\lib\patterns\`.*

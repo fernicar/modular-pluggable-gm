@@ -1,12 +1,12 @@
-# `projectname\tins-kit\lib\docs-guardian` — kit code module
+# `modular-pluggable-gm\tins-kit\lib\docs-guardian` — kit code module
 
 > **The self-maintaining docs system.** Pure-TS types + `loadDocMap` +
 > `checkDocFreshness` + `countReferences`. The consumer's CLI script
-> (`projectname\tins-kit\scripts\docs-guardian.mjs`) wraps this with the filesystem scan.
+> (`modular-pluggable-gm\tins-kit\scripts\docs-guardian.mjs`) wraps this with the filesystem scan.
 >
-> **Source:** `projectname\incubos\docs\DOC-MAP.md` +
-> `projectname\incubos\scripts\docs-guardian.mjs` (the canonical implementation,
-> focused). See `projectname\tins-kit\lib\patterns\pinned-deps.md` for the related
+> **Source:** `modular-pluggable-gm\incubos\docs\DOC-MAP.md` +
+> `modular-pluggable-gm\incubos\scripts\docs-guardian.mjs` (the canonical implementation,
+> focused). See `modular-pluggable-gm\tins-kit\lib\patterns\pinned-deps.md` for the related
 > "manifest-in-lockstep" discipline.
 
 ---
@@ -15,12 +15,12 @@
 
 ```bash
 # From the kit consumer's root
-cp -r projectname\tins-kit\lib\docs-guardian\ projectname\<consumer>\src\lib\docs-guardian\
-cp projectname\tins-kit\scripts\docs-guardian.mjs projectname\<consumer>\scripts\
+cp -r modular-pluggable-gm\tins-kit\lib\docs-guardian\ modular-pluggable-gm\<consumer>\src\lib\docs-guardian\
+cp modular-pluggable-gm\tins-kit\scripts\docs-guardian.mjs modular-pluggable-gm\<consumer>\scripts\
 ```
 
-The consumer then writes a `projectname\<consumer>\docs\DOC-MAP.md` that maps each area to the
-doc files that must mention it, and runs `node projectname\<consumer>\scripts\docs-guardian.mjs`
+The consumer then writes a `modular-pluggable-gm\<consumer>\docs\DOC-MAP.md` that maps each area to the
+doc files that must mention it, and runs `node modular-pluggable-gm\<consumer>\scripts\docs-guardian.mjs`
 in CI to catch stale docs.
 
 ---
@@ -61,7 +61,7 @@ models'`, `'Env vars'`, `'UI pages'`, `'Cron jobs'`, `'SQL migrations'`,
 
 ### `loadDocMap(json)`
 
-Parse a JSON-serialised `DocMap` (e.g. read from `projectname\<consumer>\docs\DOC-MAP.json`).
+Parse a JSON-serialised `DocMap` (e.g. read from `modular-pluggable-gm\<consumer>\docs\DOC-MAP.json`).
 Validates the shape (every entry has `docFiles` + `staleCheck`).
 
 ```ts
@@ -111,9 +111,9 @@ const count = countReferences(['/api/health', '/api/auth/login'], docText);
 
 ### 1. The DOC-MAP is the source of truth
 
-`projectname\<consumer>\docs\DOC-MAP.md` (or `projectname\<consumer>\docs\DOC-MAP.json`) is the canonical mapping. The
+`modular-pluggable-gm\<consumer>\docs\DOC-MAP.md` (or `modular-pluggable-gm\<consumer>\docs\DOC-MAP.json`) is the canonical mapping. The
 CLI script reads it, scans the source, scans the docs, and reports
-mismatches. The kit's `projectname\tins-kit\scripts\validate.mjs` checks that the DOC-MAP exists and
+mismatches. The kit's `modular-pluggable-gm\tins-kit\scripts\validate.mjs` checks that the DOC-MAP exists and
 is non-empty.
 
 ### 2. `manual` means "human-check this"
@@ -127,7 +127,7 @@ fail.
 
 The `docs-guardian` module is pure-TS (no I/O). The CLI script does the
 I/O. The CLI script exits non-zero on any `fail` result. Consumers wire
-it into CI (the same way they wire `projectname\tins-kit\scripts\validate.mjs` into CI).
+it into CI (the same way they wire `modular-pluggable-gm\tins-kit\scripts\validate.mjs` into CI).
 
 ---
 
@@ -145,12 +145,12 @@ it into CI (the same way they wire `projectname\tins-kit\scripts\validate.mjs` i
 
 ## Tests
 
-See `projectname\tins-kit\lib\docs-guardian\tests\docs-guardian.test.ts` for the 3-case test suite: happy-path
+See `modular-pluggable-gm\tins-kit\lib\docs-guardian\tests\docs-guardian.test.ts` for the 3-case test suite: happy-path
 (freshness check returns pass), edge-case (empty source refs), error-case
 (loadDocMap throws on malformed JSON).
 
 ---
 
-*— End of `projectname\tins-kit\lib\docs-guardian\README.md`. See also:
-`projectname\tins-kit\lib\patterns\pinned-deps.md` (the related manifest-in-lockstep discipline),
-`projectname\tins-kit\scripts\docs-guardian.mjs` (the CLI).*
+*— End of `modular-pluggable-gm\tins-kit\lib\docs-guardian\README.md`. See also:
+`modular-pluggable-gm\tins-kit\lib\patterns\pinned-deps.md` (the related manifest-in-lockstep discipline),
+`modular-pluggable-gm\tins-kit\scripts\docs-guardian.mjs` (the CLI).*

@@ -1,7 +1,7 @@
 # Prompt: SPEC-REVIEWER
 
-> **The reviewer session runs this prompt.** Companion to `projectname\tins-kit\prompts\SPEC-AUTHOR.md`
-> (the writer) and `projectname\tins-kit\prompts\REVIEWER-REVIEW-TEMPLATE.md` (the file the reviewer fills
+> **The reviewer session runs this prompt.** Companion to `modular-pluggable-gm\tins-kit\prompts\SPEC-AUTHOR.md`
+> (the writer) and `modular-pluggable-gm\tins-kit\prompts\REVIEWER-REVIEW-TEMPLATE.md` (the file the reviewer fills
 > in). This is the *workflow* the reviewer session executes.
 >
 > **Source:** `atal-incubation` (the W1 SPEC-v3 review pass), `Jayshankar` (the Mode A
@@ -12,13 +12,13 @@
 
 ## When to use
 
-A TINS consumer produces a `projectname\<consumer>\SPEC.md` (via `projectname\tins-kit\prompts\SPEC-AUTHOR.md`). Before the spec is
+A TINS consumer produces a `modular-pluggable-gm\<consumer>\SPEC.md` (via `modular-pluggable-gm\tins-kit\prompts\SPEC-AUTHOR.md`). Before the spec is
 considered "frozen for v1," a *separate* LLM session runs this prompt to:
 
 1. Find the holes in the spec (gaps, ambiguities, missing acceptance criteria).
 2. Find the rot in the spec (outdated library versions, deprecated APIs).
 3. Find the "I guessed" assumptions in §0.3 and challenge them.
-4. Produce a `projectname\<consumer>\REVIEWER-DECISIONS-REVIEW.md` entry that says "approved" / "approved with
+4. Produce a `modular-pluggable-gm\<consumer>\REVIEWER-DECISIONS-REVIEW.md` entry that says "approved" / "approved with
    conditions" / "rejected" with evidence.
 
 The reviewer session is **separate** from the writer session (the writer's context
@@ -29,16 +29,16 @@ is biased toward "this is a good spec because I just wrote it").
 ## The prompt
 
 ```
-You are reviewing a TINS specification: `projectname\<consumer>\SPEC.md` in this repo. Your job is to find
-holes, rot, and unstated assumptions, and to produce a `projectname\<consumer>\REVIEWER-DECISIONS-REVIEW.md`
+You are reviewing a TINS specification: `modular-pluggable-gm\<consumer>\SPEC.md` in this repo. Your job is to find
+holes, rot, and unstated assumptions, and to produce a `modular-pluggable-gm\<consumer>\REVIEWER-DECISIONS-REVIEW.md`
 entry that says whether the spec is ready to drive implementation.
 
 The spec IS the contract. If implementation deviates from the spec, the spec (or the
 implementation) is wrong. Your job is to make sure the spec is *implementable as
 written* — not "implementable after I read the writer's mind."
 
-Open `projectname\<consumer>\SPEC.md` now. Read it end-to-end. Then run these 6 review passes. For each
-pass, record what you found in `projectname\<consumer>\REVIEWER-DECISIONS-REVIEW.md` as a numbered
+Open `modular-pluggable-gm\<consumer>\SPEC.md` now. Read it end-to-end. Then run these 6 review passes. For each
+pass, record what you found in `modular-pluggable-gm\<consumer>\REVIEWER-DECISIONS-REVIEW.md` as a numbered
 R<n> entry.
 
 ---
@@ -71,7 +71,7 @@ Common rot:
 
 ## Pass 3 — The "I guessed" pass
 
-Open `projectname\<consumer>\SPEC.md` §0.3 ("What I guessed"). For each guessed item, ask: "Is this
+Open `modular-pluggable-gm\<consumer>\SPEC.md` §0.3 ("What I guessed"). For each guessed item, ask: "Is this
 extrapolation reasonable? What would the user have said if I'd asked
 explicitly?" If any guess is a stretch (e.g. "user said '5 incubators', I guessed
 multi-tenant — but 5 is small enough to be single-tenant with one DB and 5
@@ -81,7 +81,7 @@ schemas"), flag it.
 
 ## Pass 4 — The acceptance-criteria completeness check
 
-Open `projectname\<consumer>\SPEC.md` §8 (acceptance criteria). For each §8.X, ask: "Could a junior
+Open `modular-pluggable-gm\<consumer>\SPEC.md` §8 (acceptance criteria). For each §8.X, ask: "Could a junior
 engineer with no context pass this check?" If the answer is no, the criterion
 is too vague. Rewrite it in the R<n> entry as a suggested fix.
 
@@ -93,7 +93,7 @@ criterion.
 
 ## Pass 5 — The predecessor documents check
 
-Open `projectname\<consumer>\SPEC.md` §0.0 (predecessor documents). For each predecessor, ask: "Did the
+Open `modular-pluggable-gm\<consumer>\SPEC.md` §0.0 (predecessor documents). For each predecessor, ask: "Did the
 author actually read this? Are the decisions in the predecessor preserved,
 amended, or rejected?" If a predecessor said X and the new spec contradicts X
 without saying so, that's a hole.
@@ -106,14 +106,14 @@ Imagine you are the builder, and you are about to start implementation tomorrow.
 Are there any decisions in the spec that you would *unilaterally change* because
 they don't make sense in practice? If so, flag them as "spec-vs-reality gaps."
 
-The builder should not be making these decisions in their `projectname\<consumer>\BUILDER-DECISIONS-REVIEW.md`
+The builder should not be making these decisions in their `modular-pluggable-gm\<consumer>\BUILDER-DECISIONS-REVIEW.md`
 — they should be in the spec.
 
 ---
 
 ## Output
 
-After the 6 passes, write a single R<n> entry in `projectname\<consumer>\REVIEWER-DECISIONS-REVIEW.md`:
+After the 6 passes, write a single R<n> entry in `modular-pluggable-gm\<consumer>\REVIEWER-DECISIONS-REVIEW.md`:
 
 ```md
 ## R<N> — SPEC.md v<N> review
@@ -168,7 +168,7 @@ The spec author reads the R<n> entry, accepts or rejects each condition, and
 either:
 - Updates the spec and re-requests review (R<n+1> with the same status as
   "approved after fixes").
-- Defers the conditions to a `projectname\<consumer>\SPEC-AMENDMENT-v2.md` (for v2 work).
+- Defers the conditions to a `modular-pluggable-gm\<consumer>\SPEC-AMENDMENT-v2.md` (for v2 work).
 
 Either way, the R<n> entry is the audit trail. It is the place where the
 "why is the spec this shape?" question is answered for the next contributor.
@@ -176,6 +176,6 @@ Either way, the R<n> entry is the audit trail. It is the place where the
 
 ---
 
-*— End of `SPEC-REVIEWER` prompt. See also: `projectname\tins-kit\prompts\SPEC-AUTHOR.md` (the writer),
-`projectname\tins-kit\prompts\REVIEWER-REVIEW-TEMPLATE.md` (the file template), `projectname\tins-kit\templates\SPEC.md` (the
-canonical structure), `projectname\tins-kit\templates\REVIEWER-DECISIONS-REVIEW.md` (the file template).*
+*— End of `SPEC-REVIEWER` prompt. See also: `modular-pluggable-gm\tins-kit\prompts\SPEC-AUTHOR.md` (the writer),
+`modular-pluggable-gm\tins-kit\prompts\REVIEWER-REVIEW-TEMPLATE.md` (the file template), `modular-pluggable-gm\tins-kit\templates\SPEC.md` (the
+canonical structure), `modular-pluggable-gm\tins-kit\templates\REVIEWER-DECISIONS-REVIEW.md` (the file template).*

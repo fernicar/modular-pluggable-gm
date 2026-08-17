@@ -2,7 +2,7 @@
 
 > **Read this file first.** It is the shortest path to understanding the project
 > state without re-deriving it. If you are a human, this file is the
-> machine-facing counterpart to `projectname\<consumer>\TRAININGS.md` (which teaches you to debug).
+> machine-facing counterpart to `modular-pluggable-gm\<consumer>\TRAININGS.md` (which teaches you to debug).
 >
 > **Last updated:** <YYYY-MM-DD>
 
@@ -11,7 +11,7 @@
 ## 0. The 60-second orientation
 
 - **Product:** <one-line description>
-- **Methodology:** TINS (There Is No Source) — spec-first. `projectname\<consumer>\SPEC.md` is the
+- **Methodology:** TINS (There Is No Source) — spec-first. `modular-pluggable-gm\<consumer>\SPEC.md` is the
   canonical source for behaviour; code is generated from it.
 - **Stack:** <framework, language, key libraries>
 - **Dev port:** <port number>
@@ -23,11 +23,11 @@
 
 | # | File | Why | Time |
 |---|---|---|---|
-| 1 | `projectname\<consumer>\HANDOVER.md` | Operational state, W-queue, gotchas, handover protocol | 10 min |
-| 2 | `projectname\<consumer>\TRAININGS.md` | Debugging wisdom (if it exists) | 20 min |
-| 3 | `projectname\<consumer>\SPEC.md` | The spec, single source of truth for behaviour | 15 min skim |
-| 4 | `projectname\<consumer>\feature-walkthrough.md` (if exists) | Every feature, by role, with API contracts | skim + ref |
-| 5 | `projectname\<consumer>\AGENTS.md` | This file | done |
+| 1 | `modular-pluggable-gm\<consumer>\HANDOVER.md` | Operational state, W-queue, gotchas, handover protocol | 10 min |
+| 2 | `modular-pluggable-gm\<consumer>\TRAININGS.md` | Debugging wisdom (if it exists) | 20 min |
+| 3 | `modular-pluggable-gm\<consumer>\SPEC.md` | The spec, single source of truth for behaviour | 15 min skim |
+| 4 | `modular-pluggable-gm\<consumer>\feature-walkthrough.md` (if exists) | Every feature, by role, with API contracts | skim + ref |
+| 5 | `modular-pluggable-gm\<consumer>\AGENTS.md` | This file | done |
 
 ---
 
@@ -53,7 +53,7 @@ curl -s -b cookies.txt http://localhost:<port>/api/<protected> | Select-Object -
 pnpm typecheck
 ```
 
-If any of these fail, consult `projectname\<consumer>\HANDOVER.md` §4 gotchas and `projectname\<consumer>\TRAININGS.md` before
+If any of these fail, consult `modular-pluggable-gm\<consumer>\HANDOVER.md` §4 gotchas and `modular-pluggable-gm\<consumer>\TRAININGS.md` before
 doing anything else.
 
 ---
@@ -83,15 +83,15 @@ doing anything else.
 ## 5. If you find a bug or learn something new
 
 Append it to:
-- `projectname\<consumer>\HANDOVER.md §4` if it's a gotcha
-- `projectname\<consumer>\TRAININGS.md` if it's a generalisable lesson
-- `projectname\<consumer>\feature-walkthrough.md` if it's a feature behaviour
-- `projectname\<consumer>\SPEC.md` if it's a behaviour that isn't already specified
+- `modular-pluggable-gm\<consumer>\HANDOVER.md §4` if it's a gotcha
+- `modular-pluggable-gm\<consumer>\TRAININGS.md` if it's a generalisable lesson
+- `modular-pluggable-gm\<consumer>\feature-walkthrough.md` if it's a feature behaviour
+- `modular-pluggable-gm\<consumer>\SPEC.md` if it's a behaviour that isn't already specified
 
-Then update `projectname\<consumer>\HANDOVER.md` (§1 state, §3 snapshot) to reflect what changed.
+Then update `modular-pluggable-gm\<consumer>\HANDOVER.md` (§1 state, §3 snapshot) to reflect what changed.
 Standing rule: leave the repo green (`pnpm typecheck` + `pnpm build`).
 
 ---
 
-*— End of `AGENTS.md` template. See also: `projectname\tins-kit\AGENTS.md` (the kit's own
+*— End of `AGENTS.md` template. See also: `modular-pluggable-gm\tins-kit\AGENTS.md` (the kit's own
 self-application, the gold standard).*

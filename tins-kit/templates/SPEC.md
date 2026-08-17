@@ -67,7 +67,7 @@ scattered.)
 ### 0.3 Implementation baseline
 
 **Built and working:** <list what already exists, even partial>.
-**Not built:** <list what's still to do>. See `projectname\<consumer>\HANDOVER.md` §5 for the work queue.
+**Not built:** <list what's still to do>. See `modular-pluggable-gm\<consumer>\HANDOVER.md` §5 for the work queue.
 
 ### 0.4 What changed from the original brief
 
@@ -246,4 +246,4 @@ A criterion that starts with a verb like "loads fast" or "is responsive" is reje
 
 ---
 
-*End of spec skeleton. Implementation begins at W1 in `projectname\<consumer>\HANDOVER.md`.*
+*End of spec skeleton. Implementation begins at W1 in `modular-pluggable-gm\<consumer>\HANDOVER.md`.*
