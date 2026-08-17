@@ -1,0 +1,48 @@
+{
+  "name": "@pluggable-gm/core",
+  "version": "0.1.0",
+  "description": "Pluggable, N-participant, mimetic-by-default game engine in TypeScript.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "SPEC.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "pretest": "npm run build",
+    "test": "node --test \"dist/tests/*.test.js\"",
+    "test:mimetic": "node --test \"dist/tests/mimetic.test.js\"",
+    "test:mechanics": "node --test \"dist/tests/mechanics.test.js\"",
+    "test:core": "node --test \"dist/tests/core.test.js\"",
+    "test:integration": "node --test \"dist/tests/integration.test.js\"",
+    "validate": "node scripts/validate.mjs --spec=SPEC.md",
+    "gate": "npm run typecheck && npm run test && npm run validate",
+    "demo": "node dist/examples/cli-demo.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "18.19.0",
+    "tsx": "4.16.2",
+    "typescript": "5.4.5"
+  },
+  "keywords": [
+    "tins",
+    "game",
+    "pluggable",
+    "mimetic",
+    "typescript"
+  ],
+  "license": "MIT"
+}
